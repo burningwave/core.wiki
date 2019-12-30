@@ -2,7 +2,7 @@
 
 **This library is useful also for creating classes during runtime, facilitate the use of reflection and much more...**
 
-Below you will find how to include BurningWave core in you're projects and a simple code example. In the right side links you will find more examples and [here you can find some junit test](https://github.com/burningwave/core/blob/master/src/test/java/com/github/burningwave/core/ClassHunterTest.java).
+Below you will find how to include BurningWave core in you're projects and a simple code example. In the right side links you will find more examples and [here you can find some junit test](https://github.com/burningwave/core/blob/master/src/test/java/org/burningwave/core/ClassHunterTest.java).
 
 ## Get started
 
