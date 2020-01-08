@@ -7,7 +7,7 @@
 ](https://github.com/burningwave/core/wiki/USE-CASE:-How-retrieve-all-classes-that-implement-one-or-more-interfaces)
 * [**USE CASE**: how search for all classes with methods whose name begins for a given string and that takes a specific type as its first parameter](https://github.com/burningwave/core/wiki/USE-CASE:-how-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter)
 * [**USE CASE**: finding where a class is loaded from](https://github.com/burningwave/core/wiki/USE-CASE:-finding-where-a-class-is-loaded-from)
-* [**USE CASE**: scanning Java annotations at runtime](https://github.com/burningwave/core/wiki/USE-CASE:-scanning-Java-annotations-at-runtime)
+* [**USE CASE**: finding all annotated class](https://github.com/burningwave/core/wiki/Finding-all-annotated-class)
 * [**USE CASE**: how to scan classes for specific annotations and collect its values](https://github.com/burningwave/core/wiki/USE-CASE:-how-to-scan-classes-for-specific-annotations-and-collect-its-values)
 * [**USE CASE**: how retrieve all classes of the classpath](https://github.com/burningwave/core/wiki/USE-CASE:-how-retrieve-all-classes-of-the-classpath)
 * [**USE CASE**: how to search for all classes that have package name that matches a regex](https://github.com/burningwave/core/wiki/USE-CASE:-how-to-search-for-all-classes-that-have-package-name-that-matches-a-regex)
