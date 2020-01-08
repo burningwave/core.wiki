@@ -1,5 +1,5 @@
 ## [**Official site**](https://www.burningwave.org/)
-## [**Home**](https://github.com/burningwave/core/wiki)
+## [**Get started**](https://github.com/burningwave/core/wiki)
 
 ## Examples:
 
