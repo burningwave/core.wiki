@@ -26,7 +26,8 @@ public class Finder {
 			//For example you can add: "C:\\Users\\user\\.m2"
 			//With the row below the search will be executed on runtime Classpaths
 			pathHelper.getMainClassPaths()
-		).by(ClassCriteria.create().allThat(cls ->
+		).by(
+                        ClassCriteria.create().allThat(cls ->
 				cls.getName().equals("Finder")	  
 			)
 		);		
