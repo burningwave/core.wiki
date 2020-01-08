@@ -38,8 +38,8 @@ public class Finder {
             ClassCriteria.create().byMembers(
 	        methodCriteria
 	    ).useClasses(
-	         Date.class,
-	         Object.class
+	        Date.class,
+	        Object.class
 	    )
         );
 
