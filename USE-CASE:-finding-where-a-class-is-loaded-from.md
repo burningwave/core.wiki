@@ -1,7 +1,5 @@
 **Here the solution**:
 ```java
-package org.burningwave.core.examples.usecase003;
-
 import java.io.File;
 import java.util.Collection;
 
@@ -27,7 +25,7 @@ public class Finder {
 			//With the row below the search will be executed on runtime Classpaths
 			pathHelper.getMainClassPaths()
 		).by(
-                        ClassCriteria.create().allThat(cls ->
+			ClassCriteria.create().allThat(cls ->
 				cls.getName().equals("Finder")	  
 			)
 		);		
