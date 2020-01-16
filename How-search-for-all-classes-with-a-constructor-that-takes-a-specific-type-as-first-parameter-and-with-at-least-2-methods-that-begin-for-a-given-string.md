@@ -50,8 +50,8 @@ public class Finder {
 	        ).and().byMembers(
 	        	constructorCriteria
 	        ).useClasses(
-	            Date.class,
-	            Object.class
+			Date.class,
+			Object.class
 	        )
 	    );
 
