@@ -57,10 +57,10 @@ public class Finder {
 
         SearchResult searchResult = classHunter.findBy(searchConfig);
 
-        //If you need all Constructor founds  unconment this
+        //If you need all Constructors founds unconment this
         //searchResult.getMembersFoundBy(constructorCriteria);
         
-        //If you need all Method founds  unconment this
+        //If you need all Methods founds unconment this
         //searchResult.getMembersFoundBy(methodCriteria);
 
         return searchResult.getItemsFound();
