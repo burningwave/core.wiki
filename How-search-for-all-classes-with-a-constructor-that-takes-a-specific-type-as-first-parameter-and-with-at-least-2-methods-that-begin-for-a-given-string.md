@@ -22,7 +22,7 @@ public class Finder {
         ClassHunter classHunter = componentSupplier.getClassHunter();
         
         MethodCriteria methodCriteria = MethodCriteria.byScanUpTo((classes, initialClass, examinedClass) -> 
-			//By default all class hierarchy is scanned, with this expression we don't scan over class hierarchy
+		//By default all class hierarchy is scanned, with this expression we don't scan over class hierarchy
         	initialClass == examinedClass
         ).and().name((methodName) ->
         	methodName.startsWith("set")
