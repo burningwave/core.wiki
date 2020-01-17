@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
 import org.burningwave.core.classes.ClassCriteria;
 import org.burningwave.core.classes.hunter.CacheableSearchConfig;
 import org.burningwave.core.classes.hunter.ClassHunter;
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class Finder {
 
 	public List<String> find() {
-		ComponentContainer componentConatiner = ComponentContainer.getInstance();
+		ComponentSupplier componentConatiner = ComponentContainer.getInstance();
 		PathHelper pathHelper = componentConatiner.getPathHelper();
 		ClassHunter classHunter = componentConatiner.getClassHunter();
 
@@ -39,7 +40,7 @@ public class Finder {
 			})
 		);
 
-		List<String> pathsList = classHunter.findBy(searchConfig).getItemsFound().stream().map(
+		List<String> pathsList = classHunter.findBy(searchConfig).getClasses().stream().map(
 			cls -> Arrays.asList(cls.getAnnotation(RequestMapping.class).value())
 		).flatMap(List::stream).distinct().collect(Collectors.toList());
 
