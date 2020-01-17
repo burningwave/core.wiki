@@ -1,20 +1,21 @@
 **Here the solution**:
 ```java
-import java.io.File;
 import java.util.Collection;
 
 import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
 import org.burningwave.core.classes.ClassCriteria;
 import org.burningwave.core.classes.hunter.CacheableSearchConfig;
 import org.burningwave.core.classes.hunter.ClassPathHunter;
+import org.burningwave.core.classes.hunter.ClassPathHunter.SearchResult;
 import org.burningwave.core.classes.hunter.SearchConfig;
-import org.burningwave.core.classes.hunter.SearchResult;
+import org.burningwave.core.io.FileSystemItem;
 import org.burningwave.core.io.PathHelper;
 
 public class Finder {
 
-	public Collection<File> find() {
-		ComponentContainer componentConatiner = ComponentContainer.getInstance();
+	public Collection<FileSystemItem> find() {
+		ComponentSupplier componentConatiner = ComponentContainer.getInstance();
 		PathHelper pathHelper = componentConatiner.getPathHelper();
 		ClassPathHunter classPathHunter = componentConatiner.getClassPathHunter();
 
@@ -30,8 +31,8 @@ public class Finder {
 			)
 		);		
 
-		SearchResult<Class<?>, File> searchResult = classPathHunter.findBy(searchConfig);
-		return searchResult.getItemsFound();
+		SearchResult searchResult = classPathHunter.findBy(searchConfig);
+		return searchResult.getClassPaths();
 	}
 
 }
