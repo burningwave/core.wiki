@@ -4,6 +4,7 @@ import java.util.AbstractList;
 import java.util.Collection;
 
 import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
 import org.burningwave.core.classes.ClassCriteria;
 import org.burningwave.core.classes.hunter.CacheableSearchConfig;
 import org.burningwave.core.classes.hunter.ClassHunter;
@@ -14,7 +15,7 @@ import org.burningwave.core.io.PathHelper;
 public class Finder {
 
 	public Collection<Class<?>> find() {
-		ComponentContainer componentConatiner = ComponentContainer.getInstance();
+		ComponentSupplier componentConatiner = ComponentContainer.getInstance();
 		PathHelper pathHelper = componentConatiner.getPathHelper();
 		ClassHunter classHunter = componentConatiner.getClassHunter();
 
@@ -38,7 +39,7 @@ public class Finder {
 		);
 
 		SearchResult searchResult = classHunter.findBy(searchConfig);
-		return searchResult.getItemsFound();
+		return searchResult.getClasses();
 	}
 
 }
