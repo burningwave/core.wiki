@@ -14,5 +14,4 @@
 * [**USE CASE**: finding all classes that extend a base class](https://github.com/burningwave/core/wiki/Finding-all-classes-that-extend-a-base-class)
 * [**USE CASE**: finding all classes that have at least 2 protected fields](https://github.com/burningwave/core/wiki/Finding-all-classes-that-have-at-least-2-protected-fields)
 * [**USE CASE**: how search for all classes with a constructor that takes a specific type as first parameter and with at least 2 methods that begin for a given string](https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-a-constructor-that-takes-a-specific-type-as-first-parameter-and-with-at-least-2-methods-that-begin-for-a-given-string)
-* [**USE CASE**: Finding all classes for module name (Java 9 and later)]
-(https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later))
+* [**USE CASE**: Finding all classes for module name (Java 9 and later)](https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later))
