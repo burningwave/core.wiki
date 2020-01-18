@@ -15,9 +15,9 @@ import org.burningwave.core.io.PathHelper;
 public class Finder {
 
 	public Collection<Class<?>> find() {
-		ComponentSupplier componentConatiner = ComponentContainer.getInstance();
-		PathHelper pathHelper = componentConatiner.getPathHelper();
-		ClassHunter classHunter = componentConatiner.getClassHunter();
+		ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+		PathHelper pathHelper = componentSupplier.getPathHelper();
+		ClassHunter classHunter = componentSupplier.getClassHunter();
 
 		CacheableSearchConfig searchConfig = SearchConfig.forPaths(
 			//Here you can add all absolute path you want:

@@ -18,9 +18,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class Finder {
 
 	public List<String> find() {
-		ComponentSupplier componentConatiner = ComponentContainer.getInstance();
-		PathHelper pathHelper = componentConatiner.getPathHelper();
-		ClassHunter classHunter = componentConatiner.getClassHunter();
+		ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+		PathHelper pathHelper = componentSupplier.getPathHelper();
+		ClassHunter classHunter = componentSupplier.getClassHunter();
 
 		CacheableSearchConfig searchConfig = SearchConfig.forPaths(
 			//Here you can add all absolute path you want:
