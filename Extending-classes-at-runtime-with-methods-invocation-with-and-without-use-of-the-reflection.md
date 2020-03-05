@@ -1,0 +1,70 @@
+For this purpose is necessary the use of **ClassFactory** component and of the **sources generating components**. Once the sources have been generated through **UnitSourceGenerator**, it is necessary pass it to ClassFactory with the ClassLoader where you want to define new generated class: once the class has been compiled and loaded, it is possible to invoke its methods in severals ways as shown in this example:
+```java
+import static org.burningwave.core.assembler.StaticComponentsContainer.Classes;
+
+import java.lang.reflect.Modifier;
+
+import org.burningwave.core.Virtual;
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.ClassFactory;
+import org.burningwave.core.classes.ClassSourceGenerator;
+import org.burningwave.core.classes.FunctionSourceGenerator;
+import org.burningwave.core.classes.TypeDeclarationSourceGenerator;
+import org.burningwave.core.classes.UnitSourceGenerator;
+
+public class ExtendingClassOnRuntime {
+
+    public static void execute() throws Throwable {
+        UnitSourceGenerator unitSG = UnitSourceGenerator.create("packagename").addClass(
+            ClassSourceGenerator.create(
+                TypeDeclarationSourceGenerator.create("MyExtendedClass")
+            ).addModifier(
+                Modifier.PUBLIC
+            ).addMethod(
+                FunctionSourceGenerator.create("getNumber")
+                .setReturnType(Integer.class)
+                .addModifier(Modifier.PUBLIC)
+                .addOuterCodeRow("@Override")
+                .addBodyCodeRow("return 1;")
+            ).addConcretizedType(
+                MyInterface.class
+            ).expands(ToBeExtended.class)
+        );
+        System.out.println("\nGenerated code:\n" + unitSG.make());
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        ClassFactory classFactory = componentSupplier.getClassFactory();
+        Class<?> generatedClass = classFactory.getOrBuild(ExtendingClassOnRuntime.class.getClassLoader(), "packagename.MyExtendedClass", unitSG);
+        ToBeExtended object = (ToBeExtended)
+            Classes.getDeclaredConstructors(generatedClass, ctor -> ctor.getParameters().length == 0).stream().findFirst().get().newInstance();
+        object.printSomeThing();
+        System.out.println(((MyInterface)object).getNumber());
+        //You can also invoke methods by casting to Virtual (an interface offered by the library for faciliate use of runtime generated classes)
+        Virtual virtualObject = (Virtual)object;
+        //Invoke by using reflection
+        virtualObject.invoke("printSomeThing");
+        //invoke by using MethodHandle
+        virtualObject.invokeDirect("printSomeThing");
+        
+        System.out.println((Integer)virtualObject.invokeDirect("getNumber"));
+    }   
+
+    public static class ToBeExtended {
+
+        public void printSomeThing() {
+            System.out.println("Entered");
+        }
+
+    }
+
+    public interface MyInterface {
+
+        public Integer getNumber();
+
+    }
+
+    public static void main(String[] args) throws Throwable {
+        execute();
+    }
+}
+```
