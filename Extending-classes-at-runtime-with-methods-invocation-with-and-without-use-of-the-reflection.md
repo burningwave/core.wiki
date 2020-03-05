@@ -21,6 +21,7 @@ public class ExtendingClassOnRuntime {
                 TypeDeclarationSourceGenerator.create("MyExtendedClass")
             ).addModifier(
                 Modifier.PUBLIC
+            //generating new method
             ).addMethod(
                 FunctionSourceGenerator.create("getNumber")
                 .setReturnType(Integer.class)
