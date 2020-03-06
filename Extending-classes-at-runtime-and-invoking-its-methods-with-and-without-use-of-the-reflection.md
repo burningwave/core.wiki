@@ -1,4 +1,4 @@
-For this purpose is necessary the use of **ClassFactory** component and of the **sources generating components**. Once the source has been generated through **UnitSourceGenerator**, it must be passed to ClassFactory with the ClassLoader where you want to define new generated class: once the class has been compiled and loaded, it is possible to invoke its methods in severals ways as shown in this example:
+For this purpose is necessary the use of **ClassFactory** component and of the **sources generating components**. Once the source has been generated through **UnitSourceGenerator**, it must be passed to ClassFactory with the ClassLoader where you want to define new generated class: once the class has been compiled and loaded, it is possible to invoke its methods in severals ways as shown at the end of this example:
 ```java
 import static org.burningwave.core.assembler.StaticComponentsContainer.Classes;
 
