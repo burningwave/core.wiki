@@ -2,10 +2,8 @@
 ## [**Get started**](https://github.com/burningwave/core/wiki)
 
 ## Examples:
-<details>
-<heading></heading>
-+ d
-</details>
+* [**USE CASE**: how retrieve all classes that implement one or more interfaces
+](https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces)
 * [**USE CASE**: how search for all classes with methods whose name begins for a given string and that takes a specific type as its first parameter](https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter)
 * [**USE CASE**: finding where a class is loaded from](https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from)
 * [**USE CASE**: finding all annotated class](https://github.com/burningwave/core/wiki/Finding-all-annotated-class)
