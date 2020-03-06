@@ -19,10 +19,8 @@ Below you will find how to include the library in your projects and a simple cod
 
 <details>
 	<summary><b>... And with</b>:</summary>
-* **Gradle Groovy**:
-```
-implementation 'org.burningwave:core:5.2.0'
-```
+	<ul><li><b>Gradle Groovy</b>:</li></ul>
+	<pre>implementation 'org.burningwave:core:5.2.0'</pre>
 </details>
 * **Gradle Kotlin**:
 ```
