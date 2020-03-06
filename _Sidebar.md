@@ -3,8 +3,8 @@
 
 ## Examples:
 <details>
-  <heading>ClassHunter</heading>
-  <a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces">USE CASE</a>
+  <summary>ClassHunter</summary>
+  <a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces"><b>USE CASE</b>: how retrieve all classes that implement one or more interfaces</a>
 </details>
 * [**USE CASE**: how retrieve all classes that implement one or more interfaces
 ](https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces)
