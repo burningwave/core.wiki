@@ -2,8 +2,8 @@
 ## [**Get started**](https://github.com/burningwave/core/wiki)
 
 ## Examples:
-<details>
-<summary>ClassHunter</summary>
+&lt;details&gt;
+&lt;summary&gt;ClassHunter&lt;&#47;summary&gt;
 * [**USE CASE**: how retrieve all classes that implement one or more interfaces
 ](https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces)
 * [**USE CASE**: how search for all classes with methods whose name begins for a given string and that takes a specific type as its first parameter](https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter)
@@ -16,5 +16,5 @@
 * [**USE CASE**: finding all classes that have at least 2 protected fields](https://github.com/burningwave/core/wiki/Finding-all-classes-that-have-at-least-2-protected-fields)
 * [**USE CASE**: how search for all classes with a constructor that takes a specific type as first parameter and with at least 2 methods that begin for a given string](https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-a-constructor-that-takes-a-specific-type-as-first-parameter-and-with-at-least-2-methods-that-begin-for-a-given-string)
 * [**USE CASE**: finding all classes for module name (Java 9 and later)](https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later))
-</details>
+&lt;&#47;details&gt;
 * [**USE CASE**: extending classes at runtime and invoking its methods with and without use of the reflection](https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection)
