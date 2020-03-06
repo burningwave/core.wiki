@@ -18,7 +18,7 @@ Below you will find how to include the library in your projects and a simple cod
 ```
 
 <details>
-	<summary><b>... And with \(click to expand\)</b>:</summary>
+	<summary><b>... And with</b>:</summary>
 	<br/>
 	<ul><li><b>Gradle Groovy</b>:</li></ul>
 	<pre>implementation 'org.burningwave:core:5.2.0'</pre>
