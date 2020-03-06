@@ -3,10 +3,19 @@
 
 ## Examples:
 <details>
-  <summary>ClassHunter</summary>
-  <ul>
-  <li><a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces"><b>USE CASE</b>: how retrieve all classes that implement one or more interfaces</a></li>
-</ul>
+	<summary><b>ClassHunter</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces">
+			<b>USE CASE</b>: how retrieve all classes that implement one or more interfaces
+			</a>
+		</li>
+		<li>
+			<a href="">
+			<b>USE CASE</b>:
+			</a>
+		</li>
+	</ul>
 </details>
 * [**USE CASE**: how retrieve all classes that implement one or more interfaces
 ](https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces)
