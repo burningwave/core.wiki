@@ -21,13 +21,13 @@
 			</a>
 		</li>
 		<li>
-			<a href="">
-			<b>USE CASE</b>:
+			<a href="https://github.com/burningwave/core/wiki/Finding-all-annotated-class">
+			<b>USE CASE</b>: finding all annotated class
 			</a>
 		</li>
 		<li>
-			<a href="">
-			<b>USE CASE</b>:
+			<a href="https://github.com/burningwave/core/wiki/How-to-scan-classes-for-specific-annotations-and-collect-its-values">
+			<b>USE CASE</b>: how to scan classes for specific annotations and collect its values
 			</a>
 		</li>
 		<li>
@@ -60,8 +60,8 @@
 
 
 * [**USE CASE**: finding where a class is loaded from](https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from)
-* [**USE CASE**: finding all annotated class](https://github.com/burningwave/core/wiki/Finding-all-annotated-class)
-* [**USE CASE**: how to scan classes for specific annotations and collect its values](https://github.com/burningwave/core/wiki/How-to-scan-classes-for-specific-annotations-and-collect-its-values)
+
+
 * [**USE CASE**: how retrieve all classes of the classpath](https://github.com/burningwave/core/wiki/How-retrieve-all-classes-of-the-classpath)
 * [**USE CASE**: how to search for all classes that have package name that matches a regex](https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-that-have-package-name-that-matches-a-regex)
 * [**USE CASE**: finding all classes that extend a base class](https://github.com/burningwave/core/wiki/Finding-all-classes-that-extend-a-base-class)
