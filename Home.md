@@ -17,11 +17,13 @@ Below you will find how to include the library in your projects and a simple cod
 </dependency>
 ```
 
+<details>
+	<summary><b>... And with</b>:</summary>
 * **Gradle Groovy**:
 ```
 implementation 'org.burningwave:core:5.2.0'
 ```
-
+</details>
 * **Gradle Kotlin**:
 ```
 implementation("org.burningwave:core:5.2.0")
