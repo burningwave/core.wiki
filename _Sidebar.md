@@ -4,7 +4,9 @@
 ## Examples:
 <details>
   <summary>ClassHunter</summary>
-  <a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces"><b>USE CASE</b>: how retrieve all classes that implement one or more interfaces</a>
+  <ul>
+  <li><a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces"><b>USE CASE</b>: how retrieve all classes that implement one or more interfaces</a></li>
+</ul>
 </details>
 * [**USE CASE**: how retrieve all classes that implement one or more interfaces
 ](https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces)
