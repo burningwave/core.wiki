@@ -31,41 +31,54 @@
 			</a>
 		</li>
 		<li>
-			<a href="">
-			<b>USE CASE</b>:
+			<a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-of-the-classpath">
+			<b>USE CASE</b>: how retrieve all classes of the classpath
 			</a>
 		</li>
 		<li>
-			<a href="">
-			<b>USE CASE</b>:
+			<a href="https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-that-have-package-name-that-matches-a-regex">
+			<b>USE CASE</b>: how to search for all classes that have package name that matches a regex
 			</a>
 		</li>
 		<li>
-			<a href="">
-			<b>USE CASE</b>:
+			<a href="https://github.com/burningwave/core/wiki/Finding-all-classes-that-extend-a-base-class">
+			<b>USE CASE</b>: finding all classes that extend a base class
 			</a>
 		</li>
 		<li>
-			<a href="">
-			<b>USE CASE</b>:
+			<a href="https://github.com/burningwave/core/wiki/Finding-all-classes-that-have-at-least-2-protected-fields">
+			<b>USE CASE</b>: finding all classes that have at least 2 protected fields
 			</a>
 		</li>
 		<li>
-			<a href="">
-			<b>USE CASE</b>:
+			<a href="https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-a-constructor-that-takes-a-specific-type-as-first-parameter-and-with-at-least-2-methods-that-begin-for-a-given-string">
+			<b>USE CASE</b>: how search for all classes with a constructor that takes a specific type as first parameter and with at least 2 methods that begin for a given string
+			</a>
+		</li>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later">
+			<b>USE CASE</b>: finding all classes for module name (Java 9 and later)
 			</a>
 		</li>
 	</ul>
 </details>
-
-
-* [**USE CASE**: finding where a class is loaded from](https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from)
-
-
-* [**USE CASE**: how retrieve all classes of the classpath](https://github.com/burningwave/core/wiki/How-retrieve-all-classes-of-the-classpath)
-* [**USE CASE**: how to search for all classes that have package name that matches a regex](https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-that-have-package-name-that-matches-a-regex)
-* [**USE CASE**: finding all classes that extend a base class](https://github.com/burningwave/core/wiki/Finding-all-classes-that-extend-a-base-class)
-* [**USE CASE**: finding all classes that have at least 2 protected fields](https://github.com/burningwave/core/wiki/Finding-all-classes-that-have-at-least-2-protected-fields)
-* [**USE CASE**: how search for all classes with a constructor that takes a specific type as first parameter and with at least 2 methods that begin for a given string](https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-a-constructor-that-takes-a-specific-type-as-first-parameter-and-with-at-least-2-methods-that-begin-for-a-given-string)
-* [**USE CASE**: finding all classes for module name (Java 9 and later)](https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later))
-* [**USE CASE**: extending classes at runtime and invoking its methods with and without use of the reflection](https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection)
+<details>
+	<summary>ClassPathHunter</summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from">
+			<b>USE CASE</b>: finding where a class is loaded from
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
+	<summary>ClassFactory</summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection">
+			<b>USE CASE</b>: extending classes at runtime and invoking its methods with and without use of the reflection
+			</a>
+		</li>
+	</ul>
+</details>
