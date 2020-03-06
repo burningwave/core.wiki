@@ -63,7 +63,7 @@
 	</ul>
 </details>
 <details>
-	<summary>ClassPathHunter</summary>
+	<summary><b>ClassPathHunter</b></summary>
 	<ul>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from">
@@ -73,7 +73,7 @@
 	</ul>
 </details>
 <details>
-	<summary>ClassFactory</summary>
+	<summary><b>ClassFactory</b></summary>
 	<ul>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection">
