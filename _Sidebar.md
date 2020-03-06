@@ -11,15 +11,54 @@
 			</a>
 		</li>
 		<li>
+			<a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces">
+			<b>USE CASE</b>: how retrieve all classes that implement one or more interfaces
+			</a>
+		</li>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter">
+			<b>USE CASE</b>: how search for all classes with methods whose name begins for a given string and that takes a specific type as its first parameter
+			</a>
+		</li>
+		<li>
+			<a href="">
+			<b>USE CASE</b>:
+			</a>
+		</li>
+		<li>
+			<a href="">
+			<b>USE CASE</b>:
+			</a>
+		</li>
+		<li>
+			<a href="">
+			<b>USE CASE</b>:
+			</a>
+		</li>
+		<li>
+			<a href="">
+			<b>USE CASE</b>:
+			</a>
+		</li>
+		<li>
+			<a href="">
+			<b>USE CASE</b>:
+			</a>
+		</li>
+		<li>
+			<a href="">
+			<b>USE CASE</b>:
+			</a>
+		</li>
+		<li>
 			<a href="">
 			<b>USE CASE</b>:
 			</a>
 		</li>
 	</ul>
 </details>
-* [**USE CASE**: how retrieve all classes that implement one or more interfaces
-](https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces)
-* [**USE CASE**: how search for all classes with methods whose name begins for a given string and that takes a specific type as its first parameter](https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter)
+
+
 * [**USE CASE**: finding where a class is loaded from](https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from)
 * [**USE CASE**: finding all annotated class](https://github.com/burningwave/core/wiki/Finding-all-annotated-class)
 * [**USE CASE**: how to scan classes for specific annotations and collect its values](https://github.com/burningwave/core/wiki/How-to-scan-classes-for-specific-annotations-and-collect-its-values)
