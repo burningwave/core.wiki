@@ -18,7 +18,7 @@ Below you will find how to include the library in your projects and a simple cod
 ```
 
 <details>
-	<summary><b>... And with</b>:</summary>
+	<summary><b>... And with (click to expand</b>:</summary>
 	<br/>
 	<ul><li><b>Gradle Groovy</b>:</li></ul>
 	<pre>implementation 'org.burningwave:core:5.2.0'</pre>
@@ -48,7 +48,7 @@ Below you will find how to include the library in your projects and a simple cod
 	<ul><li><b>PURL</b>:</li></ul>
 	<pre>pkg:maven/org.burningwave/core@5.2.0</pre>
 </details>
-
+</br>
 ## ... And now the code: let's retrieve all classes of the runtime classpath!
 ```java
 import java.util.Collection;
