@@ -34,9 +34,9 @@ Below you will find how to include the library in your projects and a simple cod
 	<br/>
 	<ul><li><b>Groovy Grape</b>:</li></ul>
 	<pre>
-		@Grapes(
-  			@Grab(group='org.burningwave', module='core', version='5.2.0')
-		)
+	@Grapes(
+  		@Grab(group='org.burningwave', module='core', version='5.2.0')
+	)
 	</pre>
 	<br/>
 	<ul><li><b>Leiningen</b>:</li></ul>
