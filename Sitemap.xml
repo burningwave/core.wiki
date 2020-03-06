@@ -52,4 +52,8 @@
 		<loc>https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later)</loc>
 		<priority>1.0</priority>
 	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection</loc>
+		<priority>1.0</priority>
+	</url>
 </urlset>
