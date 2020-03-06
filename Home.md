@@ -25,17 +25,13 @@ Below you will find how to include the library in your projects and a simple cod
 	<br/>
 	<ul><li><b>Gradle Kotlin</b>:</li></ul>
 	<pre>implementation("org.burningwave:core:5.2.0")</pre>
+	<br/>
+	<ul><li><b>Scala</b>:</li></ul>
+	<pre>libraryDependencies += "org.burningwave" % "core" % "5.2.0"</pre>
+	<br/>
+	<ul><li><b>Apache Ivy</b>:</li></ul>
+	<pre><dependency org="org.burningwave" name="core" rev="5.2.0" /></pre>
 </details>
-
-* **Scala**:
-```
-libraryDependencies += "org.burningwave" % "core" % "5.2.0"
-```
-
-* **Apache Ivy**:
-```
-<dependency org="org.burningwave" name="core" rev="5.2.0" />
-```
 
 * **Groovy Grape**:
 ```
