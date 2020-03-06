@@ -44,7 +44,7 @@ public class ExtendingClassOnRuntime {
         Virtual virtualObject = (Virtual)object;
         //Invoke by using reflection
         virtualObject.invoke("printSomeThing");
-        //invoke by using MethodHandle
+        //Invoke by using MethodHandle
         virtualObject.invokeDirect("printSomeThing");
         
         System.out.println((Integer)virtualObject.invokeDirect("getNumber"));
