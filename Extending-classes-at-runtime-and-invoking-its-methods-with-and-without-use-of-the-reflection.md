@@ -38,16 +38,16 @@ public class ExtendingClassOnRuntime {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         ClassFactory classFactory = componentSupplier.getClassFactory();
         Class<?> generatedClass =
-        	classFactory.getOrBuild(
-        		ExtendingClassOnRuntime.class.getClassLoader(),
-        		"packagename.MyExtendedClass",
-        		unitSG
-        	);
+            classFactory.getOrBuild(
+        	    ExtendingClassOnRuntime.class.getClassLoader(),
+        	    "packagename.MyExtendedClass",
+        	    unitSG
+            );
         ToBeExtended generatedClassObject =
-        	ConstructorHelper.newInstanceOf(generatedClass);
+            ConstructorHelper.newInstanceOf(generatedClass);
         generatedClassObject.printSomeThing();
         System.out.println(
-        	((MyInterface)generatedClassObject).getNumber().toString()
+            ((MyInterface)generatedClassObject).getNumber().toString()
         );
         //You can also invoke methods by casting to Virtual (an interface offered by the
         //library for faciliate use of runtime generated classes)
@@ -57,14 +57,14 @@ public class ExtendingClassOnRuntime {
         //Invoke by using MethodHandle
         virtualObject.invokeDirect("printSomeThing");
         System.out.println(
-        	((Integer)virtualObject.invokeDirect("getNumber")).toString()
+            ((Integer)virtualObject.invokeDirect("getNumber")).toString()
         );
     }   
 
     public static class ToBeExtended {
 
         public void printSomeThing() {
-        	System.out.println("Called");
+            System.out.println("Called");
         }
 
     }
