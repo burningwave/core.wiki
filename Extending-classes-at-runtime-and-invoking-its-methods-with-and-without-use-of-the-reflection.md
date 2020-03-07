@@ -1,8 +1,9 @@
 For this purpose is necessary the use of **ClassFactory** component and of the **sources generating components**. Once the source has been generated through **UnitSourceGenerator**, it must be passed to ClassFactory with the ClassLoader where you want to define new generated class: once the class has been compiled and loaded, it is possible to invoke its methods in severals ways as shown at the end of this example:
 ```java
-import static org.burningwave.core.assembler.StaticComponentsContainer.Classes;
-import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
+package example.classfactory;
 
+import static org.burningwave.core.assembler.StaticComponentsContainer.ConstructorHelper;
+import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
 
 import java.lang.reflect.Modifier;
 
@@ -38,12 +39,11 @@ public class ExtendingClassOnRuntime {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         ClassFactory classFactory = componentSupplier.getClassFactory();
         Class<?> generatedClass = classFactory.getOrBuild(ExtendingClassOnRuntime.class.getClassLoader(), "packagename.MyExtendedClass", unitSG);
-        ToBeExtended object = (ToBeExtended)
-            Classes.getDeclaredConstructor(generatedClass, ctor -> ctor.getParameters().length == 0).newInstance();
-        object.printSomeThing();
-        ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, ((MyInterface)object).getNumber().toString());
+        ToBeExtended generatedClassObject = ConstructorHelper.newInstanceOf(generatedClass);
+        generatedClassObject.printSomeThing();
+        ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, ((MyInterface)generatedClassObject).getNumber().toString());
         //You can also invoke methods by casting to Virtual (an interface offered by the library for faciliate use of runtime generated classes)
-        Virtual virtualObject = (Virtual)object;
+        Virtual virtualObject = (Virtual)generatedClassObject;
         //Invoke by using reflection
         virtualObject.invoke("printSomeThing");
         //Invoke by using MethodHandle
@@ -60,7 +60,7 @@ public class ExtendingClassOnRuntime {
 
     }
 
-    public interface MyInterface {
+    public static interface MyInterface {
 
         public Integer getNumber();
 
