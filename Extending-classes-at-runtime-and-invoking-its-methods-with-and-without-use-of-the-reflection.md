@@ -55,7 +55,7 @@ public class ExtendingClassOnRuntime {
     public static class ToBeExtended {
 
         public void printSomeThing() {
-        	ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, "Called");
+            ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, "Called");
         }
 
     }
