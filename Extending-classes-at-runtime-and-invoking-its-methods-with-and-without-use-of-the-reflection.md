@@ -39,7 +39,7 @@ public class ExtendingClassOnRuntime {
         ClassFactory classFactory = componentSupplier.getClassFactory();
         Class<?> generatedClass = classFactory.getOrBuild(ExtendingClassOnRuntime.class.getClassLoader(), "packagename.MyExtendedClass", unitSG);
         ToBeExtended object = (ToBeExtended)
-            Classes.getDeclaredConstructors(generatedClass, ctor -> ctor.getParameters().length == 0).stream().findFirst().get().newInstance();
+            Classes.getDeclaredConstructor(generatedClass, ctor -> ctor.getParameters().length == 0).newInstance();
         object.printSomeThing();
         ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, ((MyInterface)object).getNumber().toString());
         //You can also invoke methods by casting to Virtual (an interface offered by the library for faciliate use of runtime generated classes)
