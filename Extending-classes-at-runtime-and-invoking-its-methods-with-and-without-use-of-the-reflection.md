@@ -39,7 +39,7 @@ public class ExtendingClassOnRuntime {
         ClassFactory classFactory = componentSupplier.getClassFactory();
         Class<?> generatedClass =
             classFactory.getOrBuild(
-        	    ExtendingClassOnRuntime.class.getClassLoader(),
+        	   ExtendingClassOnRuntime.class.getClassLoader(),
         	    "packagename.MyExtendedClass",
         	    unitSG
             );
