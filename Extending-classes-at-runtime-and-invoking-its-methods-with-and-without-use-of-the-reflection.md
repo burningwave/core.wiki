@@ -1,6 +1,8 @@
 For this purpose is necessary the use of **ClassFactory** component and of the **sources generating components**. Once the source has been generated through **UnitSourceGenerator**, it must be passed to ClassFactory with the ClassLoader where you want to define new generated class: once the class has been compiled and loaded, it is possible to invoke its methods in severals ways as shown at the end of this example:
 ```java
 import static org.burningwave.core.assembler.StaticComponentsContainer.Classes;
+import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
+
 
 import java.lang.reflect.Modifier;
 
@@ -21,7 +23,7 @@ public class ExtendingClassOnRuntime {
                 TypeDeclarationSourceGenerator.create("MyExtendedClass")
             ).addModifier(
                 Modifier.PUBLIC
-            //generating new method
+            //generating new method that ovveride MyInterface.getNumber()
             ).addMethod(
                 FunctionSourceGenerator.create("getNumber")
                 .setReturnType(Integer.class)
@@ -32,14 +34,14 @@ public class ExtendingClassOnRuntime {
                 MyInterface.class
             ).expands(ToBeExtended.class)
         );
-        System.out.println("\nGenerated code:\n" + unitSG.make());
+        ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, "\nGenerated code:\n" + unitSG.make());
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         ClassFactory classFactory = componentSupplier.getClassFactory();
         Class<?> generatedClass = classFactory.getOrBuild(ExtendingClassOnRuntime.class.getClassLoader(), "packagename.MyExtendedClass", unitSG);
         ToBeExtended object = (ToBeExtended)
             Classes.getDeclaredConstructors(generatedClass, ctor -> ctor.getParameters().length == 0).stream().findFirst().get().newInstance();
         object.printSomeThing();
-        System.out.println(((MyInterface)object).getNumber());
+        ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, ((MyInterface)object).getNumber().toString());
         //You can also invoke methods by casting to Virtual (an interface offered by the library for faciliate use of runtime generated classes)
         Virtual virtualObject = (Virtual)object;
         //Invoke by using reflection
@@ -47,13 +49,13 @@ public class ExtendingClassOnRuntime {
         //Invoke by using MethodHandle
         virtualObject.invokeDirect("printSomeThing");
         
-        System.out.println((Integer)virtualObject.invokeDirect("getNumber"));
+        ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, ((Integer)virtualObject.invokeDirect("getNumber")).toString());
     }   
 
     public static class ToBeExtended {
 
         public void printSomeThing() {
-            System.out.println("Entered");
+        	ManagedLoggersRepository.logInfo(ExtendingClassOnRuntime.class, "Called");
         }
 
     }
