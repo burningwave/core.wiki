@@ -32,7 +32,9 @@ public class Finder {
                 MethodCriteria.byScanUpTo((lastClassInHierarchy, currentScannedClass) -> {
                     return lastClassInHierarchy.equals(currentScannedClass);
                 }).allThat((method) -> {
-                    return method.getAnnotations() != null && method.getAnnotations().length > 0;
+                    return
+                        method.getAnnotations() != null &&
+                        method.getAnnotations().length > 0;
                 })
             )
         );
