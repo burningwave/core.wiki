@@ -11,11 +11,6 @@
 			</a>
 		</li>
 		<li>
-			<a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces">
-			<b>USE CASE</b>: how retrieve all classes that implement one or more interfaces
-			</a>
-		</li>
-		<li>
 			<a href="https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter">
 			<b>USE CASE</b>: how search for all classes with methods whose name begins for a given string and that takes a specific type as its first parameter
 			</a>
