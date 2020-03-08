@@ -23,7 +23,7 @@ public class ExtendingClassOnRuntime {
                 TypeDeclarationSourceGenerator.create("MyExtendedClass")
             ).addModifier(
                 Modifier.PUBLIC
-            //generating new method that ovveride MyInterface.getNumber()
+            //generating new method that override MyInterface.getNumber()
             ).addMethod(
                 FunctionSourceGenerator.create("getNumber")
                 .setReturnType(Integer.class)
@@ -39,9 +39,9 @@ public class ExtendingClassOnRuntime {
         ClassFactory classFactory = componentSupplier.getClassFactory();
         Class<?> generatedClass =
             classFactory.getOrBuild(
-        	    ExtendingClassOnRuntime.class.getClassLoader(),
-        	    "packagename.MyExtendedClass",
-        	    unitSG
+        	ExtendingClassOnRuntime.class.getClassLoader(),
+        	"packagename.MyExtendedClass",
+        	unitSG
             );
         ToBeExtended generatedClassObject =
             ConstructorHelper.newInstanceOf(generatedClass);
