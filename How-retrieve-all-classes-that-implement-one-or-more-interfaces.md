@@ -1,5 +1,7 @@
 **Here the solution**:
 ```java
+import java.io.Closeable;
+import java.io.Serializable;
 import java.util.Collection;
 
 import org.burningwave.core.assembler.ComponentContainer;
@@ -28,17 +30,17 @@ public class Finder {
             ClassCriteria.create().byClasses((uploadedClasses, currentScannedClass) ->
                 //[1]here you recall the uploaded class by "useClasses" method.
                 //In this case we're looking for all classes that implement
-				//java.io.Closeable or java.io.Serializable
+                //java.io.Closeable or java.io.Serializable
                 uploadedClasses.get(Closeable.class).isAssignableFrom(currentScannedClass) ||
                 uploadedClasses.get(Serializable.class).isAssignableFrom(currentScannedClass)
             ).useClasses(
                 //With this directive we ask the library to load one or more classes 
-				//to be used for comparisons:
+                //to be used for comparisons:
                 //it serves to eliminate the problem that a class, loaded by different
-				//class loaders, turns out to be different for the 
-				//comparison operators (e.g. The isAssignableFrom method).
+                //class loaders, turns out to be different for the 
+                //comparison operators (e.g. The isAssignableFrom method).
                 //If you call this method, you must retrieve the uploaded class 
-				//in all methods that support this feature like in the point[1]
+                //in all methods that support this feature like in the point[1]
                 Closeable.class,
                 Serializable.class
             )
