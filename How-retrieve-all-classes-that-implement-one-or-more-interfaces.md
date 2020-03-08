@@ -38,9 +38,9 @@ public class Finder {
                 //to be used for comparisons:
                 //it serves to eliminate the problem that a class, loaded by different
                 //class loaders, turns out to be different for the 
-                //comparison operators (e.g. The isAssignableFrom method).
+                //comparison operators (e.g. the isAssignableFrom method).
                 //If you call this method, you must retrieve the uploaded class 
-                //in all methods that support this feature like in the point[1]
+                //in all methods that support this feature like the method at the point[1]
                 Closeable.class,
                 Serializable.class
             )
