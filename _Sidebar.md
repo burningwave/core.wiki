@@ -1,11 +1,11 @@
 ### [**Official site**](https://www.burningwave.org/)
-<hr style="height: 1px; padding: 0; margin: 10px 0"/>
+<hr style="height: 1px; padding: 0; margin: 10px 0">
 
 ### [Overview and configuration](https://github.com/burningwave/core/wiki/Overview-and-configuration)
-<hr size="1"/>
+<hr style="height: 1px; padding: 0; margin: 10px 0">
 
 ### [**Get started**](https://github.com/burningwave/core/wiki)
-<hr size="1"/>
+<hr style="height: 1px; padding: 0; margin: 10px 0">
 
 ### Examples:
 <details>
