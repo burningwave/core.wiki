@@ -58,5 +58,26 @@ public StreamHelper getStreamHelper();
 ```
 ... That can be used within your application, simply adding as follow:
 ```java
+package org.burningwave.core.examples.componentcontainer;
 
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.io.StreamHelper;
+
+public class RetrievingDynamicComponentContainerAndComponents {
+
+    public void execute() throws Throwable {
+        //In this case we are retrieving the singleton component container instance
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        
+        //In this case we are creating a component container
+        ComponentSupplier customComponentSupplier =
+            ComponentContainer.create("your-custom-properties-file.properties");
+        
+        StreamHelper streamHelper = componentSupplier.getStreamHelper();
+        StreamHelper streamHelper2 = customComponentSupplier.getStreamHelper();
+       
+    }   
+
+}
 ```
