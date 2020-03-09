@@ -42,7 +42,7 @@ public class UseOfStaticComponentsExample {
 }
 ```
 ### Configuration
-The configuration of this type of component container is done via **burningwave.static.properties** file or via **burningwave.static.default.properties** file: the library searches for the first file respectively and if it does not find the second one or otherwise sets the default configuration programmatically. Here an example of a **burningwave.static.properties** file:
+The configuration of this type of container is done via **burningwave.static.properties** file or via **burningwave.static.default.properties** file: the library searches for the first file respectively and if it does not find the second one or otherwise sets the default configuration programmatically. Here an example of a **burningwave.static.properties** file:
 ```properties
 managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
 #managed-logger.repository=org.burningwave.core.SimpleManagedLoggerRepository
@@ -105,7 +105,7 @@ public class RetrievingDynamicComponentContainerAndComponents {
 }
 ```
 ### Configuration
-The configuration of this type of component container is done via properties file: if you use the singleton instance obtained via ComponentContainer.getInstance() method, you must create a **burningwave.properties** file and put it on base path of your classpath project. If no configuration file is found the singleton instance will be builded with this default configuration properties values:
+The configuration of this type of container is done via properties file: if you use the singleton instance obtained via ComponentContainer.getInstance() method, you must create a **burningwave.properties** file and put it on base path of your classpath project. If no configuration file is found the singleton instance will be builded with this default configuration properties values:
 ```properties
 class-hunter.path-memory-class-loader.parent=componentSupplier.getMemoryClassLoader()
 memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
