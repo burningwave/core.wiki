@@ -53,7 +53,7 @@ managed-logger.repository.logging.debug.disabled-for=\
 streams.default-buffer-size=0.5Kb
 cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
-streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
+#streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
 ```
 ## Dynamic component container
 It is represented by the **org.burningwave.core.assembler.ComponentContainer** class that provides the following methods for each component supplied:
