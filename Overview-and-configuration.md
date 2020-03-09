@@ -2,6 +2,7 @@
 The component containers contain a set of dynamic components and could be of two types:
 * **Static component container**
 * **Dynamic component container**
+
 More than one dynamic container can be created, while only one static container can exists.
 
 ## Static component container
