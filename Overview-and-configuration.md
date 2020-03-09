@@ -1,5 +1,5 @@
 **Burningwave Core** is based on the concept of component and component container. A **component** is a dynamic object that perform functionality related to the domain it belong to.
-The component containers contain a set of dynamic components and could be of two types:
+A **component container** contains a set of dynamic components and could be of two types:
 * **static component container**
 * **dynamic component container**
 
