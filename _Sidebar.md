@@ -1,10 +1,12 @@
 ### [**Official site**](https://www.burningwave.org/)
-<hr style="height:1px;">
+<hr style="height:1px;"/>
 
 ### [Overview and configuration](https://github.com/burningwave/core/wiki/Overview-and-configuration)
-***
+<hr style="height:1px;"/>
+
 ### [**Get started**](https://github.com/burningwave/core/wiki)
-***
+<hr style="height:1px;"/>
+
 ### Examples:
 <details>
 	<summary><b>ClassHunter</b></summary>
