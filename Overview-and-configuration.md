@@ -38,6 +38,20 @@ public class UseOfStaticComponentsExample {
     }
 }
 ```
+### Configuration
+The configuration of this type of component container is done via burningwave.static.properties file or via burningwave.static.default.properties file: the library searches for the first file respectively and if it does not find the second one or otherwise sets the default configuration programmatically.
+```properties
+managed-logger.repository=org.burningwave.core.SimpleManagedLoggerRepository
+managed-logger.repository.enabled=true
+managed-logger.repository.logging.debug.disabled-for=\
+	org.burningwave.core.io.FileSystemScanner;\
+	org.burningwave.core.io.FileSystemItem;\
+	org.burningwave.core.classes.PathMemoryClassLoader;\
+	org.burningwave.core.classes.MemoryClassLoader;
+streams.default-buffer-size=0.5Kb
+cache.type=sync
+streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
+```
 ## Dynamic component container
 The dynamic container is represented by the **org.burningwave.core.assembler.ComponentContainer** class that provides the following methods for each component supplied:
 ```java
