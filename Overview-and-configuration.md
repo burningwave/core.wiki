@@ -2,7 +2,7 @@
 The component containers contain a set of dynamic components and could be of two types: dynamic type and static type. More than one dynamic container can be created, while only one static container can exists.
 
 ## Static component container
-The static container is represented by the **org.burningwave.core.assembler.StaticComponentsContainer** class and provides the following components:
+The static container is represented by the **org.burningwave.core.assembler.StaticComponentContainer** class and provides the following components:
 ```java
     public static final org.burningwave.core.ManagedLogger.Repository ManagedLoggersRepository;
     public static final org.burningwave.core.Throwables Throwables;
