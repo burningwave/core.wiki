@@ -37,7 +37,7 @@ public class UseOfStaticComponentsExample {
 ```
 ## Dynamic component container
 The dynamic container is represented by the **org.burningwave.core.assembler.ComponentContainer** class and provides the following methods for each component:
-```
+```java
 public PropertyAccessor.ByFieldOrByMethod getByFieldOrByMethodPropertyAccessor();
 public PropertyAccessor.ByMethodOrByField getByMethodOrByFieldPropertyAccessor();
 public ByteCodeHunter getByteCodeHunter();
