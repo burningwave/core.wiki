@@ -4,6 +4,7 @@ A **component container** contains a set of dynamic components and could be of t
 * **dynamic component container**
 
 More than one dynamic container can be created, while only one static container can exists.
+<br/>
 
 ## Static component container
 It is represented by the **org.burningwave.core.assembler.StaticComponentContainer** class that provides the following fields for each component supplied:
