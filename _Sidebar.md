@@ -1,10 +1,9 @@
 ### [**Official site**](https://www.burningwave.org/)
-<hr style="border: 0; border-top: 1px solid #ddd;">
-
+***
 ### [Overview and configuration](https://github.com/burningwave/core/wiki/Overview-and-configuration)
-__
+***
 ### [**Get started**](https://github.com/burningwave/core/wiki)
-__
+***
 ### Examples:
 <details>
 	<summary><b>ClassHunter</b></summary>
