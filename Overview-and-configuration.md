@@ -121,7 +121,7 @@ memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 paths.class-factory.class-repositories=${classPaths}
 #The resources below can be retrieved through PathHelper component by method getPaths. In this case you must call
-#ComponentContainer.create("custom-config-file.properties").getPathHelper().getPaths("your-custom-path1")
+#ComponentContainer.getInstance().getPathHelper().getPaths("your-custom-path1")
 paths.your-custom-path1=C:/some-folder;C:/another-folder;
 ```
 ***
