@@ -115,7 +115,7 @@ Instead if you create the a component container instance through ComponentContai
 ComponentContainer.create("org/burningwave/custom-config-file.properties")
 ```
 Here an example of a properties configuration file:
-```
+```properties
 class-hunter.path-memory-class-loader.parent=componentSupplier.getMemoryClassLoader()
 memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
