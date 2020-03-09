@@ -8,21 +8,22 @@ More than one dynamic container can be created, while only one static container 
 ## Static component container
 It is represented by the **org.burningwave.core.assembler.StaticComponentContainer** class that provides the following fields for each component supplied:
 ```java
-public static final org.burningwave.core.ManagedLogger.Repository ManagedLoggersRepository;
-public static final org.burningwave.core.Throwables Throwables;
 public static final org.burningwave.core.jvm.LowLevelObjectsHandler.ByteBufferDelegate ByteBufferDelegate;
 public static final org.burningwave.core.Cache Cache;
-public static final org.burningwave.core.Strings Strings;
-public static final org.burningwave.core.Strings.Paths Paths;
-public static final org.burningwave.core.io.Streams Streams;
+public static final org.burningwave.core.classes.Classes Classes;
+public static final org.burningwave.core.reflection.ConstructorHelper ConstructorHelper;
+public static final org.burningwave.core.io.FileSystemHelper FileSystemHelper;
+public static final org.burningwave.core.reflection.FieldHelper FieldHelper;
 public static final org.burningwave.core.iterable.Properties GlobalProperties;
 public static final org.burningwave.core.jvm.JVMInfo JVMInfo;
 public static final org.burningwave.core.jvm.LowLevelObjectsHandler LowLevelObjectsHandler;
-public static final org.burningwave.core.classes.Classes Classes;
+public static final org.burningwave.core.ManagedLogger.Repository ManagedLoggersRepository;
 public static final org.burningwave.core.classes.MemberFinder MemberFinder;
-public static final org.burningwave.core.reflection.ConstructorHelper ConstructorHelper;
-public static final org.burningwave.core.reflection.FieldHelper FieldHelper;
 public static final org.burningwave.core.reflection.MethodHelper MethodHelper;
+public static final org.burningwave.core.Strings.Paths Paths;
+public static final org.burningwave.core.io.Streams Streams;
+public static final org.burningwave.core.Strings Strings;
+public static final org.burningwave.core.Throwables Throwables;
 ```
 
 ... That can be used within your application, simply adding a static import to your compilation unit, i.e.:
@@ -67,7 +68,6 @@ public Classes.Loaders getClassesLoaders();
 public ClassHunter getClassHunter();
 public ClassPathHunter getClassPathHunter();
 public ConcurrentHelper getConcurrentHelper();
-public FileSystemHelper getFileSystemHelper();
 public FileSystemScanner getFileSystemScanner();
 public FunctionalInterfaceFactory getFunctionalInterfaceFactory();
 public IterableObjectHelper getIterableObjectHelper();
