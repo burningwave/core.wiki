@@ -56,3 +56,7 @@ public MemoryClassLoader getMemoryClassLoader();
 public PathHelper getPathHelper();
 public StreamHelper getStreamHelper();
 ```
+... That can be used within your application, simply adding as follow:
+```java
+
+```
