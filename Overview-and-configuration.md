@@ -70,7 +70,7 @@ public class RetrievingDynamicComponentContainerAndComponents {
         //In this case we are retrieving the singleton component container instance
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         
-        //In this case we are creating a component container
+        //In this case we are creating a component container by using a custom configuration file
         ComponentSupplier customComponentSupplier =
             ComponentContainer.create("your-custom-properties-file.properties");
         
