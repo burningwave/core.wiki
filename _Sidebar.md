@@ -1,9 +1,9 @@
-### [**Official site**](https://www.burningwave.org/)
-___
+``### [**Official site**](https://www.burningwave.org/)
+_
 ### [Overview and configuration](https://github.com/burningwave/core/wiki/Overview-and-configuration)
-___
+_
 ### [**Get started**](https://github.com/burningwave/core/wiki)
-___
+_
 ### Examples:
 <details>
 	<summary><b>ClassHunter</b></summary>
