@@ -5,7 +5,7 @@ The component containers contain a set of dynamic components and could be of two
 More than one dynamic container can be created, while only one static container can exists.
 
 ## Static component container
-The static container is represented by the **org.burningwave.core.assembler.StaticComponentContainer** class that provides the following fields for each component supplied:
+It is represented by the **org.burningwave.core.assembler.StaticComponentContainer** class that provides the following fields for each component supplied:
 ```java
 public static final org.burningwave.core.ManagedLogger.Repository ManagedLoggersRepository;
 public static final org.burningwave.core.Throwables Throwables;
@@ -54,7 +54,7 @@ cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 ```
 ## Dynamic component container
-The dynamic container is represented by the **org.burningwave.core.assembler.ComponentContainer** class that provides the following methods for each component supplied:
+It is represented by the **org.burningwave.core.assembler.ComponentContainer** class that provides the following methods for each component supplied:
 ```java
 public PropertyAccessor.ByFieldOrByMethod getByFieldOrByMethodPropertyAccessor();
 public PropertyAccessor.ByMethodOrByField getByMethodOrByFieldPropertyAccessor();
