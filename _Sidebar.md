@@ -1,5 +1,4 @@
-###[**Official site**](https://www.burningwave.org/)
-
+### [**Official site**](https://www.burningwave.org/)
 ##
 ### [Overview and configuration](https://github.com/burningwave/core/wiki/Overview-and-configuration)
 ##
