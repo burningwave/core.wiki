@@ -56,6 +56,8 @@ cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 #streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
 ```
+<br/>
+
 ## Dynamic component container
 It is represented by the **org.burningwave.core.assembler.ComponentContainer** class that provides the following methods for each component supplied:
 ```java
