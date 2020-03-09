@@ -2,7 +2,7 @@
 The component containers contain a set of dynamic components and could be of two types: dynamic type and static type. More than one dynamic container can be created, while only one static container can exists.
 
 ## Static component container
-The static container is represented by the **org.burningwave.core.assembler.StaticComponentContainer** class and provides the following components:
+The static container is represented by the **org.burningwave.core.assembler.StaticComponentContainer** class and provides the following fields:
 ```java
 public static final org.burningwave.core.ManagedLogger.Repository ManagedLoggersRepository;
 public static final org.burningwave.core.Throwables Throwables;
@@ -21,7 +21,7 @@ public static final org.burningwave.core.reflection.FieldHelper FieldHelper;
 public static final org.burningwave.core.reflection.MethodHelper MethodHelper;
 ```
 
-To use these components within your application, simply add a static import to your compilation unit, i.e.:
+... That can be used within your application, simply adding a static import to your compilation unit, i.e.:
 ```java
 package org.burningwave.core.examples.staticcomponents;
 
@@ -35,5 +35,24 @@ public class UseOfStaticComponentsExample {
     }
 }
 ```
-
-
+## Dynamic component container
+The dynamic container is represented by the **org.burningwave.core.assembler.ComponentContainer** class and provides the following methods for each component:
+```
+public PropertyAccessor.ByFieldOrByMethod getByFieldOrByMethodPropertyAccessor();
+public PropertyAccessor.ByMethodOrByField getByMethodOrByFieldPropertyAccessor();
+public ByteCodeHunter getByteCodeHunter();
+public ClassFactory getClassFactory();
+public SourceCodeHandler getSourceCodeHandler();
+public Classes.Loaders getClassesLoaders();
+public ClassHunter getClassHunter();
+public ClassPathHunter getClassPathHunter();
+public ConcurrentHelper getConcurrentHelper();
+public FileSystemHelper getFileSystemHelper();
+public FileSystemScanner getFileSystemScanner();
+public FunctionalInterfaceFactory getFunctionalInterfaceFactory();
+public IterableObjectHelper getIterableObjectHelper();
+public JavaMemoryCompiler getJavaMemoryCompiler();
+public MemoryClassLoader getMemoryClassLoader();
+public PathHelper getPathHelper();
+public StreamHelper getStreamHelper();
+```
