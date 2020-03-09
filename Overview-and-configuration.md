@@ -25,8 +25,8 @@ To use these components within your application, simply add a static import to y
 ```java
 package org.burningwave.core.examples.staticcomponents;
 
-import static org.burningwave.core.assembler.StaticComponentsContainer.Classes;
-import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
+import static org.burningwave.core.assembler.StaticComponentContainer.Classes;
+import static org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggersRepository;
 
 public class UseOfStaticComponentsExample {
     
