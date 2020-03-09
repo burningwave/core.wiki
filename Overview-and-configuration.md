@@ -3,7 +3,7 @@ The component containers contain a set of dynamic components and could be of two
 
 ## Static container
 The static container is included by the **org.burningwave.core.assembler.StaticComponentsContainer** class and provides the following components:
-```
+```java
     public static final org.burningwave.core.ManagedLogger.Repository ManagedLoggersRepository;
     public static final org.burningwave.core.Throwables Throwables;
     public static final org.burningwave.core.jvm.LowLevelObjectsHandler.ByteBufferDelegate ByteBufferDelegate;
@@ -22,7 +22,7 @@ The static container is included by the **org.burningwave.core.assembler.StaticC
 ```
 
 To use these components within your application, simply add a static import to your compilation unit, i.e .:
-```
+```java
 package org.burningwave.core.examples.staticcomponents;
 
 import static org.burningwave.core.assembler.StaticComponentsContainer.Classes;
