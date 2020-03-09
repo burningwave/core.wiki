@@ -1,5 +1,8 @@
 **Burningwave Core** is based on the concept of component and component container. A **component** is a dynamic object that perform functionality related to the domain it belong to.
-The component containers contain a set of dynamic components and could be of two types: dynamic type and static type. More than one dynamic container can be created, while only one static container can exists.
+The component containers contain a set of dynamic components and could be of two types:
+* **Static component container**
+* **Dynamic component container**
+More than one dynamic container can be created, while only one static container can exists.
 
 ## Static component container
 The static container is represented by the **org.burningwave.core.assembler.StaticComponentContainer** class that provides the following fields for each component supplied:
