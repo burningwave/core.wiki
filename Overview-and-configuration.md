@@ -21,7 +21,7 @@ public static final org.burningwave.core.reflection.FieldHelper FieldHelper;
 public static final org.burningwave.core.reflection.MethodHelper MethodHelper;
 ```
 
-To use these components within your application, simply add a static import to your compilation unit, i.e .:
+To use these components within your application, simply add a static import to your compilation unit, i.e.:
 ```java
 package org.burningwave.core.examples.staticcomponents;
 
