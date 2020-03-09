@@ -127,4 +127,4 @@ paths.class-factory.class-repositories=${classPaths}
 #ComponentContainer.getInstance().getPathHelper().getPaths("your-custom-path1")
 paths.your-custom-path1=C:/some-folder;C:/another-folder;
 ```
-***
+##
