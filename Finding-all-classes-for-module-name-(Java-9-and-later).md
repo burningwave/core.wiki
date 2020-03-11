@@ -13,22 +13,22 @@ import org.burningwave.core.io.PathHelper;
 
 public class Finder {
 
-	public Collection<Class<?>> find() {
-		ComponentSupplier componentSupplier = ComponentContainer.getInstance();
-		PathHelper pathHelper = componentSupplier.getPathHelper();
-		ClassHunter classHunter = componentSupplier.getClassHunter();
+    public Collection<Class<?>> find() {
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        PathHelper pathHelper = componentSupplier.getPathHelper();
+        ClassHunter classHunter = componentSupplier.getClassHunter();
 
-		SearchResult searchResult = classHunter.findBy(
-			SearchConfig.forPaths(
-					pathHelper.getMainClassPaths()
-			).by(
-				ClassCriteria.create().allThat((currentScannedClass) ->
-					currentScannedClass.getModule().getName() != null && 
-					currentScannedClass.getModule().getName().equals("jdk.xml.dom")
-				)
-			)
-		);
-		return searchResult.getClasses();
-	}
+        SearchResult searchResult = classHunter.findBy(
+            SearchConfig.forPaths(
+                    pathHelper.getMainClassPaths()
+            ).by(
+                ClassCriteria.create().allThat((currentScannedClass) ->
+                    currentScannedClass.getModule().getName() != null && 
+                    currentScannedClass.getModule().getName().equals("jdk.xml.dom")
+                )
+            )
+        );
+        return searchResult.getClasses();
+    }
 }
 ```
