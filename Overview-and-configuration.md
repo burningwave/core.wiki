@@ -88,7 +88,7 @@ public MemoryClassLoader getMemoryClassLoader();
 public PathHelper getPathHelper();
 public StreamHelper getStreamHelper();
 ```
-... That can be used within your application, simply adding as follow:
+... That can be used within your application, simply as follow:
 ```java
 package org.burningwave.core.examples.componentcontainer;
 
