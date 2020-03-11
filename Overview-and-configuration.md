@@ -57,7 +57,7 @@ cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 #streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
 ```
-The default configuration loaded programmatically if no configuration file is found is the following:
+**The default configuration loaded programmatically if no configuration file is found is the following**:
 ```properties
 managed-logger.repository=auto
 managed-logger.repository.enabled=false
