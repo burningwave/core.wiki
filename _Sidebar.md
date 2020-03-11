@@ -51,7 +51,7 @@
 			</a>
 		</li>
 		<li>
-			<a href="https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later">
+			<a href="https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later)">
 			<b>USE CASE</b>: finding all classes for module name (Java 9 and later)
 			</a>
 		</li>
