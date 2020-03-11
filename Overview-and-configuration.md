@@ -122,7 +122,7 @@ memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 paths.class-factory.class-repositories=${classPaths}
 ```
-If in your custom burningwave.properties file one of this four default properties is not found, the default value is assumed.
+**If in your custom burningwave.properties file one of this four default properties is not found, the relative default value is assumed**.
 Instead if you create a component container instance through ComponentContainer.create("your-custom-config-file.properties"), you can specify the file name of your properties file and you can locate it everywhere in your classpath project but remember to use a relative path in this case, i.e.: if you name your file "custom-config-file.properties" and put it in package "org.burningwave" you must create the component container as follow: 
 ```
 ComponentContainer.create("org/burningwave/custom-config-file.properties")
