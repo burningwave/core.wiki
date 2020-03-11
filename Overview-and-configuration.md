@@ -43,7 +43,15 @@ public class UseOfStaticComponentsExample {
 }
 ```
 ### Configuration
-The configuration of this type of container is done via **burningwave.static.properties** file or via **burningwave.static.default.properties** file: the library searches for the first file and if it does not find it, then it searches for the second file and if neither this one is found then the library sets the default configuration programmatically. Here an example of a **burningwave.static.properties** file:
+The configuration of this type of container is done via **burningwave.static.properties** file or via **burningwave.static.default.properties** file: the library searches for the first file and if it does not find it, then it searches for the second file and if neither this one is found then the library sets the default configuration programmatically. **The default configuration loaded programmatically if no configuration file is found is the following**:
+```properties
+managed-logger.repository=auto
+managed-logger.repository.enabled=false
+streams.default-buffer-size=1024
+cache.type=sync
+streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
+```
+Here an example of a **burningwave.static.properties** file:
 ```properties
 managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
 #managed-logger.repository=org.burningwave.core.SimpleManagedLoggerRepository
@@ -57,14 +65,6 @@ streams.default-buffer-size=0.5Kb
 cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 #streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
-```
-**The default configuration loaded programmatically if no configuration file is found is the following**:
-```properties
-managed-logger.repository=auto
-managed-logger.repository.enabled=false
-streams.default-buffer-size=1024
-cache.type=sync
-streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 ```
 <br/>
 
