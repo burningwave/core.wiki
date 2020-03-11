@@ -128,7 +128,7 @@ If you create a component container instance through method ComponentContainer.c
 ```
 ComponentContainer.create("org/burningwave/custom-config-file.properties")
 ```
-Here an example of a properties configuration file:
+Here an example of a **burningwave.properties** file:
 ```properties
 class-hunter.path-memory-class-loader.parent=componentSupplier.getMemoryClassLoader()
 memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
