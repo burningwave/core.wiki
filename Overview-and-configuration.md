@@ -39,6 +39,7 @@ public class UseOfStaticComponentsExample {
     public void yourMethod(){
         ManagedLoggersRepository.logInfo(UseOfStaticComponentsExample.class, Classes.getId(this));
     }
+
 }
 ```
 ### Configuration
@@ -56,6 +57,14 @@ streams.default-buffer-size=0.5Kb
 cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 #streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
+```
+**The default configuration loaded programmatically if no configuration file is found is the following**:
+```properties
+managed-logger.repository=auto
+managed-logger.repository.enabled=false
+streams.default-buffer-size=1024
+cache.type=sync
+streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 ```
 <br/>
 
@@ -105,15 +114,17 @@ public class RetrievingDynamicComponentContainerAndComponents {
 }
 ```
 ### Configuration
-The configuration of this type of container is done via properties file: if you use the singleton instance obtained via ComponentContainer.getInstance() method, you must create a **burningwave.properties** file and put it on base path of your classpath project. If no configuration file is found the singleton instance will be builded with this default configuration properties values:
+The configuration of this type of container is done via properties file: if you use the singleton instance obtained via ComponentContainer.getInstance() method, you must create a **burningwave.properties** file and put it on base path of your classpath project.
+**The default configuration loaded programmatically if no configuration file is found is the following**:
 ```properties
 class-hunter.path-memory-class-loader.parent=componentSupplier.getMemoryClassLoader()
 memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 paths.class-factory.class-repositories=${classPaths}
 ```
-If in your custom burningwave.properties file one of this four default properties is not found, the default value is assumed.
-Instead if you create a component container instance through ComponentContainer.create("your-custom-config-file.properties"), you can specify the file name of your properties file and you can locate it everywhere in your classpath project but remember to use a relative path in this case, i.e.: if you name your file "custom-config-file.properties" and put it in package "org.burningwave" you must create the component container as follow: 
+**If in your custom burningwave.properties file one of this four default properties is not found, the relative default value is assumed**.
+
+If you create a component container instance through method ComponentContainer.create(String relativeConfigFileName), you can specify the file name of your properties file and you can locate it everywhere in your classpath project but remember to use a relative path in this case, i.e.: if you name your file "custom-config-file.properties" and put it in package "org.burningwave" you must create the component container as follow: 
 ```
 ComponentContainer.create("org/burningwave/custom-config-file.properties")
 ```
