@@ -43,9 +43,7 @@ public class UseOfStaticComponentsExample {
 }
 ```
 ### Configuration
-The configuration of this type of container is done via **burningwave.static.properties** file or via **burningwave.static.default.properties** file: the library searches for the first file and if it does not find it, then it searches for the second file and if neither this one is found then the library sets the default configuration programmatically.
-
-Here an example of a **burningwave.static.properties** file:
+The configuration of this type of container is done via **burningwave.static.properties** file or via **burningwave.static.default.properties** file: the library searches for the first file and if it does not find it, then it searches for the second file and if neither this one is found then the library sets the default configuration programmatically. Here an example of a **burningwave.static.properties** file:
 ```properties
 managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
 #managed-logger.repository=org.burningwave.core.SimpleManagedLoggerRepository
