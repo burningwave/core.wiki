@@ -51,7 +51,7 @@ streams.default-buffer-size=1024
 cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 ```
-Here an example of a **burningwave.static.properties** file:
+And here an example of a **burningwave.static.properties** file:
 ```properties
 managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
 #managed-logger.repository=org.burningwave.core.SimpleManagedLoggerRepository
