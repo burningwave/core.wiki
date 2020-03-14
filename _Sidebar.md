@@ -1,7 +1,7 @@
 ### [**Official site**](https://www.burningwave.org/)
 ### [Overview and configuration](https://github.com/burningwave/core/wiki/Overview-and-configuration)
 ### [**Get started**](https://github.com/burningwave/core/wiki)
-### Examples of use of the components:
+### Examples of use of some components:
 <details>
 	<summary><b>ClassHunter</b></summary>
 	<ul>
