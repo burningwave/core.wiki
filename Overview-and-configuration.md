@@ -13,8 +13,8 @@ public static final org.burningwave.core.jvm.LowLevelObjectsHandler.ByteBufferDe
 public static final org.burningwave.core.Cache Cache;
 public static final org.burningwave.core.classes.Classes Classes;
 public static final org.burningwave.core.reflection.ConstructorHelper ConstructorHelper;
-public static final org.burningwave.core.io.FileSystemHelper FileSystemHelper;
 public static final org.burningwave.core.reflection.FieldHelper FieldHelper;
+public static final org.burningwave.core.io.FileSystemHelper FileSystemHelper;
 public static final org.burningwave.core.iterable.Properties GlobalProperties;
 public static final org.burningwave.core.jvm.JVMInfo JVMInfo;
 public static final org.burningwave.core.jvm.LowLevelObjectsHandler LowLevelObjectsHandler;
