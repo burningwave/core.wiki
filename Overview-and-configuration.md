@@ -50,6 +50,7 @@ The configuration of this type of container is done via **burningwave.static.pro
 managed-logger.repository=autodetect
 managed-logger.repository.enabled=false
 streams.default-buffer-size=1024
+#cache.type=async
 cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 ```
