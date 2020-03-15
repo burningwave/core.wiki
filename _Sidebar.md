@@ -3,6 +3,16 @@
 ### [**Get started**](https://github.com/burningwave/core/wiki)
 ### Examples of use of some components:
 <details>
+	<summary><b>ClassFactory</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection">
+			<b>USE CASE</b>: extending classes at runtime and invoking its methods with and without use of the reflection
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
 	<summary><b>ClassHunter</b></summary>
 	<ul>
 		<li>
@@ -63,16 +73,6 @@
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from">
 			<b>USE CASE</b>: finding where a class is loaded from
-			</a>
-		</li>
-	</ul>
-</details>
-<details>
-	<summary><b>ClassFactory</b></summary>
-	<ul>
-		<li>
-			<a href="https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection">
-			<b>USE CASE</b>: extending classes at runtime and invoking its methods with and without use of the reflection
 			</a>
 		</li>
 	</ul>
