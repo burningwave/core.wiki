@@ -50,8 +50,6 @@ The configuration of this type of container is done via **burningwave.static.pro
 managed-logger.repository=autodetect
 managed-logger.repository.enabled=false
 streams.default-buffer-size=1024
-#cache.type=async
-cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 ```
 Here an example of a **burningwave.static.properties** file:
@@ -65,7 +63,6 @@ managed-logger.repository.logging.debug.disabled-for=\
 	org.burningwave.core.classes.PathMemoryClassLoader;\
 	org.burningwave.core.classes.MemoryClassLoader;
 streams.default-buffer-size=0.5Kb
-cache.type=sync
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 #streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
 ```
