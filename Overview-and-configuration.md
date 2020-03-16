@@ -51,6 +51,7 @@ managed-logger.repository=autodetect
 managed-logger.repository.enabled=false
 streams.default-buffer-size=1024
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
+static-component-container.clear-temporary-folder-on-startup=false
 ```
 Here an example of a **burningwave.static.properties** file:
 ```properties
@@ -65,6 +66,7 @@ managed-logger.repository.logging.debug.disabled-for=\
 streams.default-buffer-size=0.5Kb
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 #streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
+static-component-container.clear-temporary-folder-on-startup=true
 ```
 <br/>
 
