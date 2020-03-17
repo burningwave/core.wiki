@@ -86,7 +86,6 @@ public FileSystemScanner getFileSystemScanner();
 public FunctionalInterfaceFactory getFunctionalInterfaceFactory();
 public IterableObjectHelper getIterableObjectHelper();
 public JavaMemoryCompiler getJavaMemoryCompiler();
-public MemoryClassLoader getMemoryClassLoader();
 public PathHelper getPathHelper();
 public StreamHelper getStreamHelper();
 ```
