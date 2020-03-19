@@ -15,7 +15,7 @@ import org.burningwave.core.classes.FunctionSourceGenerator;
 import org.burningwave.core.classes.TypeDeclarationSourceGenerator;
 import org.burningwave.core.classes.UnitSourceGenerator;
 
-public class RuntimeExtender {
+public class RuntimeClassExtender {
 
     public static void execute() throws Throwable {
         UnitSourceGenerator unitSG = UnitSourceGenerator.create("packagename").addClass(
