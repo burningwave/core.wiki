@@ -11,7 +11,7 @@
 			</a>
 		</li>
 		<li>
-			<a href="https://github.com/burningwave/core/wiki/USE-CASE:-running-stringified-code">
+			<a href="https://github.com/burningwave/core/wiki/Running-stringified-code">
 			<b>USE CASE</b>: running stringified code
 			</a>
 		</li>
