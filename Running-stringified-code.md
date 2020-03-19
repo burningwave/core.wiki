@@ -11,7 +11,8 @@ public class SourceCodeRunner {
     
     public void execute() {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
-        StatementSourceGenerator statementSG = StatementSourceGenerator.createSimple().setElementPrefix("\t");
+        StatementSourceGenerator statementSG =
+            StatementSourceGenerator.createSimple().setElementPrefix("\t");
         //this is necessary to import the classes that will be used in the code
         statementSG.useType(List.class, ArrayList.class);
         statementSG.addCodeRow("System.out.println(\"number to add: \" + parameter[0]);");
@@ -21,7 +22,8 @@ public class SourceCodeRunner {
         statementSG.addCodeRow("System.out.println(\"number in the list: \" + numbers.get(0));");
         statementSG.addCodeRow("Integer inputNumber = (Integer)parameter[0];");
         statementSG.addCodeRow("return (T)inputNumber++;");
-        Integer returnValue = componentSupplier.getClassFactory().execute(statementSG, Integer.valueOf(5));
+        Integer returnValue = componentSupplier.getClassFactory()
+            .execute(statementSG, Integer.valueOf(5));
         System.out.println(returnValue);
     }
     
