@@ -12,8 +12,7 @@ public class SourceCodeRunner {
 	public void execute() {
 		ComponentSupplier componentSupplier = ComponentContainer.getInstance();
 		StatementSourceGenerator statementSG = StatementSourceGenerator.createSimple().setElementPrefix("\t");
-		statementSG.useType(ArrayList.class);
-		statementSG.useType(List.class);
+		statementSG.useType(List.class, ArrayList.class);
 		statementSG.addCodeRow("System.out.println(\"number to add: \" + parameter[0]);");
 		statementSG.addCodeRow("List<Integer> numbers = new ArrayList<>();");
 		statementSG.addCodeRow("numbers.add((Integer)parameter[0]);");
