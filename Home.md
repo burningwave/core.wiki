@@ -13,7 +13,7 @@ Below you will find how to include the library in your projects and a simple cod
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>core</artifactId>
-    <version>5.5.1</version>
+    <version>5.6.0</version>
 </dependency>
 ```
 
@@ -21,32 +21,32 @@ Below you will find how to include the library in your projects and a simple cod
 	<summary><b>... And with (click to expand)</b>:</summary>
 	<br/>
 	<ul><li><b>Gradle Groovy</b>:</li></ul>
-	<pre>implementation 'org.burningwave:core:5.5.1'</pre>
+	<pre>implementation 'org.burningwave:core:5.6.0'</pre>
 	<br/>
 	<ul><li><b>Gradle Kotlin</b>:</li></ul>
-	<pre>implementation("org.burningwave:core:5.5.1")</pre>
+	<pre>implementation("org.burningwave:core:5.6.0")</pre>
 	<br/>
 	<ul><li><b>Scala</b>:</li></ul>
-	<pre>libraryDependencies += "org.burningwave" % "core" % "5.5.1"</pre>
+	<pre>libraryDependencies += "org.burningwave" % "core" % "5.6.0"</pre>
 	<br/>
 	<ul><li><b>Apache Ivy</b>:</li></ul>
-	<pre>&lt;dependency org="org.burningwave" name="core" rev="5.5.1" /&gt;</pre>
+	<pre>&lt;dependency org="org.burningwave" name="core" rev="5.6.0" /&gt;</pre>
 	<br/>
 	<ul><li><b>Groovy Grape</b>:</li></ul>
 	<pre>
 @Grapes(
-  	@Grab(group='org.burningwave', module='core', version='5.5.1')
+  	@Grab(group='org.burningwave', module='core', version='5.6.0')
 )
 	</pre>
 	<br/>
 	<ul><li><b>Leiningen</b>:</li></ul>
-	<pre>[org.burningwave/core "5.5.1"]</pre>
+	<pre>[org.burningwave/core "5.6.0"]</pre>
 	<br/>
 	<ul><li><b>Apache Buildr</b>:</li></ul>
-	<pre>'org.burningwave:core:jar:5.5.1'</pre>
+	<pre>'org.burningwave:core:jar:5.6.0'</pre>
 	<br/>
 	<ul><li><b>PURL</b>:</li></ul>
-	<pre>pkg:maven/org.burningwave/core@5.5.1</pre>
+	<pre>pkg:maven/org.burningwave/core@5.6.0</pre>
 </details>
 <br/>
 
