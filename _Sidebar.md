@@ -10,6 +10,11 @@
 			<b>USE CASE</b>: extending classes at runtime and invoking its methods with and without use of the reflection
 			</a>
 		</li>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/USE-CASE:-running-stringified-code">
+			<b>USE CASE</b>: running stringified code
+			</a>
+		</li>
 	</ul>
 </details>
 <details>
