@@ -12,6 +12,7 @@ It is represented by the **org.burningwave.core.assembler.StaticComponentContain
 public static final org.burningwave.core.jvm.LowLevelObjectsHandler.ByteBufferDelegate ByteBufferDelegate;
 public static final org.burningwave.core.Cache Cache;
 public static final org.burningwave.core.classes.Classes Classes;
+public static final org.burningwave.core.classes.Classes.Loaders ClassLoaders;
 public static final org.burningwave.core.reflection.ConstructorHelper ConstructorHelper;
 public static final org.burningwave.core.reflection.FieldHelper FieldHelper;
 public static final org.burningwave.core.io.FileSystemHelper FileSystemHelper;
@@ -78,7 +79,6 @@ public PropertyAccessor.ByMethodOrByField getByMethodOrByFieldPropertyAccessor()
 public ByteCodeHunter getByteCodeHunter();
 public ClassFactory getClassFactory();
 public SourceCodeHandler getSourceCodeHandler();
-public Classes.Loaders getClassesLoaders();
 public ClassHunter getClassHunter();
 public ClassPathHunter getClassPathHunter();
 public ConcurrentHelper getConcurrentHelper();
