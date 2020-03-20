@@ -11,7 +11,7 @@
 			</a>
 		</li>
 		<li>
-			<a href="https://github.com/burningwave/core/wiki/Executing-stringified-source-code-at-runtime.md">
+			<a href="https://github.com/burningwave/core/wiki/Executing-stringified-source-code-at-runtime">
 			<b>USE CASE</b>: executing stringified source code at runtime
 			</a>
 		</li>
