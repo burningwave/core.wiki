@@ -98,14 +98,14 @@ public class GetPropertyThroughAddress {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         Complex complex = new Complex();
         //This type of property accessor try to access by field introspection: if no field was found
-        //it will looks for getter method and invoke it
+        //it will search getter method and invokes it
         PropertyAccessor propertyAccessor = componentSupplier.getByFieldOrByMethodPropertyAccessor();
         String nameFromObjectInArray = propertyAccessor.get(complex, "data.items[1][0].name");
         String nameFromObjectMap = propertyAccessor.get(complex, "data.itemsMap[items][1][1].name");
         System.out.println(nameFromObjectInArray);
         System.out.println(nameFromObjectMap);
-        //This type of property accessor looks for getter method and invoke it: if no getter method was found
-        //it will looks for field and try to retrieve it
+        //This type of property accessor looks for getter method and invokes it: if no getter method was found
+        //it will search for field and try to retrieve it
         propertyAccessor = componentSupplier.getByMethodOrByFieldPropertyAccessor();
         nameFromObjectInArray = propertyAccessor.get(complex, "data.items[1][2].name");
         nameFromObjectMap = propertyAccessor.get(complex, "data.itemsMap[items][1][1].name");
