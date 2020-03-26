@@ -82,3 +82,13 @@
 		</li>
 	</ul>
 </details>
+<details>
+	<summary><b>PropertyAccessor</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Getting-property-of-a-Java-bean-through-address">
+			<b>USE CASE</b>: getting property of a Java bean through address
+			</a>
+		</li>
+	</ul>
+</details>
