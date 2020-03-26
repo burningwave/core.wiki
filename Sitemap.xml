@@ -64,4 +64,8 @@
 		<loc>https://github.com/burningwave/core/wiki/Running-stringified-code</loc>
 		<priority>1.0</priority>
 	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/Getting-property-of-a-Java-bean-through-address</loc>
+		<priority>1.0</priority>
+	</url>
 </urlset>
