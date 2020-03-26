@@ -1,4 +1,4 @@
-For this example we will use this Java beans:
+For this example we will use these Java beans:
 
 ```java
 package org.burningwave.core.bean;
