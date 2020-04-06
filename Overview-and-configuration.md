@@ -22,6 +22,7 @@ public static final org.burningwave.core.jvm.LowLevelObjectsHandler LowLevelObje
 public static final org.burningwave.core.ManagedLogger.Repository ManagedLoggersRepository;
 public static final org.burningwave.core.classes.MemberFinder MemberFinder;
 public static final org.burningwave.core.reflection.MethodHelper MethodHelper;
+public static final org.burningwave.core.Strings.Resources Resources;
 public static final org.burningwave.core.Strings.Paths Paths;
 public static final org.burningwave.core.io.Streams Streams;
 public static final org.burningwave.core.Strings Strings;
@@ -89,7 +90,6 @@ public FunctionalInterfaceFactory getFunctionalInterfaceFactory();
 public IterableObjectHelper getIterableObjectHelper();
 public JavaMemoryCompiler getJavaMemoryCompiler();
 public PathHelper getPathHelper();
-public StreamHelper getStreamHelper();
 ```
 ... That can be used within your application, simply as follow:
 ```java
