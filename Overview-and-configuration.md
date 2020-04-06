@@ -97,7 +97,7 @@ package org.burningwave.core.examples.componentcontainer;
 
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
-import org.burningwave.core.io.StreamHelper;
+import org.burningwave.core.io.PathHelper;
 
 public class RetrievingDynamicComponentContainerAndComponents {
 
@@ -109,8 +109,8 @@ public class RetrievingDynamicComponentContainerAndComponents {
         ComponentSupplier customComponentSupplier =
             ComponentContainer.create("your-custom-properties-file.properties");
         
-        StreamHelper streamHelper = componentSupplier.getStreamHelper();
-        StreamHelper streamHelper2 = customComponentSupplier.getStreamHelper();
+        PathHelper pathHelper = componentSupplier.getPathHelper();
+        PathHelper pathHelper2 = customComponentSupplier.getPathHelper();
        
     }   
 
