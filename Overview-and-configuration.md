@@ -121,7 +121,6 @@ The configuration of this type of container is done via properties file: if you 
 **The default configuration loaded programmatically if no configuration file is found is the following**:
 ```properties
 class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
-#this is the default class loader used by method org.burningwave.core.classes.ClassFactory.buildAndLoadOrUpload(UnitSourceGenerator... unitsCode) (see ClassFactory examples)
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 paths.class-factory.class-repositories=${classPaths}
@@ -135,6 +134,9 @@ ComponentContainer.create("org/burningwave/custom-config-file.properties")
 Here an example of a **burningwave.properties** file:
 ```properties
 class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
+#this is the default class loader used by method
+#org.burningwave.core.classes.ClassFactory.buildAndLoadOrUpload(UnitSourceGenerator... unitsCode)
+#(see ClassFactory examples)
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 paths.class-factory.class-repositories=${classPaths}
