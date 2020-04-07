@@ -38,11 +38,12 @@ public class RuntimeClassExtender {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         ClassFactory classFactory = componentSupplier.getClassFactory();
         Class<?> generatedClass =
-            classFactory.getOrBuild(
-        	ExtendingClassOnRuntime.class.getClassLoader(),
-        	"packagename.MyExtendedClass",
-        	unitSG
-            );
+            classFactory.buildAndLoadOrUploadTo(
+            RuntimeClassExtender.class.getClassLoader(),
+            unitSG
+        ).get(
+            "packagename.MyExtendedClass"
+        );
         ToBeExtended generatedClassObject =
             ConstructorHelper.newInstanceOf(generatedClass);
         generatedClassObject.printSomeThing();
