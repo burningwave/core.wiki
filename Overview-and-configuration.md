@@ -134,11 +134,11 @@ ComponentContainer.create("org/burningwave/custom-config-file.properties")
 Here an example of a **burningwave.properties** file:
 ```properties
 class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
+paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 #this is the default class loader used by method
 #org.burningwave.core.classes.ClassFactory.buildAndLoadOrUpload(UnitSourceGenerator... unitsCode)
 #(see ClassFactory examples)
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
-paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 paths.class-factory.class-repositories=${classPaths}
 #The resources below can be retrieved through PathHelper component getPaths method. In this case you must call
 #ComponentContainer.getInstance().getPathHelper().getPaths("your-custom-path1")
