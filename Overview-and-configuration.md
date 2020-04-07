@@ -121,8 +121,8 @@ The configuration of this type of container is done via properties file: if you 
 **The default configuration loaded programmatically if no configuration file is found is the following**:
 ```properties
 class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
-class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
+class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 paths.class-factory.class-repositories=${classPaths}
 ```
 **If in your custom burningwave.properties file one of this four default properties is not found, the relative default value is assumed**.
