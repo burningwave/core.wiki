@@ -39,8 +39,9 @@ public class RuntimeClassExtender {
         ClassFactory classFactory = componentSupplier.getClassFactory();
         //this method compile all compilation units and upload the generated classes to default
         //class loader declared with property "class-factory.default-class-loader" in 
-        //burningwave.properties file. If you need to upload the class to another class loader
-        //use buildAndLoadOrUploadTo(ClassLoader classLoader, UnitSourceGenerator... unitsCode) method
+        //burningwave.properties file (see "Overview and configuration").
+        //If you need to upload the class to another class loader use
+        //buildAndLoadOrUploadTo(ClassLoader classLoader, UnitSourceGenerator... unitsCode) method
         Class<?> generatedClass = classFactory.buildAndLoadOrUpload(
             unitSG
         ).get(
