@@ -109,8 +109,7 @@ public class RetrievingDynamicComponentContainerAndComponents {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         
         //In this case we are creating a component container by using a custom configuration file
-        ComponentSupplier customComponentSupplier =
-            ComponentContainer.create("your-custom-properties-file.properties");
+        ComponentSupplier customComponentSupplier = ComponentContainer.create("your-custom-properties-file.properties");
         
         //In this case we are creating a component container programmatically by using a custom properties object
         Properties configProps = new Properties();
