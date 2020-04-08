@@ -116,8 +116,7 @@ public class RetrievingDynamicComponentContainerAndComponents {
         Properties configProps = new Properties();
         configProps.put(ClassFactory.DEFAULT_CLASS_LOADER_CONFIG_KEY, Thread.currentThread().getContextClassLoader());
         configProps.put(ClassHunter.PARENT_CLASS_LOADER_FOR_PATH_MEMORY_CLASS_LOADER_CONFIG_KEY, Thread.currentThread().getContextClassLoader());
-        ComponentSupplier customComponentSupplier2 =
-            ComponentContainer.create(configProps);
+        ComponentSupplier customComponentSupplier2 = ComponentContainer.create(configProps);
         
         PathHelper pathHelper = componentSupplier.getPathHelper();
         ClassFactory classFactory = customComponentSupplier.getClassFactory();
