@@ -26,7 +26,7 @@ public class RuntimeClassExtender {
                 TypeDeclarationSourceGenerator.create("MyExtendedClass")
             ).addModifier(
                 Modifier.PUBLIC
-            //generating new method that override MyInterface.getNumber()
+            //generating new method that override MyInterface.now()
             ).addMethod(
                 FunctionSourceGenerator.create("now")
                 .setReturnType(TypeDeclarationSourceGenerator.create(Comparable.class).addGeneric(GenericSourceGenerator.create(Date.class.getSimpleName())))
