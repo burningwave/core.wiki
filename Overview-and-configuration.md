@@ -137,7 +137,7 @@ class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextCl
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 #this is the default class loader used by method
 #org.burningwave.core.classes.ClassFactory.buildAndLoadOrUpload(UnitSourceGenerator... unitsCode)
-#(see ClassFactory examples)
+#(see ClassFactory example "extending classes at runtime and invoking its methods with and without use of the reflection")
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 paths.class-factory.class-repositories=${classPaths}
 #The resources below can be retrieved through PathHelper component getPaths method. In this case you must call
