@@ -97,11 +97,14 @@ package org.burningwave.core.examples.componentcontainer;
 
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.ClassFactory;
+import org.burningwave.core.classes.ClassHunter;
 import org.burningwave.core.io.PathHelper;
+import org.burningwave.core.iterable.Properties;
 
 public class RetrievingDynamicComponentContainerAndComponents {
 
-    public void execute() throws Throwable {
+    public static void execute() throws Throwable {
         //In this case we are retrieving the singleton component container instance
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         
@@ -109,11 +112,19 @@ public class RetrievingDynamicComponentContainerAndComponents {
         ComponentSupplier customComponentSupplier =
             ComponentContainer.create("your-custom-properties-file.properties");
         
+        //In this case we are creating a component container programmatically by using a custom properties object
+        Properties configProps = new Properties();
+        configProps.put(ClassFactory.DEFAULT_CLASS_LOADER_CONFIG_KEY, Thread.currentThread().getContextClassLoader());
+        configProps.put(ClassHunter.PARENT_CLASS_LOADER_FOR_PATH_MEMORY_CLASS_LOADER_CONFIG_KEY, Thread.currentThread().getContextClassLoader());
+        ComponentSupplier customComponentSupplier2 =
+            ComponentContainer.create(configProps);
+        
         PathHelper pathHelper = componentSupplier.getPathHelper();
-        PathHelper pathHelper2 = customComponentSupplier.getPathHelper();
+        ClassFactory classFactory = customComponentSupplier.getClassFactory();
+        ClassHunter classHunter = customComponentSupplier2.getClassHunter();
        
     }   
-
+    
 }
 ```
 ### Configuration
