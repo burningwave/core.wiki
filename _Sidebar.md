@@ -8,8 +8,8 @@
 	<summary><b>ClassFactory</b></summary>
 	<ul>
 		<li>
-			<a href="https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection">
-			<b>USE CASE</b>: extending classes at runtime and invoking its methods with and without use of the reflection
+			<a href="https://github.com/burningwave/core/wiki/Generating-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection">
+			<b>USE CASE</b>: generating classes at runtime and invoking its methods with and without use of the reflection
 			</a>
 		</li>
 		<li>
