@@ -126,8 +126,9 @@ public class RetrievingDynamicComponentContainerAndComponents {
 }
 ```
 ### Configuration
-The configuration of this type of container is done via properties file: if you use the singleton instance obtained via ComponentContainer.getInstance() method, you must create a **burningwave.properties** file and put it on base path of your classpath project.
-**The default configuration loaded programmatically if no configuration file is found is the following**:
+The configuration of this type of container can be done via Properties file or programmatically via a Properties object.
+If you use the singleton instance obtained via ComponentContainer.getInstance() method, you must create a **burningwave.properties** file and put it on base path of your classpath project.
+**The default configuration automatically loaded if no configuration file is found is the following**:
 ```properties
 class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
