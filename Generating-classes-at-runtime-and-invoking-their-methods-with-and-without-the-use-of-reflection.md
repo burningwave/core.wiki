@@ -10,6 +10,7 @@ import java.util.Date;
 import org.burningwave.core.Virtual;
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.AnnotationSourceGenerator;
 import org.burningwave.core.classes.ClassFactory;
 import org.burningwave.core.classes.ClassSourceGenerator;
 import org.burningwave.core.classes.FunctionSourceGenerator;
@@ -20,7 +21,7 @@ import org.burningwave.core.classes.UnitSourceGenerator;
 public class RuntimeClassExtender {
 
     @SuppressWarnings("resource")
-	public static void execute() throws Throwable {
+    public static void execute() throws Throwable {
         UnitSourceGenerator unitSG = UnitSourceGenerator.create("packagename").addClass(
             ClassSourceGenerator.create(
                 TypeDeclarationSourceGenerator.create("MyExtendedClass")
@@ -31,7 +32,7 @@ public class RuntimeClassExtender {
                 FunctionSourceGenerator.create("now")
                 .setReturnType(TypeDeclarationSourceGenerator.create(Comparable.class).addGeneric(GenericSourceGenerator.create(Date.class.getSimpleName())))
                 .addModifier(Modifier.PUBLIC)
-                .addOuterCodeRow("@Override")
+                .addAnnotation(AnnotationSourceGenerator.create(Override.class))
                 .addBodyCodeRow("return new Date();")
                 .useType(Date.class)
             ).addConcretizedType(
