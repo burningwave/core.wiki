@@ -2,7 +2,7 @@
 
 **Tested on Java versions ranging from 8 to 14, Burningwave Core is also useful for creating classes during runtime, facilitate the use of reflection and much more...**
 
-Below you will find how to include the library in your projects and a simple code example. In the right side links you will find examples about the **ClassHunter**, ClassPathHunter, **ClassFactory (for generating classes at runtime or for executing stringified code at runtime)** and of some components. [Here you can find some junit tests of the ClassHunter](https://github.com/burningwave/core/blob/master/src/test/java/org/burningwave/core/ClassHunterTest.java) and [here you can find some junit test of all most used components](https://github.com/burningwave/core/tree/master/src/test/java/org/burningwave/core).
+Below you will find how to include the library in your projects and a simple code example. In the right side links you will find examples about the **ClassHunter**, ClassPathHunter, **ClassFactory (for [generating classes at runtime](https://github.com/burningwave/core/wiki/Generating-classes-at-runtime-and-invoking-their-methods-with-and-without-the-use-of-reflection)e or for [executing stringified code at runtime](https://github.com/burningwave/core/wiki/Executing-stringified-source-code-at-runtime))** and of some components. [Here you can find some junit tests of the ClassHunter](https://github.com/burningwave/core/blob/master/src/test/java/org/burningwave/core/ClassHunterTest.java) and [here you can find some junit test of all most used components](https://github.com/burningwave/core/tree/master/src/test/java/org/burningwave/core).
 
 ## Get started
 
