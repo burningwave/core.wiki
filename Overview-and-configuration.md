@@ -131,8 +131,8 @@ If you use the singleton instance obtained via ComponentContainer.getInstance() 
 **The default configuration automatically loaded if no configuration file is found is the following**:
 ```properties
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
-paths.class-factory.default-class-loader.class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
 paths.class-factory.java-memory-compiler.class-repositories=${classPaths};${paths.main-class-paths.extension};
+paths.class-factory.default-class-loader.class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
 ```
