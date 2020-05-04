@@ -55,6 +55,7 @@ streams.default-buffer-size=1024
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 static-component-container.clear-temporary-folder-on-init=false
 static-component-container.hide-banner-on-init=false
+file-system-scanner.default-scan-config.check-file-options=checkFileExtension
 ```
 Here an example of a **burningwave.static.properties** file:
 ```properties
@@ -71,6 +72,7 @@ streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 #streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
 static-component-container.clear-temporary-folder-on-init=true
 static-component-container.hide-banner-on-init=false
+file-system-scanner.default-scan-config.check-file-options=checkFileSignature
 ```
 <br/>
 
@@ -152,6 +154,9 @@ class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextCl
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 paths.class-factory.java-memory-compiler.class-repositories=${classPaths};${paths.main-class-paths.extension};
 paths.class-factory.default-class-loader.class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
+java-memory-compiler.class-path-hunter.search-config.check-file-options=checkFileSignature
+class-hunter.path-memory-class-loader.byte-code-hunter.search-config.check-file-options=checkFileExtension&checkFileSignature
+class-factory.byte-code-hunter.search-config.check-file-options=checkFileExtension|checkFileSignature
 #The resources below can be retrieved through PathHelper component getPaths method. In this case you must call
 #ComponentContainer.getInstance().getPathHelper().getPaths("your-custom-path1")
 paths.your-custom-path1=C:/some-folder;C:/another-folder;
