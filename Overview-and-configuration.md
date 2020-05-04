@@ -59,19 +59,20 @@ file-system-scanner.default-scan-config.check-file-options=checkFileExtension
 ```
 Here an example of a **burningwave.static.properties** file:
 ```properties
+#other possible value is org.burningwave.core.SimpleManagedLoggerRepository
 managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
-#managed-logger.repository=org.burningwave.core.SimpleManagedLoggerRepository
 managed-logger.repository.enabled=true
 managed-logger.repository.logging.debug.disabled-for=\
-	org.burningwave.core.io.FileSystemScanner;\
-	org.burningwave.core.io.FileSystemItem;\
-	org.burningwave.core.classes.PathMemoryClassLoader;\
-	org.burningwave.core.classes.MemoryClassLoader;
+    org.burningwave.core.io.FileSystemScanner;\
+    org.burningwave.core.io.FileSystemItem;\
+    org.burningwave.core.classes.PathMemoryClassLoader;\
+    org.burningwave.core.classes.MemoryClassLoader;
 streams.default-buffer-size=0.5Kb
+#other possible value is ByteBuffer::allocate
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
-#streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
 static-component-container.clear-temporary-folder-on-init=true
 static-component-container.hide-banner-on-init=false
+#other possible values are: checkFileExtension, checkFileSignature|checkFileSignature, checkFileSignature&checkFileSignature
 file-system-scanner.default-scan-config.check-file-options=checkFileSignature
 ```
 <br/>
