@@ -59,7 +59,7 @@ file-system-scanner.default-scan-config.check-file-options=checkFileExtension
 ```
 Here an example of a **burningwave.static.properties** file:
 ```properties
-#other possible value are: autodetect, org.burningwave.core.SimpleManagedLoggerRepository
+#other possible values are: autodetect, org.burningwave.core.SimpleManagedLoggerRepository
 managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
 managed-logger.repository.enabled=true
 managed-logger.repository.logging.debug.disabled-for=\
