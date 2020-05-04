@@ -72,7 +72,7 @@ streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 #streams.default-byte-buffer-allocation-mode=ByteBuffer::allocate
 static-component-container.clear-temporary-folder-on-init=true
 static-component-container.hide-banner-on-init=false
-file-system-scanner.default-scan-config.check-file-options=checkFileExtension
+file-system-scanner.default-scan-config.check-file-options=checkFileSignature
 ```
 <br/>
 
