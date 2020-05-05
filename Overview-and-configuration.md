@@ -137,7 +137,7 @@ paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:
 paths.class-factory.java-memory-compiler.class-repositories=${classPaths};${paths.main-class-paths.extension};
 paths.class-factory.default-class-loader.class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
-class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
+class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
 ```
 **If in your custom burningwave.properties file one of this four default properties is not found, the relative default value is assumed**.
 
@@ -145,19 +145,22 @@ If you create a component container instance through method ComponentContainer.c
 ```
 ComponentContainer.create("org/burningwave/custom-config-file.properties")
 ```
-Here an example of a **burningwave.properties** file:
+Here an example of a **burningwave.properties** file with all settable properties:
 ```properties
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
-class-hunter.path-memory-class-loader.parent=Thread.currentThread().getContextClassLoader()
+class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
 #this is the default class loader used by method
 #org.burningwave.core.classes.ClassFactory.buildAndLoadOrUpload(UnitSourceGenerator... unitsCode)
 #(see ClassFactory example "extending classes at runtime and invoking its methods with and without use of the reflection")
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 paths.class-factory.java-memory-compiler.class-repositories=${classPaths};${paths.main-class-paths.extension};
 paths.class-factory.default-class-loader.class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
-java-memory-compiler.class-path-hunter.search-config.check-file-options=checkFileSignature
-class-hunter.path-memory-class-loader.byte-code-hunter.search-config.check-file-options=checkFileExtension&checkFileSignature
-class-factory.byte-code-hunter.search-config.check-file-options=checkFileExtension|checkFileSignature
+#other possible values are: checkFileSignature, checkFileSignature|checkFileSignature, checkFileSignature&checkFileSignature
+java-memory-compiler.class-path-hunter.search-config.check-file-options=checkFileExtension
+#other possible values are: checkFileSignature, checkFileSignature|checkFileSignature, checkFileSignature&checkFileSignature
+class-hunter.path-scanner-class-loader.byte-code-hunter.search-config.check-file-options=checkFileExtension
+#other possible values are: checkFileSignature, checkFileSignature|checkFileSignature, checkFileSignature&checkFileSignature
+class-factory.byte-code-hunter.search-config.check-file-options=checkFileExtension
 #The resources below can be retrieved through PathHelper component getPaths method. In this case you must call
 #ComponentContainer.getInstance().getPathHelper().getPaths("your-custom-path1")
 paths.your-custom-path1=C:/some-folder;C:/another-folder;
