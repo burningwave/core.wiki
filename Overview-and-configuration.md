@@ -57,7 +57,7 @@ static-component-container.clear-temporary-folder-on-init=false
 static-component-container.hide-banner-on-init=false
 file-system-scanner.default-scan-config.check-file-options=checkFileExtension
 ```
-Here an example of a **burningwave.static.properties** file:
+Here an example of a **burningwave.static.properties** file with all configurable properties:
 ```properties
 #other possible values are: autodetect, org.burningwave.core.SimpleManagedLoggerRepository
 managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
@@ -145,7 +145,7 @@ If you create a component container instance through method ComponentContainer.c
 ```
 ComponentContainer.create("org/burningwave/custom-config-file.properties")
 ```
-Here an example of a **burningwave.properties** file with all settable properties:
+Here an example of a **burningwave.properties** file with all settable properties with all configurable properties:
 ```properties
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
