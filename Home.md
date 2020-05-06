@@ -77,7 +77,7 @@ public class Finder {
             pathHelper.getMainClassPaths()
         );
 
-        SearchResult searchResult = classHunter.findBy(searchConfig);
+        SearchResult searchResult = classHunter.loadCache(searchConfig).find();
         return searchResult.getClasses();
     }
 
