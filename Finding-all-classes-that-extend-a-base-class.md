@@ -1,7 +1,5 @@
 **Here the solution (in this case we're looking for all classes who extends java.util.AbstractList)**:
 ```java
-package org.burningwave.core.examples.usecase005;
-
 import java.util.AbstractList;
 import java.util.Collection;
 
