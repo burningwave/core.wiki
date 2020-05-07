@@ -42,7 +42,7 @@ public class Finder {
             )
         );
 
-        SearchResult searchResult = classHunter.findBy(searchConfig);
+        SearchResult searchResult = classHunter.loadInCache(searchConfig).find();
 
         //If you need all found fields unconment this
         //searchResult.getMembersFoundFlatMap().values();
