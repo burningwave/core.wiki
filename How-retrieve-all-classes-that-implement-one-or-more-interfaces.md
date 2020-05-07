@@ -52,8 +52,8 @@ public class Finder {
         //ByteCodeHunter and ClassPathHunter) but to avoid inconsistencies it is recommended to perform
         //this cleaning using the clearHuntersCache method of the ComponentSupplier.
         //To perform searches that do not use the cache use method findBy(ClassFileScanConfig, SearchConfig)
-
         SearchResult searchResult = classHunter.findBy(searchConfig);
+        
         return searchResult.getClasses();
     }
 
