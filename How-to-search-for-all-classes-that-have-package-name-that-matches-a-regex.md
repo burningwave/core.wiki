@@ -30,7 +30,7 @@ public class Finder {
             })
         );
         
-        SearchResult searchResult = classHunter.findBy(searchConfig);
+        SearchResult searchResult = classHunter.loadInCache(searchConfig).find();
         
         return searchResult.getClasses();
     }
