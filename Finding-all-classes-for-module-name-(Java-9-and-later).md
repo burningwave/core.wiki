@@ -18,7 +18,7 @@ public class Finder {
         PathHelper pathHelper = componentSupplier.getPathHelper();
         ClassHunter classHunter = componentSupplier.getClassHunter();
 
-        SearchResult searchResult = classHunter.findBy(
+        SearchResult searchResult = classHunter.loadInCache(
             SearchConfig.forPaths(
                     pathHelper.getMainClassPaths()
             ).by(
@@ -27,7 +27,7 @@ public class Finder {
                     currentScannedClass.getModule().getName().equals("jdk.xml.dom")
                 )
             )
-        );
+        ).find();
         return searchResult.getClasses();
     }
 }
