@@ -1,7 +1,5 @@
 **Here the solution**:
 ```java
-package org.burningwave.core.examples.usecase006;
-
 import java.util.Collection;
 
 import org.burningwave.core.assembler.ComponentContainer;
@@ -33,8 +31,8 @@ public class Finder {
         //the findBy method. In addition to the loadCache method, loading data into the cache can also
         //take place via the findBy method if the latter receives a SearchConfig without ClassCriteria
         //as input. It is possible to clear the cache individually for all hunters (ClassHunter, 
-        //ByteCodeHunter and ClassPathHunter) but to avoid inconsistencies it is recommended to perform
-        //this cleaning using the clearHuntersCache method of the ComponentSupplier.
+        //ByteCodeHunter and ClassPathHunter) with clearCache method but to avoid inconsistencies 
+        //it is recommended to perform this cleaning using the clearHuntersCache method of the ComponentSupplier.
         //To perform searches that do not use the cache use method findBy(ClassFileScanConfig, SearchConfig) 
         SearchResult searchResult = classHunter.loadInCache(searchConfig).find();
         
