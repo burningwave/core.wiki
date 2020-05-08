@@ -92,7 +92,7 @@ import org.burningwave.core.assembler.ComponentSupplier;
 import org.burningwave.core.bean.Complex;
 import org.burningwave.core.reflection.PropertyAccessor;
 
-public class GetPropertyThroughAddress {
+public class GetPropertyThroughPath{
     
     public void tryGet() {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
