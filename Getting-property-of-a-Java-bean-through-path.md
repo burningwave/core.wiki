@@ -85,7 +85,7 @@ public class Complex {
     }
 }
 ```
-... And now we get some properties through address:
+... And now we get some properties through path:
 ```java
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
