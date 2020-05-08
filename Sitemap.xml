@@ -61,15 +61,11 @@
 		<priority>1.0</priority>
 	</url>
 	<url>
-		<loc>https://github.com/burningwave/core/wiki/Extending-classes-at-runtime-and-invoking-its-methods-with-and-without-use-of-the-reflection</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
 		<loc>https://github.com/burningwave/core/wiki/Running-stringified-code</loc>
 		<priority>1.0</priority>
 	</url>
 	<url>
-		<loc>https://github.com/burningwave/core/wiki/Getting-property-of-a-Java-bean-through-address</loc>
+		<loc>https://github.com/burningwave/core/wiki/Getting-property-of-a-Java-bean-through-path</loc>
 		<priority>1.0</priority>
 	</url>
 </urlset>
