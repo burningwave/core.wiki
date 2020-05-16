@@ -9,6 +9,4 @@ To include it in your projects simply add this to your Apache Maven dependencies
 </dependency>
 ```
 
-<br/>
 
-[![HitCount](http://hits.dwyl.com/burningwave/all.svg)](http://hits.dwyl.com/burningwave/all)
