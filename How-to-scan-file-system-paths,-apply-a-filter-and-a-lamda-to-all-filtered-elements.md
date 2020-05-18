@@ -8,8 +8,8 @@ or
 
 than calling the method **toScanConfiguration** with the lambda that will be applied to all filtered items.
 
-In this example we are searching for all .class file by name, collect them and store them to another path:
-```
+In this example we are searching for all .class files by name, collect them and store them to another path:
+```java
 package org.burningwave.core.examples.filesystemscanner;
 
 import java.io.File;
