@@ -1,5 +1,4 @@
-This task can be accomplished by using the **FileSystemScanner**. **This component is able to perform a recursive search both in the folders and in the compressed files (zip, ear, jar, war, jmod) of the file system**. You can the FileSystemScanner in two different ways:
-1. a simple way, by extending the **FileScanConfig** and
+This task can be accomplished by using the **FileSystemScanner**. **This component is able to perform a recursive search both in the folders and in the compressed files (zip, ear, jar, war, jmod) of the file system**. For using the FileSystemScanner you must extends the **FileScanConfig** and
 * overriding the methods **getFileNameCheckerForFileSystemEntry** and **getFileNameCheckerForZipEntry** if you want to use a filter based on file name check (in this case you must call the method **checkFileOptions** method with **FileScanConfigAbst.CHECK_FILE_NAME** parameter
 
 or
@@ -109,12 +108,12 @@ public class ClassFileScannerBasedOnFileSignature {
         componentSupplier.getFileSystemScanner().scan(
             new FileScanConfig() {
                 @Override
-                protected Predicate<File> getFileNameCheckerForFileSystemEntry() {
+                protected Predicate<File> getFileSignatureCheckerForFileSystemEntry() {
                     return entry -> ThrowingSupplier.get(() -> Streams.isClass(entry));
                 }
                 
                 @Override
-                protected Predicate<Entry> getFileNameCheckerForZipEntry() {
+                protected Predicate<Entry> getFileSignatureCheckerForZipEntry() {
                 	return entry -> ThrowingSupplier.get(() -> Streams.isClass(entry.toByteBuffer()));
                 }
                 
