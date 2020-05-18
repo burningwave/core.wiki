@@ -4,7 +4,7 @@ This task can be accomplished by using the **FileSystemScanner**. **This compone
 
 or
 
-* overriding the methods **getFileContentCheckerForFileSystemEntry** and **getFileContentCheckerForZipEntry** if you want to use a filter based on file name check (in this case you must call the method **checkFileOptions** method with **FileScanConfigAbst.CHECK_FILE_SIGNATURE** parameter
+* overriding the methods **getFileContentCheckerForFileSystemEntry** and **getFileContentCheckerForZipEntry** if you want to use a filter based on file signature check (in this case you must call the method **checkFileOptions** method with **FileScanConfigAbst.CHECK_FILE_SIGNATURE** parameter
 
 than calling the method **toScanConfiguration** with the lambda that will be applied to all filtered items.
 
