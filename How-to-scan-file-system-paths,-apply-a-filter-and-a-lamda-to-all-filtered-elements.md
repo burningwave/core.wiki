@@ -1,9 +1,9 @@
 This task can be accomplished by using the **FileSystemScanner**. **This component is able to perform a recursive search both in the folders and in the compressed files (zip, ear, jar, war, jmod) of the file system**. For using the FileSystemScanner you must extends the **FileScanConfig** and
-* overriding the methods **getFileNameCheckerForFileSystemEntry** and **getFileNameCheckerForZipEntry** if you want to use a filter based on file name check (in this case you must call the method **checkFileOptions** method with **FileScanConfigAbst.CHECK_FILE_NAME** parameter
+* overriding the methods **getFileNameCheckerForFileSystemEntry** and **getFileNameCheckerForZipEntry** if you want to use a filter based on file name check (in this case you must call the **checkFileOptions** method with **FileScanConfigAbst.CHECK_FILE_NAME** parameter
 
 or
 
-* overriding the methods **getFileContentCheckerForFileSystemEntry** and **getFileContentCheckerForZipEntry** if you want to use a filter based on file signature check (in this case you must call the method **checkFileOptions** method with **FileScanConfigAbst.CHECK_FILE_SIGNATURE** parameter
+* overriding the methods **getFileContentCheckerForFileSystemEntry** and **getFileContentCheckerForZipEntry** if you want to use a filter based on file signature check (in this case you must call the **checkFileOptions** method with **FileScanConfigAbst.CHECK_FILE_SIGNATURE** parameter
 
 than calling the method **toScanConfiguration** with the lambda that will be applied to all filtered items.
 
