@@ -82,6 +82,16 @@
 	</ul>
 </details>
 <details>
+	<summary><b>FileSystemScanner</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/How-to-scan-file-system-paths,-apply-a-filter-and-a-lamda-to-all-filtered-elements">
+			<b>USE CASE</b>: finding where a class is loaded from
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
 	<summary><b>PropertyAccessor</b></summary>
 	<ul>
 		<li>
