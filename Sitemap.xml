@@ -24,4 +24,59 @@
 	</url>
 	
 	<!-- ClassHunter -->
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces</loc>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter</loc>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/Finding-all-annotated-classes</loc>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/How-to-scan-classes-for-specific-annotations-and-collect-its-values</loc>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/How-to-retrieve-all-classes-of-the-classpath</loc>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/Finding-all-classes-that-extend-a-base-class</loc>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/Finding-all-classes-that-have-at-least-2-protected-fields</loc>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-with-a-constructor-that-takes-a-specific-type-as-first-parameter-and-with-at-least-2-methods-that-begin-for-a-given-string</loc>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later)</loc>
+		<priority>1.0</priority>
+	</url>
+	
+	<!-- ClassPathHunter -->
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from</loc>
+		<priority>1.0</priority>
+	</url>
+	
+	<!-- FileSystemScanner -->
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/How-to-scan-file-system-paths,-apply-a-filter-and-a-lamda-to-all-filtered-elements</loc>
+		<priority>1.0</priority>
+	</url>
+	
+	<!-- PropertyAccessor -->
+	<url>
+		<loc>https://github.com/burningwave/core/wiki/Getting-a-property-of-a-Java-bean-through-path</loc>
+		<priority>1.0</priority>
+	</url>
+
 </urlset>
