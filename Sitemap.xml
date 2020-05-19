@@ -8,64 +8,20 @@
 		<loc>https://github.com/burningwave/core/wiki</loc>
 		<priority>1.0</priority>
 	</url>
-		<url>
+	<url>
 		<loc>https://github.com/burningwave/core/wiki/Overview-and-configuration</loc>
 		<priority>1.0</priority>
-	</url>	
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces</loc>
-		<priority>1.0</priority>
 	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/Finding-all-annotated-class</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/How-to-scan-classes-for-specific-annotations-and-collect-its-values</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/How-retrieve-all-classes-of-the-classpath</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-that-have-package-name-that-matches-a-regex</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/Finding-all-classes-that-extend-a-base-class</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/Finding-all-classes-that-have-at-least-2-protected-fields</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/How-search-for-all-classes-with-a-constructor-that-takes-a-specific-type-as-first-parameter-and-with-at-least-2-methods-that-begin-for-a-given-string</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/Finding-all-classes-for-module-name-(Java-9-and-later)</loc>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from</loc>
-		<priority>1.0</priority>
-	</url>
+	
+	<!-- ClassFactory -->
 	<url>
 		<loc>https://github.com/burningwave/core/wiki/Generating-classes-at-runtime-and-invoking-their-methods-with-and-without-the-use-of-reflection</loc>
 		<priority>1.0</priority>
 	</url>
 	<url>
-		<loc>https://github.com/burningwave/core/wiki/Running-stringified-code</loc>
+		<loc>https://github.com/burningwave/core/wiki/Executing-stringified-source-code-at-runtime</loc>
 		<priority>1.0</priority>
 	</url>
-	<url>
-		<loc>https://github.com/burningwave/core/wiki/Getting-property-of-a-Java-bean-through-path</loc>
-		<priority>1.0</priority>
-	</url>
+	
+	<!-- ClassHunter -->
 </urlset>
