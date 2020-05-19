@@ -95,8 +95,8 @@
 	<summary><b>PropertyAccessor</b></summary>
 	<ul>
 		<li>
-			<a href="https://github.com/burningwave/core/wiki/Getting-property-of-a-Java-bean-through-path">
-			<b>USE CASE</b>: getting property of a Java bean through path
+			<a href="https://github.com/burningwave/core/wiki/Getting-a-property-of-a-Java-bean-through-path">
+			<b>USE CASE</b>: getting a property of a Java bean through path
 			</a>
 		</li>
 	</ul>
