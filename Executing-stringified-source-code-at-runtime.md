@@ -1,7 +1,5 @@
 **Here the solution**:
 ```java
-package org.burningwave.core.examples.codeexecutor;
-
 import java.util.ArrayList;
 import java.util.List;
 
