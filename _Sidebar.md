@@ -9,11 +9,6 @@
 			<b>USE CASE</b>: generating classes at runtime and invoking their methods with and without the use of the reflection
 			</a>
 		</li>
-		<li>
-			<a href="https://github.com/burningwave/core/wiki/Executing-stringified-source-code-at-runtime">
-			<b>USE CASE</b>: executing stringified source code at runtime
-			</a>
-		</li>
 	</ul>
 </details>
 <details>
@@ -77,6 +72,16 @@
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/Finding-where-a-class-is-loaded-from">
 			<b>USE CASE</b>: finding where a class is loaded from
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
+	<summary><b>CodeExecutor</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Executing-stringified-source-code-at-runtime">
+			<b>USE CASE</b>: executing stringified source code at runtime
 			</a>
 		</li>
 	</ul>

@@ -84,15 +84,16 @@ public PropertyAccessor.ByFieldOrByMethod getByFieldOrByMethodPropertyAccessor()
 public PropertyAccessor.ByMethodOrByField getByMethodOrByFieldPropertyAccessor();
 public ByteCodeHunter getByteCodeHunter();
 public ClassFactory getClassFactory();
-public SourceCodeHandler getSourceCodeHandler();
 public ClassHunter getClassHunter();
 public ClassPathHunter getClassPathHunter();
+public CodeExecutor getCodeExecutor();
 public ConcurrentHelper getConcurrentHelper();
 public FileSystemScanner getFileSystemScanner();
 public FunctionalInterfaceFactory getFunctionalInterfaceFactory();
 public IterableObjectHelper getIterableObjectHelper();
 public JavaMemoryCompiler getJavaMemoryCompiler();
 public PathHelper getPathHelper();
+public SourceCodeHandler getSourceCodeHandler();
 ```
 ... That can be used within your application, simply as follow:
 ```java
