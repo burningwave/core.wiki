@@ -47,3 +47,17 @@ code-block-1=\
 	return (T)now;
 code-block-1.imports=java.util.Date;
 ```
+It is also possible to include the code of a property to another property:
+```properties
+code-block-1=\
+	${code-block-2}\
+	return (T)now;
+code-block-1.imports=\
+	${code-block-2.imports}\
+	java.time.LocalDate;
+code-block-2=\
+	Date now = new Date();
+code-block-2.imports=\
+	static org.burningwave.core.assembler.StaticComponentContainer.Streams;\
+	java.util.Date;
+```
