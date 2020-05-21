@@ -61,3 +61,22 @@ code-block-2.imports=\
 	static org.burningwave.core.assembler.StaticComponentContainer.Streams;\
 	java.util.Date;
 ```
+After that the Burningwave configuration file si configured, for executing the code of the property we can call the execute method of CodeExecutor passing the property name to it:
+```java
+package org.burningwave.core.examples.codeexecutor;
+
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+
+public class SourceCodeExecutor {
+    
+    public static Integer execute() {
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        return componentSupplier.getCodeExecutor().execute("code-block-1"); 
+    }
+    
+    public static void main(String[] args) {
+        System.out.println("Total is: " + execute());
+    }
+}
+```
