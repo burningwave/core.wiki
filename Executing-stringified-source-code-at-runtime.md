@@ -76,7 +76,7 @@ public class SourceCodeExecutor {
     }
     
     public static void main(String[] args) {
-        System.out.println("Total is: " + execute());
+        System.out.println("The time is: " + execute());
     }
 }
 ```
