@@ -40,7 +40,7 @@ public class SourceCodeExecutor {
 }
 ```
 
-2. To execute code from **burningwave.properties** file we must add to it a  property that contains the code and, if is necessary to import classes, we must add another property with the same name of the property that contains the code plus the suffix **'imports'**. E.g:
+2. To execute code from **burningwave.properties** file we must add to it a  property that contains the code and, if is necessary to import classes, we must add them to another property with the same name of the property that contains the code plus the suffix **'imports'**. E.g:
 ```properties
 code-block-1=\
 	Date now= new Date();\
