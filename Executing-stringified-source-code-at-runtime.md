@@ -1,7 +1,7 @@
 It is possible to execute stringified code by calling the method **execute** of **CodeExecutor** component and we can do this in three three different ways:
 * [through **BodySourceGenerator**](#Executing-code-with-BodySourceGenerator)
-* [through a custom property located in Burningwave configuration file](#Executing-code-of-a-property-in-Burningwave-configuration-file)
-* [through a custom property located in a custom Properties file](#Executing-code-of-a-property-located-in-a-custom-properties-file)
+* [through a property located in Burningwave configuration file](#Executing-code-of-a-property-in-Burningwave-configuration-file)
+* [through a property located in a custom Properties file](#Executing-code-of-a-property-located-in-a-custom-properties-file)
 
 <br/>
 
