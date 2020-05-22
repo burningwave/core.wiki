@@ -90,7 +90,7 @@ public class SourceCodeExecutor {
 ```
 
 ## Executing code of a property located in a custom properties file
-To execute code from Burningwave configuration file (**burningwave.properties** or other file that you have used to create the ComponentContainer) you must add to it a  property that contains the code and, if it is necessary to import classes, you must add them to another property named as the property that contains the code plus the suffix **'imports'**. E.g:
+To execute code from a custom properties file you must add to it a  property that contains the code and, if it is necessary to import classes, you must add them to another property named as the property that contains the code plus the suffix **'imports'**. E.g:
 ```properties
 code-block-1=\
 	Date now= new Date();\
