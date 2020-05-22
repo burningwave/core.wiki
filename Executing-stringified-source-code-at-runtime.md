@@ -3,6 +3,8 @@ It is possible to execute stringified code by calling the method **execute** of 
 * [through a custom property in Burningwave configuration file](#Executing-code-of-a-property-in-Burningwave-configuration-file)
 * [through a custom property in a custom Properties file](#Executing-code-of-a-property-located-in-a-custom-properties-file)
 
+<br/>
+
 ## Executing code with BodySourceGenerator
 For first way we must create a **ExecuteConfig** by using the within static method **forBodySourceGenerator** to which must be passed the **BodySourceGenerator** that contains the source code: after that we must pass the created configuration to the execute method of CodeExecutor as shown below:
 ```java
