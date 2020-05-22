@@ -1,9 +1,10 @@
 It is possible to execute stringified code by calling the method **execute** of **CodeExecutor** component. We can pass the code to CodeExecutor in three different ways:
 * through **BodySourceGenerator**
-* through a custom property of **burningwave.properties** file
+* through a custom property of Burningwave configuration file
 * through a custom property of a custom Properties file
 
-1. For first way we must create a **ExecuteConfig** by using the within static method **forBodySourceGenerator** to which must be passed the **BodySourceGenerator** that contains the source code: after that we must pass the created configuration to the execute method of CodeExecutor as shown below:
+## Executing code with BodySourceGenerator
+For first way we must create a **ExecuteConfig** by using the within static method **forBodySourceGenerator** to which must be passed the **BodySourceGenerator** that contains the source code: after that we must pass the created configuration to the execute method of CodeExecutor as shown below:
 ```java
 package org.burningwave.core.examples.codeexecutor;
 
@@ -39,8 +40,8 @@ public class SourceCodeExecutor {
     }
 }
 ```
-
-2. To execute code from **burningwave.properties** file you must add to it a  property that contains the code and, if it is necessary to import classes, you must add them to another property named as the property that contains the code plus the suffix **'imports'**. E.g:
+## Executing code of a property of Burningwave configuration file
+To execute code from Burningwave configuration file (**burningwave.properties** or other file that you have used to create the ComponentContainer) you must add to it a  property that contains the code and, if it is necessary to import classes, you must add them to another property named as the property that contains the code plus the suffix **'imports'**. E.g:
 ```properties
 code-block-1=\
 	Date now= new Date();\
