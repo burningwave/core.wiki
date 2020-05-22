@@ -142,8 +142,7 @@ public class SourceCodeExecutor {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         return componentSupplier.getCodeExecutor().execute(
             ExecuteConfig.forPropertiesFile("path/to/your/custom/file.properties")
-            //Uncomment the line below if you want to use an absolute path
-            //to indicate where your properties file is located
+            //Uncomment the line below if the path you have supplied is an absolute path
             //.setFilePathAsAbsolute(true)
             .setPropertyName("code-block-1")
             .withParameter(LocalDateTime.now())
