@@ -1,7 +1,7 @@
 It is possible to execute stringified code by calling the method **execute** of **CodeExecutor** component. We can pass the code to CodeExecutor in three different ways:
 * [through **BodySourceGenerator**](#Executing-code-with-BodySourceGenerator)
 * [through a custom property in Burningwave configuration file](#Executing-code-of-a-property-in-Burningwave-configuration-file)
-* through a custom property in a custom Properties file
+* [through a custom property in a custom Properties file](#Executing-code-of-a-property-located-in-a-custom-properties-file)
 
 ## Executing code with BodySourceGenerator
 For first way we must create a **ExecuteConfig** by using the within static method **forBodySourceGenerator** to which must be passed the **BodySourceGenerator** that contains the source code: after that we must pass the created configuration to the execute method of CodeExecutor as shown below:
@@ -87,5 +87,53 @@ public class SourceCodeExecutor {
         execute();
     }
 }
+```
 
+## Executing code of a property located in a custom properties file
+To execute code from Burningwave configuration file (**burningwave.properties** or other file that you have used to create the ComponentContainer) you must add to it a  property that contains the code and, if it is necessary to import classes, you must add them to another property named as the property that contains the code plus the suffix **'imports'**. E.g:
+```properties
+code-block-1=\
+	Date now= new Date();\
+	return (T)now;
+code-block-1.imports=java.util.Date;
+```
+It is also possible to include the code of a property in another property:
+```properties
+code-block-1=\
+	${code-block-2}\
+	return (T)Date.from(zonedDateTime.toInstant());
+code-block-1.imports=\
+	${code-block-2.imports}\
+	java.util.Date;
+code-block-2=\
+	LocalDateTime localDateTime = (LocalDateTime)parameter[0];\
+	ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
+code-block-2.imports=\
+	static org.burningwave.core.assembler.StaticComponentContainer.Strings;\
+	java.time.LocalDateTime;\
+	java.time.ZonedDateTime;\
+	java.time.ZoneId;
+```
+After that, for executing the code of the property you must call the execute method of CodeExecutor and passing to it the property name to be executed and parameters used in the property code:
+```java
+package org.burningwave.core.examples.codeexecutor;
+
+import java.time.LocalDateTime;
+
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+
+public class SourceCodeExecutor {
+    
+    public static void execute() {
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        System.out.println("Total is: " +
+            componentSupplier.getCodeExecutor().execute("code-block-1", LocalDateTime.now())    
+        );
+    }
+    
+    public static void main(String[] args) {
+        execute();
+    }
+}
 ```
