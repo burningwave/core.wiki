@@ -51,32 +51,40 @@ It is also possible to include the code of a property in another property:
 ```properties
 code-block-1=\
 	${code-block-2}\
-	return (T)now;
+	return (T)Date.from(zonedDateTime.toInstant());
 code-block-1.imports=\
 	${code-block-2.imports}\
-	java.time.LocalDate;
-code-block-2=\
-	Date now = new Date();
-code-block-2.imports=\
-	static org.burningwave.core.assembler.StaticComponentContainer.Streams;\
 	java.util.Date;
+code-block-2=\
+	LocalDateTime localDateTime = (LocalDateTime)parameter[0];\
+	ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
+code-block-2.imports=\
+	static org.burningwave.core.assembler.StaticComponentContainer.Strings;\
+	java.time.LocalDateTime;\
+	java.time.ZonedDateTime;\
+	java.time.ZoneId;
 ```
 After that the Burningwave configuration file si configured, for executing the code of the property you must call the execute method of CodeExecutor passing with property name:
 ```java
 package org.burningwave.core.examples.codeexecutor;
+
+import java.time.LocalDateTime;
 
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
 
 public class SourceCodeExecutor {
     
-    public static Integer execute() {
+    public static void execute() {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
-        return componentSupplier.getCodeExecutor().execute("code-block-1"); 
+        System.out.println("Total is: " +
+            componentSupplier.getCodeExecutor().execute("code-block-1", LocalDateTime.now())    
+        );
     }
     
     public static void main(String[] args) {
-        System.out.println("The time is: " + execute());
+        execute();
     }
 }
+
 ```
