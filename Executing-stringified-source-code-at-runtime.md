@@ -119,7 +119,11 @@ code-block-2.imports=\
 	java.time.ZonedDateTime;\
 	java.time.ZoneId;
 ```
-After that, for executing the code of the property you must call the execute method of CodeExecutor and passing to it the property name to be executed and parameters used in the property code:
+After that, for executing the code of the property you must create a **ExecuteConfig** object and set on it:
+*  the path (relative or absolute) of your custom properties file 
+* the property name to be executed 
+* the parameters used in the property code
+Then you must call the execute method of CodeExecutor with the created ExecuteConfig object:
 ```java
 package org.burningwave.core.examples.codeexecutor;
 
@@ -127,18 +131,22 @@ import java.time.LocalDateTime;
 
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.ExecuteConfig;
 
 public class SourceCodeExecutor {
     
-    public static void execute() {
+    public static Integer execute() {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
-        System.out.println("Total is: " +
-            componentSupplier.getCodeExecutor().execute("code-block-1", LocalDateTime.now())    
+        return componentSupplier.getCodeExecutor().execute(
+            ExecuteConfig.forPropertiesFile("code.properties")
+            .setPropertyName("code-block-1")
+            .withParameter(LocalDateTime.now())
         );
+        
     }
     
     public static void main(String[] args) {
-        execute();
+        System.out.println("Total is: " + execute());
     }
 }
 ```
