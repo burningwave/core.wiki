@@ -121,8 +121,8 @@ code-block-2.imports=\
 	java.time.ZonedDateTime;\
 	java.time.ZoneId;
 ```
-After that, for executing the code of the property you must create an **ExecuteConfig** object and set on it:
-* the path (relative or absolute) of your custom properties file 
+After that, for executing the code of the property we must create an **ExecuteConfig** object and set on it:
+* the path (relative or absolute) of our custom properties file 
 * the property name to be executed 
 * the parameters used in the property code
 
