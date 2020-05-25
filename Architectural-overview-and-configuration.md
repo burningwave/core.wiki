@@ -55,7 +55,7 @@ managed-logger.repository=autodetect
 managed-logger.repository.enabled=true
 streams.default-buffer-size=1024
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
-static-component-container.clear-temporary-folder-on-init=false
+static-component-container.clear-temporary-folder-on-init=true
 static-component-container.hide-banner-on-init=false
 file-system-scanner.default-scan-config.check-file-options=checkFileName
 ```
@@ -73,7 +73,7 @@ managed-logger.repository.logging.debug.disabled-for=\
 streams.default-buffer-size=0.5Kb
 #other possible value is ByteBuffer::allocate
 streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
-static-component-container.clear-temporary-folder-on-init=true
+static-component-container.clear-temporary-folder-on-init=false
 static-component-container.hide-banner-on-init=false
 #other possible values are: checkFileName, checkFileName|checkFileSignature, checkFileName&checkFileSignature
 file-system-scanner.default-scan-config.check-file-options=checkFileSignature
