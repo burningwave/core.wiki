@@ -91,7 +91,6 @@ public ClassFactory getClassFactory();
 public ClassHunter getClassHunter();
 public ClassPathHunter getClassPathHunter();
 public CodeExecutor getCodeExecutor();
-public ConcurrentHelper getConcurrentHelper();
 public FileSystemScanner getFileSystemScanner();
 public FunctionalInterfaceFactory getFunctionalInterfaceFactory();
 public JavaMemoryCompiler getJavaMemoryCompiler();
