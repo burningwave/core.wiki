@@ -51,18 +51,18 @@ public class UseOfStaticComponentsExample {
 ### Configuration
 The configuration of this type of container is done via **burningwave.static.properties** file or via **burningwave.static.default.properties** file: the library searches for the first file and if it does not find it, then it searches for the second file and if neither this one is found then the library sets the default configuration programmatically. **The default configuration loaded programmatically if no configuration file is found is the following**:
 ```properties
+file-system-scanner.default-scan-config.check-file-options=checkFileName
 #With this value the library will search if org.slf4j.Logger is present and, in this case,
 #the SLF4JManagedLoggerRepository will be instantiated, otherwise the SimpleManagedLoggerRepository will be instantiated
 managed-logger.repository=autodetect
 #to increase performance set it to false
 managed-logger.repository.enabled=true
-streams.default-buffer-size=1024
-streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 static-component-container.clear-temporary-folder-on-init=true
 static-component-container.hide-banner-on-init=false
-file-system-scanner.default-scan-config.check-file-options=checkFileName
+streams.default-buffer-size=1024
+streams.default-byte-buffer-allocation-mode=ByteBuffer::allocateDirect
 ```
-Here an example of a **burningwave.static.properties** file with all configurable properties:
+**If in your custom burningwave.static.properties or burningwave.static.default.properties file one of this default properties is not found, the relative default value here in the box above is assumed**. Here an example of a **burningwave.static.properties** file with all configurable properties:
 ```properties
 #other possible values are: autodetect, org.burningwave.core.SimpleManagedLoggerRepository
 managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
@@ -135,13 +135,27 @@ The configuration of this type of container can be done via Properties file or p
 If you use the singleton instance obtained via ComponentContainer.getInstance() method, you must create a **burningwave.properties** file and put it on base path of your classpath project.
 **The default configuration automatically loaded if no configuration file is found is the following**:
 ```properties
-paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
-paths.class-factory.java-memory-compiler.class-repositories=${classPaths};${paths.main-class-paths.extension};
-paths.class-factory.default-class-loader.class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
+class-factory.byte-code-hunter.search-config.check-file-options=
+    ${file-system-scanner.default-scan-config.check-file-options}
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
+class-hunter.path-scanner-class-loader.byte-code-hunter.search-config.check-file-options=\
+    ${file-system-scanner.default-scan-config.check-file-options}
 class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
+java-memory-compiler.class-path-hunter.search-config.check-file-options=\
+    ${file-system-scanner.default-scan-config.check-file-options}
+paths.class-factory.default-class-loader.class-repositories=\
+    ${paths.java-memory-compiler.class-repositories};\
+    ${paths.class-factory.default-class-loader.custom-class-repositories};
+paths.java-memory-compiler.class-repositories=\
+    ${classPaths};\
+    ${paths.main-class-paths.extension};\
+    ${paths.java-memory-compiler.custom-class-repositories};
+paths.main-class-paths.extension=\
+    //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
+    //${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;\
+    //${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 ```
-**If in your custom burningwave.properties file one of this four default properties is not found, the relative default value is assumed**.
+**If in your custom burningwave.properties file one of this default properties is not found, the relative default value here in the box above is assumed**.
 
 If you create a component container instance through method ComponentContainer.create(String relativeConfigFileName), you can specify the file name of your properties file and you can locate it everywhere in your classpath project but remember to use a relative path in this case, i.e.: if you name your file "custom-config-file.properties" and put it in package "org.burningwave" you must create the component container as follow: 
 ```
@@ -155,8 +169,8 @@ class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextC
 #org.burningwave.core.classes.ClassFactory.loadOrBuildAndDefine(UnitSourceGenerator... unitsCode)
 #(see "Generating classes at runtime and invoking their methods with and without use of the reflection" example)
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
-paths.class-factory.java-memory-compiler.class-repositories=${classPaths};${paths.main-class-paths.extension};
-paths.class-factory.default-class-loader.class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
+paths.java-memory-compiler.class-repositories=${classPaths};${paths.main-class-paths.extension};
+paths.class-factory.default-class-loader.class-repositories=${paths.java-memory-compiler.class-repositories};
 #other possible values are: checkFileSignature, checkFileName|checkFileSignature, checkFileName&checkFileSignature
 java-memory-compiler.class-path-hunter.search-config.check-file-options=checkFileName
 #other possible values are: checkFileSignature, checkFileName|checkFileSignature, checkFileName&checkFileSignature
