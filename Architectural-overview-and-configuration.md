@@ -163,7 +163,10 @@ ComponentContainer.create("org/burningwave/custom-config-file.properties")
 ```
 Here an example of a **burningwave.properties** file with all configurable properties:
 ```properties
-paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
+paths.main-class-paths.extension=\
+    //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
+    //${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;\
+    //${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
 #this is the default class loader used by method
 #org.burningwave.core.classes.ClassFactory.loadOrBuildAndDefine(UnitSourceGenerator... unitsCode)
