@@ -137,18 +137,27 @@ If you use the singleton instance obtained via ComponentContainer.getInstance() 
 ```properties
 class-factory.byte-code-hunter.search-config.check-file-options=\
     ${file-system-scanner.default-scan-config.check-file-options}
+#default classloader used by the ClassFactory to load generated classes
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 class-hunter.path-scanner-class-loader.byte-code-hunter.search-config.check-file-options=\
     ${file-system-scanner.default-scan-config.check-file-options}
 class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
 java-memory-compiler.class-path-hunter.search-config.check-file-options=\
     ${file-system-scanner.default-scan-config.check-file-options}
+#this variable indicates all the paths from which the classes 
+#must be taken if during the definition of the compiled classes
+#on classloader there will be classes not found
 paths.class-factory.default-class-loader.class-repositories=\
     ${paths.java-memory-compiler.class-repositories};\
+    #This variable is empty by default and could be valorized by user
     ${paths.class-factory.default-class-loader.custom-class-repositories};
+#this variable indicates all the paths from which the classes 
+#must be taken if during the compilation there will be classes
+#not found
 paths.java-memory-compiler.class-repositories=\
     ${classPaths};\
     ${paths.main-class-paths.extension};\
+    #This variable is empty by default and could be valorized by user
     ${paths.java-memory-compiler.custom-class-repositories};
 paths.main-class-paths.extension=\
     //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
@@ -163,25 +172,33 @@ ComponentContainer.create("org/burningwave/custom-config-file.properties")
 ```
 Here an example of a **burningwave.properties** file with all configurable properties:
 ```properties
+class-factory.byte-code-hunter.search-config.check-file-options=\
+    ${file-system-scanner.default-scan-config.check-file-options}
+#default classloader used by the ClassFactory to load generated classes
+class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
+class-hunter.path-scanner-class-loader.byte-code-hunter.search-config.check-file-options=\
+    ${file-system-scanner.default-scan-config.check-file-options}
+class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
+java-memory-compiler.class-path-hunter.search-config.check-file-options=\
+    ${file-system-scanner.default-scan-config.check-file-options}
+#this variable indicates all the paths from which the classes 
+#must be taken if during the definition of the compiled classes
+#on classloader there will be classes not found
+paths.class-factory.default-class-loader.class-repositories=\
+    ${paths.java-memory-compiler.class-repositories};\
+    #This variable is empty by default and could be valorized by user
+    ${paths.class-factory.default-class-loader.custom-class-repositories};
+#this variable indicates all the paths from which the classes 
+#must be taken if during the compilation there will be classes
+#not found
+paths.java-memory-compiler.class-repositories=\
+    ${classPaths};\
+    ${paths.main-class-paths.extension};\
+    #This variable is empty by default and could be valorized by user
+    ${paths.java-memory-compiler.custom-class-repositories};
 paths.main-class-paths.extension=\
     //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
-class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
-#this is the default class loader used by method
-#org.burningwave.core.classes.ClassFactory.loadOrBuildAndDefine(UnitSourceGenerator... unitsCode)
-#(see "Generating classes at runtime and invoking their methods with and without use of the reflection" example)
-class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
-paths.java-memory-compiler.class-repositories=${classPaths};${paths.main-class-paths.extension};
-paths.class-factory.default-class-loader.class-repositories=${paths.java-memory-compiler.class-repositories};
-#other possible values are: checkFileSignature, checkFileName|checkFileSignature, checkFileName&checkFileSignature
-java-memory-compiler.class-path-hunter.search-config.check-file-options=checkFileName
-#other possible values are: checkFileSignature, checkFileName|checkFileSignature, checkFileName&checkFileSignature
-class-hunter.path-scanner-class-loader.byte-code-hunter.search-config.check-file-options=checkFileName
-#other possible values are: checkFileSignature, checkFileName|checkFileSignature, checkFileName&checkFileSignature
-class-factory.byte-code-hunter.search-config.check-file-options=checkFileName
-#The resources below can be retrieved through PathHelper component getPaths method. In this case you must call
-#ComponentContainer.getInstance().getPathHelper().getPaths("your-custom-path1")
-paths.your-custom-path1=C:/some-folder;C:/another-folder;
 ```
 ##
