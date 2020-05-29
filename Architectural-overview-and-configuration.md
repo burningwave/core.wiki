@@ -147,7 +147,7 @@ class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextC
 #on classloader there will be classes not found
 paths.class-factory.default-class-loader.class-repositories=\
     ${paths.java-memory-compiler.class-repositories};\
-    #This variable is empty by default and could be valorized by user
+    #This variable is empty by default and could be valorized by developer
     ${paths.class-factory.default-class-loader.additional-class-repositories};
 paths.java-memory-compiler.class-path-hunter.search-config.check-file-options=\
     ${file-system-scanner.default-scan-config.check-file-options}
@@ -157,7 +157,7 @@ paths.java-memory-compiler.class-path-hunter.search-config.check-file-options=\
 paths.java-memory-compiler.class-repositories=${classPaths};\
     ${paths.java-memory-compiler.additional-main-class-paths};\
     ${paths.main-class-paths.extension};\
-    #This variable is empty by default and could be valorized by user
+    #This variable is empty by default and could be valorized by developer
     ${paths.java-memory-compiler.additional-class-repositories};
 paths.java-memory-compiler.main-class-paths=${classPaths};\
     ${paths.java-memory-compiler.additional-main-class-paths};
@@ -195,7 +195,6 @@ paths.class-factory.default-class-loader.class-repositories=\
 paths.java-memory-compiler.class-repositories=\
     ${classPaths};\
     ${paths.main-class-paths.extension};\
-    #This variable is empty by default and could be valorized by user
     ${paths.java-memory-compiler.additional-class-repositories};
 paths.main-class-paths.extension=\
     //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
