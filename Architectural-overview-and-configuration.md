@@ -147,7 +147,8 @@ class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextC
 #on classloader there will be classes not found
 paths.class-factory.default-class-loader.class-repositories=\
     ${paths.java-memory-compiler.class-repositories};\
-    ${paths.paths.class-factory.default-class-loader.additional-class-repositories};
+    #This variable is empty by default and could be valorized by user
+    ${paths.class-factory.default-class-loader.additional-class-repositories};
 paths.java-memory-compiler.class-path-hunter.search-config.check-file-options=\
     ${file-system-scanner.default-scan-config.check-file-options}
 #this variable indicates all the paths from which the classes 
@@ -156,6 +157,7 @@ paths.java-memory-compiler.class-path-hunter.search-config.check-file-options=\
 paths.java-memory-compiler.class-repositories=${classPaths};\
     ${paths.java-memory-compiler.additional-main-class-paths};\
     ${paths.main-class-paths.extension};\
+    #This variable is empty by default and could be valorized by user
     ${paths.java-memory-compiler.additional-class-repositories};
 paths.java-memory-compiler.main-class-paths=${classPaths};\
     ${paths.java-memory-compiler.additional-main-class-paths};
@@ -186,8 +188,7 @@ java-memory-compiler.class-path-hunter.search-config.check-file-options=\
 #on classloader there will be classes not found
 paths.class-factory.default-class-loader.class-repositories=\
     ${paths.java-memory-compiler.class-repositories};\
-    #This variable is empty by default and could be valorized by user
-    ${paths.class-factory.default-class-loader.custom-class-repositories};
+    ${paths.class-factory.default-class-loader.additional-class-repositories};
 #this variable indicates all the paths from which the classes 
 #must be taken if during the compilation there will be classes
 #not found
@@ -195,10 +196,11 @@ paths.java-memory-compiler.class-repositories=\
     ${classPaths};\
     ${paths.main-class-paths.extension};\
     #This variable is empty by default and could be valorized by user
-    ${paths.java-memory-compiler.custom-class-repositories};
+    ${paths.java-memory-compiler.additional-class-repositories};
 paths.main-class-paths.extension=\
     //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
+paths.class-factory.default-class-loader.additional-class-repositories=C:/some paths 1;C:/some paths 2;
 ```
 ##
