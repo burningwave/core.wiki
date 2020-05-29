@@ -11,8 +11,7 @@ public class ResourceReacher {
     private static void execute() {
         //Obtaining FileSystemItem through absolute path
         FileSystemItem fSI = FileSystemItem.ofPath("C:/Program Files (x86)");
-       
-        
+               
         FileSystemItem firstFolderFound = null;
         
         //Obtaining direct children
