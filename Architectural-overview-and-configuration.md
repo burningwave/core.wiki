@@ -135,30 +135,30 @@ The configuration of this type of container can be done via Properties file or p
 If you use the singleton instance obtained via ComponentContainer.getInstance() method, you must create a **burningwave.properties** file and put it on base path of your classpath project.
 **The default configuration automatically loaded if no configuration file is found is the following**:
 ```properties
-class-factory.byte-code-hunter.search-config.check-file-options=\
-    ${file-system-scanner.default-scan-config.check-file-options}
+class-factory.byte-code-hunter.search-config.check-file-options=$\
+    {file-system-scanner.default-scan-config.check-file-options}
 #default classloader used by the ClassFactory to load generated classes
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 class-hunter.path-scanner-class-loader.byte-code-hunter.search-config.check-file-options=\
     ${file-system-scanner.default-scan-config.check-file-options}
 class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
-java-memory-compiler.class-path-hunter.search-config.check-file-options=\
-    ${file-system-scanner.default-scan-config.check-file-options}
 #this variable indicates all the paths from which the classes 
 #must be taken if during the definition of the compiled classes
 #on classloader there will be classes not found
 paths.class-factory.default-class-loader.class-repositories=\
     ${paths.java-memory-compiler.class-repositories};\
-    #This variable is empty by default and could be valorized by user
-    ${paths.class-factory.default-class-loader.custom-class-repositories};
+    ${paths.paths.class-factory.default-class-loader.additional-class-repositories};
+paths.java-memory-compiler.class-path-hunter.search-config.check-file-options=\
+    ${file-system-scanner.default-scan-config.check-file-options}
 #this variable indicates all the paths from which the classes 
 #must be taken if during the compilation there will be classes
 #not found
-paths.java-memory-compiler.class-repositories=\
-    ${classPaths};\
+paths.java-memory-compiler.class-repositories=${classPaths};\
+    ${paths.java-memory-compiler.additional-main-class-paths};\
     ${paths.main-class-paths.extension};\
-    #This variable is empty by default and could be valorized by user
-    ${paths.java-memory-compiler.custom-class-repositories};
+    ${paths.java-memory-compiler.additional-class-repositories};
+paths.java-memory-compiler.main-class-paths=${classPaths};\
+    ${paths.java-memory-compiler.additional-main-class-paths};
 paths.main-class-paths.extension=\
     //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;\
