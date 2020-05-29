@@ -160,6 +160,7 @@ paths.java-memory-compiler.class-repositories=${classPaths};\
     #This variable is empty by default and could be valorized by developer
     ${paths.java-memory-compiler.additional-class-repositories};
 paths.java-memory-compiler.main-class-paths=${classPaths};\
+    #This variable is empty by default and could be valorized by developer
     ${paths.java-memory-compiler.additional-main-class-paths};
 paths.main-class-paths.extension=\
     //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
@@ -174,33 +175,39 @@ ComponentContainer.create("org/burningwave/custom-config-file.properties")
 ```
 Here an example of a **burningwave.properties** file with all configurable properties:
 ```properties
-class-factory.byte-code-hunter.search-config.check-file-options=\
-    ${file-system-scanner.default-scan-config.check-file-options}
+class-factory.byte-code-hunter.search-config.check-file-options=$\
+    {file-system-scanner.default-scan-config.check-file-options}
 #default classloader used by the ClassFactory to load generated classes
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 class-hunter.path-scanner-class-loader.byte-code-hunter.search-config.check-file-options=\
     ${file-system-scanner.default-scan-config.check-file-options}
 class-hunter.path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
-java-memory-compiler.class-path-hunter.search-config.check-file-options=\
-    ${file-system-scanner.default-scan-config.check-file-options}
 #this variable indicates all the paths from which the classes 
 #must be taken if during the definition of the compiled classes
 #on classloader there will be classes not found
 paths.class-factory.default-class-loader.class-repositories=\
     ${paths.java-memory-compiler.class-repositories};\
+    #This variable is empty by default and could be valorized by developer
     ${paths.class-factory.default-class-loader.additional-class-repositories};
+paths.java-memory-compiler.class-path-hunter.search-config.check-file-options=\
+    ${file-system-scanner.default-scan-config.check-file-options}
 #this variable indicates all the paths from which the classes 
 #must be taken if during the compilation there will be classes
 #not found
-paths.java-memory-compiler.class-repositories=\
-    ${classPaths};\
+paths.java-memory-compiler.class-repositories=${classPaths};\
+    ${paths.java-memory-compiler.additional-main-class-paths};\
     ${paths.main-class-paths.extension};\
+    #This variable is empty by default and could be valorized by developer
     ${paths.java-memory-compiler.additional-class-repositories};
+paths.java-memory-compiler.main-class-paths=${classPaths};\
+    #This variable is empty by default and could be valorized by developer
+    ${paths.java-memory-compiler.additional-main-class-paths};
 paths.main-class-paths.extension=\
     //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
-paths.java-memory-compiler.additional-class-repositories=C:/some paths 1;C:/some paths 2;
-paths.class-factory.default-class-loader.additional-class-repositories=C:/some paths 3;C:/some paths 4;
+paths.java-memory-compiler.additional-main-class-paths=C:/some paths 1;C:/some paths 2;
+paths.java-memory-compiler.additional-class-repositories=C:/some paths 3;C:/some paths 4;
+paths.class-factory.default-class-loader.additional-class-repositories=C:/some paths 5;C:/some paths 6;
 ```
 ##
