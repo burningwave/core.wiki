@@ -201,6 +201,7 @@ paths.main-class-paths.extension=\
     //${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;\
     //${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
-paths.class-factory.default-class-loader.additional-class-repositories=C:/some paths 1;C:/some paths 2;
+paths.java-memory-compiler.additional-class-repositories=C:/some paths 1;C:/some paths 2;
+paths.class-factory.default-class-loader.additional-class-repositories=C:/some paths 3;C:/some paths 4;
 ```
 ##
