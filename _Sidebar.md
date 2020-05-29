@@ -87,6 +87,16 @@
 	</ul>
 </details>
 <details>
+	<summary><b>FileSystemItem</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Reaching-a-resource-of-the-file-system">
+			<b>USE CASE</b>: Reaching a resource of the file system
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
 	<summary><b>FileSystemScanner</b></summary>
 	<ul>
 		<li>
