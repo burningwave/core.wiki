@@ -11,7 +11,8 @@ public class ResourceReacher {
     private static void execute() {
         //Obtaining FileSystemItem through absolute path
         FileSystemItem fSI = FileSystemItem.ofPath("C:/Program Files (x86)");
-               
+       
+        
         FileSystemItem firstFolderFound = null;
         
         //Obtaining direct children
@@ -24,10 +25,7 @@ public class ResourceReacher {
         }
         
         //Filtering all nested children for extension
-        for (FileSystemItem child : firstFolderFound.getAllChildren((fSIC) -> {
-            System.out.println("testing " + fSIC.getAbsolutePath()); 
-            return "txt".equals(fSIC.getExtension())|| "exe".equals(fSIC.getExtension());
-        })) {
+        for (FileSystemItem child : firstFolderFound.getAllChildren((fSIC) -> "txt".equals(fSIC.getExtension()) || "exe".equals(fSIC.getExtension()))) {
             System.out.println("child name: " + child.getName() + " - child parent: " + child.getParent().getName());
             //copy the file to a folder
             child.copyTo(System.getProperty("user.home") + "/Desktop/copy");
@@ -38,8 +36,8 @@ public class ResourceReacher {
             System.out.println("child name:" + child.getName());
         }
         
-        //Obtaining a FileSystemItem through a relative path (in this case we are
-        //obtaining a reference to a jar contained in an ear that is contained in a zip
+        //Obtaining a FileSystemItem through a relative path (in this case we are obtaining a reference to a jar
+        //contained in an ear that is contained in a zip
         fSI = FileSystemItem.ofPath(
             ComponentContainer.getInstance().getPathHelper().getPath((path) -> path.endsWith("target/test-classes")) + 
             "/../../src/test/external-resources/libs-for-test.zip/ESC-Lib.ear/APP-INF/lib/jaxb-xjc-2.1.7.jar"
