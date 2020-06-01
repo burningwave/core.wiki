@@ -1,5 +1,5 @@
 ### [**Get started**](https://github.com/burningwave/core/wiki)
-### [Architectural overview and configuration](https://github.com/burningwave/core/wiki/Architectural-overview-and-configuration)
+### [Architectural overview and configuration](https://github.com/burningwave/core/blob/master/README.md#Architectural-overview-and-configuration)
 ### Examples of use of some components:
 <details>
 	<summary><b>ClassFactory</b></summary>
