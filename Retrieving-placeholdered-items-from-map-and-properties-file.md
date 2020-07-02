@@ -6,9 +6,9 @@ With **IterableObjectHelper** component it is possible to retrieve items from ma
 code-block-1=\
     ${code-block-2}\
     return (T)Date.from(zonedDateTime.toInstant());
-code-block-1.imports=\
-    ${code-block-2.imports}\
-    java.util.Date;
+code-block-2=\
+    LocalDateTime localDateTime = (LocalDateTime)parameter[0];\
+    ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
 ...
 ```
 **Java code**:
