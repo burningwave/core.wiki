@@ -97,6 +97,16 @@
 	</ul>
 </details>
 <details>
+	<summary><b>IterableObjectHelper</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Retrieving-placeholdered-items-from-map-and-properties-file">
+			<b>USE CASE</b>: Retrieving placeholdered items from map and properties file
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
 	<summary><b>PropertyAccessor</b></summary>
 	<ul>
 		<li>
