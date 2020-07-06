@@ -107,6 +107,16 @@
 	</ul>
 </details>
 <details>
+	<summary><b>PathHelper</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Resolving,-collecting-or-retrieving-paths">
+			<b>USE CASE</b>: Resolving, collecting or retrieving paths
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
 	<summary><b>PropertyAccessor</b></summary>
 	<ul>
 		<li>
