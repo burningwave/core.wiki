@@ -6,6 +6,8 @@ With it it's possible to search classes by every criteria that your immagination
 
 Below you will find how to include the library in your projects and a simple code example. In the right side links you will find examples about the **ClassHunter**, ClassPathHunter, **ClassFactory (for [generating classes at runtime](https://github.com/burningwave/core/wiki/Generating-classes-at-runtime-and-invoking-their-methods-with-and-without-the-use-of-reflection) or for [executing stringified code](https://github.com/burningwave/core/wiki/Executing-stringified-source-code))** and of some components. [Here you can find some junit tests of the ClassHunter](https://github.com/burningwave/core/blob/master/src/test/java/org/burningwave/core/ClassHunterTest.java) and [here you can find some junit test of all most used components](https://github.com/burningwave/core/tree/master/src/test/java/org/burningwave/core).
 
+**For assistance you can [subscribe](https://www.burningwave.org/registration/) to the [forum](https://www.burningwave.org/forum/) and then ask in the topic ["How to do?"](https://www.burningwave.org/forum/forum/how-to/) or you can ask on [Stack Overflow](https://stackoverflow.com/questions/tagged/burningwave)**.
+
 ## Get started
 
 **To include Burningwave Core library in your projects simply use with**:
