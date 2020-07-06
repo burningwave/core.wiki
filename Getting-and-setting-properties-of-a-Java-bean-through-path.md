@@ -85,17 +85,16 @@ public class Complex {
     }
 }
 ```
-... And now we get some properties through path:
+... And now we are going to get and set some properties:
 ```java
 import static org.burningwave.core.assembler.StaticComponentContainer.ByFieldOrByMethodPropertyAccessor;
 import static org.burningwave.core.assembler.StaticComponentContainer.ByMethodOrByFieldPropertyAccessor;
 
 import org.burningwave.core.bean.Complex;
-import org.burningwave.core.reflection.PropertyAccessor;
 
-public class GetPropertyThroughPath{
+public class GetAndSetPropertiesThroughPath{
     
-    public void tryGet() {
+    public void execute() {
         Complex complex = new Complex();
         //This type of property accessor try to access by field introspection: if no field was found
         //it will search getter method and invokes it
@@ -109,6 +108,13 @@ public class GetPropertyThroughPath{
         nameFromObjectMap = ByMethodOrByFieldPropertyAccessor.get(complex, "data.itemsMap[items][1][1].name");
         System.out.println(nameFromObjectInArray);
         System.out.println(nameFromObjectMap);
+        ByMethodOrByFieldPropertyAccessor.set(complex, "data.itemsMap[items][1][1].name", "Good evening!");
+        nameFromObjectInArray = ByMethodOrByFieldPropertyAccessor.get(complex, "data.itemsMap[items][1][1].name");
+        System.out.println(nameFromObjectInArray);
+    }
+    
+    public static void main(String[] args) {
+        new GetAndSetPropertiesThroughPath().execute();
     }
     
 }
