@@ -87,11 +87,31 @@
 	</ul>
 </details>
 <details>
+	<summary><b>Constructors</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Handling-privates-and-all-other-constructors-of-a-class">
+			<b>USE CASE</b>: handling privates and all other constructors of a class
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
+	<summary><b>Fields</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Handling-privates-and-all-other-fields-of-a-class">
+			<b>USE CASE</b>: handling privates and all other fields of a class
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
 	<summary><b>FileSystemItem</b></summary>
 	<ul>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/Reaching-a-resource-of-the-file-system">
-			<b>USE CASE</b>: Reaching a resource of the file system
+			<b>USE CASE</b>: reaching a resource of the file system
 			</a>
 		</li>
 	</ul>
@@ -101,7 +121,17 @@
 	<ul>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/Retrieving-placeholdered-items-from-map-and-properties-file">
-			<b>USE CASE</b>: Retrieving placeholdered items from map and properties file
+			<b>USE CASE</b>: retrieving placeholdered items from map and properties file
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
+	<summary><b>Methods</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Handling-privates-and-all-other-methods-of-a-class">
+			<b>USE CASE</b>: handling privates and all other methods of a class
 			</a>
 		</li>
 	</ul>
@@ -111,7 +141,7 @@
 	<ul>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/Resolving,-collecting-or-retrieving-paths">
-			<b>USE CASE</b>: Resolving, collecting or retrieving paths
+			<b>USE CASE</b>: resolving, collecting or retrieving paths
 			</a>
 		</li>
 	</ul>
