@@ -1,4 +1,4 @@
-For methods handling we are going to use **Methods** component:
+For methods handling we are going to use **Methods** component;  Methods component use to cache all methods and all method handles for faster access.
 ```java
 import static org.burningwave.core.assembler.StaticComponentContainer.Methods;
 
