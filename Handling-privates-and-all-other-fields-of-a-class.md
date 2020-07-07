@@ -1,4 +1,4 @@
-For fields handling we are going to use **Fields** component; Fields component use to cache all members for faster access.
+For fields handling we are going to use **Fields** component; Fields component use to cache all fields for faster access.
 ```java
 import static org.burningwave.core.assembler.StaticComponentContainer.Fields;
 
