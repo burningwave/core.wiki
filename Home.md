@@ -28,7 +28,7 @@ Below you will find how to include the library in your projects and a simple cod
 	<pre>implementation 'org.burningwave:core:7.19.0'</pre>
 	<br/>
 	<ul><li><b>Gradle Kotlin</b>:</li></ul>
-	<pre>implementation("org.burningwave:core:7.18.0")</pre>
+	<pre>implementation("org.burningwave:core:7.19.0")</pre>
 	<br/>
 	<ul><li><b>Scala</b>:</li></ul>
 	<pre>libraryDependencies += "org.burningwave" % "core" % "7.19.0"</pre>
