@@ -1,4 +1,4 @@
-For constructors handling we are going to use **Constructors** component. Constructors component use to cache all constructors and all method handles for faster access.
+For constructors handling we are going to use **Constructors** component. Constructors component uses to cache all constructors and all method handles for faster access.
 ```java
 import static org.burningwave.core.assembler.StaticComponentContainer.Constructors;
 
