@@ -1,4 +1,43 @@
-**Here the solution**:
+Let's look for all classes that implement java.io.Closeable or java.io.Serializable:
+
+```java
+import java.io.Closeable;
+import java.io.Serializable;
+import java.util.Collection;
+
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.ClassCriteria;
+import org.burningwave.core.classes.ClassHunter;
+import org.burningwave.core.classes.ClassHunter.SearchResult;
+import org.burningwave.core.classes.SearchConfig;
+
+public class Finder {
+    
+    public Collection<Class<?>> simplifiedFind() {
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        ClassHunter classHunter = componentSupplier.getClassHunter();
+        
+        //With this the search will be executed on default configured paths that are the 
+        //runtime class paths plus, on java 9 and later, the jmods folder of the Java home.
+        //The default configured paths are indicated in the 'paths.hunters.default-search-config.paths'
+        //property of burningwave.properties file (see Architectural overview and configuration)
+        SearchResult searchResult = classHunter.loadInCache(
+            SearchConfig.byCriteria(
+                ClassCriteria.create().allThat(currentScannedClass ->
+                    Closeable.class.isAssignableFrom(currentScannedClass) ||
+                    Serializable.class.isAssignableFrom(currentScannedClass)
+                )
+            )
+        ).find();
+        
+        return searchResult.getClasses();
+    }
+
+}
+```
+It is also possible to expressly indicate the paths on which to search:
+
 ```java
 import java.io.Closeable;
 import java.io.Serializable;
@@ -22,10 +61,17 @@ public class Finder {
 
         CacheableSearchConfig searchConfig = SearchConfig.forPaths(
             //Here you can add all absolute path you want:
-            //both folders, zip and jar will be recursively scanned.
-            //For example you can add: "C:\\Users\\user\\.m2"
-            //With the row below the search will be executed on runtime Classpaths
-            pathHelper.getMainClassPaths()
+            //both folders, zip, jar, ear and war will be recursively scanned.
+            //For example you can add: "C:\\Users\\user\\.m2", or a path of
+            //an ear file that contains nested war with nested jar files
+            //With the rows below the search will be executed on runtime class paths and
+            //on java 9 and later also on .jmod files contained in jmods folder of the Java home
+            pathHelper.getAllMainClassPaths(),
+            pathHelper.getPaths(PathHelper.Configuration.Key.MAIN_CLASS_REPOSITORIES)
+            //If you want to scan only one jar or some certain jars you can use, for example,
+            //this commented line of code instead "pathHelper.getAllMainClassPaths()" and 
+            //"pathHelper.getPaths(PathHelper.Configuration.Key.MAIN_CLASS_REPOSITORIES)":
+            //pathHelper.getPaths(path -> path.contains("spring-core-4.3.4.RELEASE.jar"))
         ).by(
             ClassCriteria.create().byClasses((uploadedClasses, currentScannedClass) ->
                 //[1]here you recall the uploaded class by "useClasses" method.
