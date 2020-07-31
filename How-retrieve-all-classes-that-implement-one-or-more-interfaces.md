@@ -15,6 +15,7 @@ import org.burningwave.core.classes.SearchConfig;
 public class Finder {
     
     public Collection<Class<?>> simplifiedFind() {
+
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         ClassHunter classHunter = componentSupplier.getClassHunter();
         
