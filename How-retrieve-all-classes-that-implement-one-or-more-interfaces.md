@@ -1,4 +1,4 @@
-Let's look for all classes that implement java.io.Closeable or java.io.Serializable:
+Let's look for all classes that implement java.io.Closeable or java.io.Serializable interface:
 
 ```java
 import java.io.Closeable;
