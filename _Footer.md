@@ -5,7 +5,7 @@ To include it in your projects simply add this to your Apache Maven dependencies
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>core</artifactId>
-    <version>7.44.3</version>
+    <version>7.45.0</version>
 </dependency>
 ```
 
