@@ -17,7 +17,7 @@ Below you will find how to include the library in your projects and a simple cod
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>core</artifactId>
-    <version>8.1.0</version>
+    <version>8.2.0</version>
 </dependency>
 ```
 
