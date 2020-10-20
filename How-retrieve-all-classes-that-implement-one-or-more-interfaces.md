@@ -23,16 +23,17 @@ public class Finder {
         //runtime class paths plus, on java 9 and later, the jmods folder of the Java home.
         //The default configured paths are indicated in the 'paths.hunters.default-search-config.paths'
         //property of burningwave.properties file (see Architectural overview and configuration)
-        SearchResult searchResult = classHunter.loadInCache(
-            SearchConfig.byCriteria(
-                ClassCriteria.create().allThat(currentScannedClass ->
-                    Closeable.class.isAssignableFrom(currentScannedClass) ||
-                    Serializable.class.isAssignableFrom(currentScannedClass)
+        try (
+            SearchResult searchResult = classHunter.loadInCache(
+                SearchConfig.byCriteria(
+                    ClassCriteria.create().allThat(currentScannedClass ->
+                        Closeable.class.isAssignableFrom(currentScannedClass) ||
+                        Serializable.class.isAssignableFrom(currentScannedClass)
+                    )
                 )
-            )
-        ).find();
-        
-        return searchResult.getClasses();
+            ).find()) {
+            return searchResult.getClasses();
+        }
     }
 
 }
@@ -98,9 +99,9 @@ public class Finder {
         //it is recommended to perform this cleaning using the clearHuntersCache method of the ComponentSupplier.
         //To perform searches that do not use the cache you must intantiate the search configuration with 
         //SearchConfig.withoutUsingCache() method
-        SearchResult searchResult = classHunter.loadInCache(searchConfig).find();
-        
-        return searchResult.getClasses();
+        try (SearchResult searchResult = classHunter.loadInCache(searchConfig).find()) {
+            return searchResult.getClasses();
+        }
     }
 
 }
