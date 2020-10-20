@@ -1,3 +1,5 @@
+**Here the solution (in this case we're looking for all classes whose package name contains "springframework" string)**:
+```java
 import java.util.Collection;
 
 import org.burningwave.core.assembler.ComponentContainer;
@@ -47,3 +49,4 @@ public class Finder {
     }
     
 }
+```
