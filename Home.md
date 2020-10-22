@@ -75,7 +75,7 @@ public class Finder {
 
         CacheableSearchConfig searchConfig = SearchConfig.forPaths(
             //Here you can add all absolute path you want:
-            //both folders, zip and jar will be recursively scanned.
+            //both folders, zip, jar, war, ear and jmod will be recursively scanned.
             //For example you can add: "C:\\Users\\user\\.m2"
             //With the row below the search will be executed on runtime Classpaths
             pathHelper.getMainClassPaths()
@@ -91,9 +91,9 @@ public class Finder {
         //it is recommended to perform this cleaning using the clearHuntersCache method of the ComponentSupplier.
         //To perform searches that do not use the cache you must intantiate the search configuration with 
         //SearchConfig.withoutUsingCache() method
-        SearchResult searchResult = classHunter.loadInCache(searchConfig).find();
-        
-        return searchResult.getClasses();
+        try (SearchResult searchResult = classHunter.loadInCache(searchConfig).find()) {
+            return searchResult.getClasses();
+        }
     }
 
 }
