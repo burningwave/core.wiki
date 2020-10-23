@@ -10,6 +10,7 @@ import org.burningwave.core.concurrent.QueuedTasksExecutor.Task;
 public class TaskLauncher implements ManagedLogger{
     
     public void launch() {
+        
         ProducerTask<Long> taskOne = BackgroundExecutor.createTask(() -> {
             Long startTime = System.currentTimeMillis();
             logInfo("task one started");
