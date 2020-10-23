@@ -2,6 +2,16 @@
 ### [Architectural overview and configuration](https://github.com/burningwave/core/blob/master/README.md#Architectural-overview-and-configuration)
 ### Examples of use of some components:
 <details>
+	<summary><b>BackgroundExecutor</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Performing-different-tasks-in-parallel-and-with-different-priorities">
+			<b>USE CASE</b>: performing different tasks in parallel and with different priorities
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
 	<summary><b>ClassFactory</b></summary>
 	<ul>
 		<li>
