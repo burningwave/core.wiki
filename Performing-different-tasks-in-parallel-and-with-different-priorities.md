@@ -27,18 +27,22 @@ public class TaskLauncher implements ManagedLogger{
             logInfo("task one finished");
             return startTime;
         }, Thread.MAX_PRIORITY).submit();
+
         Task taskTwo = BackgroundExecutor.createTask(() -> {
             logInfo("task two started and wait for task one finishing");
             taskOne.waitForFinish();
             logInfo("task two finished");    
         }, Thread.NORM_PRIORITY).submit();
+
         ProducerTask<Long> taskThree = BackgroundExecutor.createTask(() -> {
             logInfo("task three started and wait for task two finishing");
             taskTwo.waitForFinish();
             logInfo("task two finished");
             return System.currentTimeMillis();
         }, Thread.MIN_PRIORITY).submit();
+
         taskThree.waitForFinish();
+
         logInfo("Elapsed time: {}ms", taskThree.join() - taskOne.join());
     }
     
