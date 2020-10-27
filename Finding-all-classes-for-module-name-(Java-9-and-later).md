@@ -1,6 +1,8 @@
 
 **Here the solution**:
 ```java
+package org.burningwave.core.examples.usecase001;
+
 import java.util.Collection;
 
 import org.burningwave.core.assembler.ComponentContainer;
@@ -18,17 +20,19 @@ public class Finder {
         PathHelper pathHelper = componentSupplier.getPathHelper();
         ClassHunter classHunter = componentSupplier.getClassHunter();
 
-        SearchResult searchResult = classHunter.loadInCache(
-            SearchConfig.forPaths(
-                    pathHelper.getMainClassPaths()
-            ).by(
-                ClassCriteria.create().allThat((currentScannedClass) ->
-                    currentScannedClass.getModule().getName() != null && 
-                    currentScannedClass.getModule().getName().equals("jdk.xml.dom")
+        try (SearchResult searchResult = classHunter.loadInCache(
+                SearchConfig.forPaths(
+                        pathHelper.getMainClassPaths()
+                ).by(
+                    ClassCriteria.create().allThat((currentScannedClass) ->
+                        currentScannedClass.getModule().getName() != null && 
+                        currentScannedClass.getModule().getName().equals("jdk.xml.dom")
+                    )
                 )
-            )
-        ).find();
-        return searchResult.getClasses();
+            ).find()
+        ) {
+            return searchResult.getClasses();
+        }
     }
 }
 ```
