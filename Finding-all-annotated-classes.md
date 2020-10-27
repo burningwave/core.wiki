@@ -51,12 +51,13 @@ public class Finder {
             )
         );
 
-        SearchResult searchResult = classHunter.loadInCache(searchConfig).find();
-
-        //If you need all annotaded methods unconment this
-        //searchResult.getMembersFlatMap().values();
-
-        return searchResult.getClasses();
+        try (SearchResult searchResult = classHunter.loadInCache(searchConfig).find()) {
+	
+	        //If you need all annotaded methods unconment this
+	        //searchResult.getMembersFlatMap().values();
+	
+	        return searchResult.getClasses();
+        }
     }
 }
 ```
