@@ -1,4 +1,7 @@
 **Here the solution (in this case we're looking for all classes whose package name contains "springframework" string)**:
+
+<script src="https://gist.github.com/burningwave/e5a2df3f372c5e503353ae1e518161d6.js"></script>
+
 ```java
 import java.util.Collection;
 
