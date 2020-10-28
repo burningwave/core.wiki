@@ -1,12 +1,15 @@
 **Here the solution**:
 ```java
+import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Collectors;
 
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
-import org.burningwave.core.classes.ClassCriteria;
 import org.burningwave.core.classes.CacheableSearchConfig;
+import org.burningwave.core.classes.ClassCriteria;
 import org.burningwave.core.classes.ClassHunter;
+import org.burningwave.core.classes.ClassHunter.SearchResult;
 import org.burningwave.core.classes.SearchConfig;
 import org.burningwave.core.io.PathHelper;
 import org.springframework.stereotype.Controller;
@@ -37,12 +40,14 @@ public class Finder {
                     cls.getAnnotation(RequestMapping.class) != null;
             })
         );
-
-        List<String> pathsList = classHunter.loadInCache(searchConfig).find().getClasses().stream().map(
-            cls -> Arrays.asList(cls.getAnnotation(RequestMapping.class).value())
-        ).flatMap(List::stream).distinct().collect(Collectors.toList());
-
-        return pathsList;
+        try (SearchResult searchResult = classHunter.loadInCache(searchConfig).find()) {
+            
+            List<String> pathsList = searchResult.getClasses().stream().map(
+                cls -> Arrays.asList(cls.getAnnotation(RequestMapping.class).value())
+            ).flatMap(List::stream).distinct().collect(Collectors.toList());
+    
+            return pathsList;
+        }
     }
 
 }
