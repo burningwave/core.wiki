@@ -50,20 +50,21 @@ public class Finder {
             ).and().byMembers(
                 constructorCriteria
             ).useClasses(
-            Date.class,
-            Object.class
+                Date.class,
+                Object.class
             )
         );
 
-        SearchResult searchResult = classHunter.loadInCache(searchConfig).find();
+        try (SearchResult searchResult = classHunter.loadInCache(searchConfig).find()) {
 
-        //If you need all Constructor founds  unconment this
-        //searchResult.getMembersBy(constructorCriteria);
+            //If you need all Constructor founds  unconment this
+            //searchResult.getMembersBy(constructorCriteria);
         
-        //If you need all Method founds  unconment this
-        //searchResult.getMembersBy(methodCriteria);
+            //If you need all Method founds  unconment this
+            //searchResult.getMembersBy(methodCriteria);
 
-        return searchResult.getClasses();
+            return searchResult.getClasses();
+        }
     }
 
 }
