@@ -52,4 +52,4 @@ public class Finder {
 }
 ```
 
-<gist file="burningwave/ClassForPackageFinder.java">e5a2df3f372c5e503353ae1e518161d6</gist>
+<gist file="burningwave/ClassForPackageFinder.java"></gist>
