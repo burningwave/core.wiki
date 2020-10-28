@@ -1,6 +1,6 @@
-**Here the solution (in this case we're looking for all classes whose package name contains "springframework" string)**:
-
 <gist file="burningwave/ClassForPackageFinder.java">e5a2df3f372c5e503353ae1e518161d6</gist>
+
+**Here the solution (in this case we're looking for all classes whose package name contains "springframework" string)**:
 
 ```java
 import java.util.Collection;
