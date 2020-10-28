@@ -42,8 +42,8 @@ public class Finder {
         );
         try (SearchResult searchResult = classHunter.loadInCache(searchConfig).find()) {
             
-            List<String> pathsList = searchResult.getClasses().stream().map(
-                cls -> Arrays.asList(cls.getAnnotation(RequestMapping.class).value())
+            List<String> pathsList = searchResult.getClasses().stream().map(cls -> 
+                Arrays.asList(cls.getAnnotation(RequestMapping.class).value())
             ).flatMap(List::stream).distinct().collect(Collectors.toList());
     
             return pathsList;
