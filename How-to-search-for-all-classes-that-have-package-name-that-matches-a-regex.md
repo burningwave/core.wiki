@@ -51,6 +51,3 @@ public class Finder {
     
 }
 ```
-
-<br/>
-<script src="https://gist.github.com/burningwave/e5a2df3f372c5e503353ae1e518161d6.js"></script>
