@@ -51,5 +51,3 @@ public class Finder {
     
 }
 ```
-
-<gist file="burningwave/ClassForPackageFinder.java"></gist>
