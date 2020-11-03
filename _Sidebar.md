@@ -25,6 +25,11 @@
 	<summary><b>ClassHunter</b></summary>
 	<ul>
 		<li>
+			<a href="https://github.com/burningwave/core/wiki/In-depth-look-to-and-configuration-guide">
+			<b>In depth look to and configuration guide</b>
+			</a>
+		</li>
+		<li>
 			<a href="https://github.com/burningwave/core/wiki/How-to-retrieve-all-classes-of-the-classpath">
 			<b>USE CASE</b>: how to retrieve all classes of the classpath
 			</a>
