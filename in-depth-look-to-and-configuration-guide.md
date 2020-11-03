@@ -15,6 +15,13 @@ The main search configuration object is represented by the **SearchConfig** clas
 ```
 … And includes the following properties:
 ```properties
+paths.main-class-paths=\
+	${system.properties:java.class.path}
+paths.main-class-paths.extension=\
+	//${system.properties:java.home}/lib//children:.*?\.jar;\
+	//${system.properties:java.home}/lib/ext//children:.*?\.jar;
+paths.main-class-repositories=\
+	//${system.properties:java.home}/jmods//children:.*?\.jmod;
 ```
 ... Which means that the scan will be executed through:
 
