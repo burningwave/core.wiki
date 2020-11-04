@@ -22,7 +22,7 @@ public class Finder {
         //With this the search will be executed on default configured paths that are the 
         //runtime class paths plus, on java 9 and later, the jmods folder of the Java home.
         //The default configured paths are indicated in the 'paths.hunters.default-search-config.paths'
-        //property of burningwave.properties file (see Architectural overview and configuration)
+        //property of burningwave.properties file (see https://github.com/burningwave/core/wiki/In-depth-look-to-and-configuration-guide)
         try (SearchResult searchResult = classHunter.loadInCache(
                 SearchConfig.byCriteria(
                     ClassCriteria.create().allThat(currentScannedClass ->
@@ -67,6 +67,7 @@ public class Finder {
             //an ear file that contains nested war with nested jar files
             //With the rows below the search will be executed on runtime class paths and
             //on java 9 and later also on .jmod files contained in jmods folder of the Java home
+            //(see https://github.com/burningwave/core/wiki/In-depth-look-to-and-configuration-guide)
             pathHelper.getAllMainClassPaths(),
             pathHelper.getPaths(PathHelper.Configuration.Key.MAIN_CLASS_REPOSITORIES)
             //If you want to scan only one jar or some certain jars you can use, for example,
