@@ -71,9 +71,7 @@ public class Finder {
             //(see https://github.com/burningwave/core/wiki/In-depth-look-to-and-configuration-guide)
             pathHelper.getAllMainClassPaths(),
             pathHelper.getPaths(PathHelper.Configuration.Key.MAIN_CLASS_REPOSITORIES)
-            //If you want to scan only one jar or some certain jars you can use, for example,
-            //this commented line of code instead "pathHelper.getAllMainClassPaths()" and 
-            //"pathHelper.getPaths(PathHelper.Configuration.Key.MAIN_CLASS_REPOSITORIES)":
+            //If you want to scan only one jar you can replace the two line of code above with:
             //pathHelper.getPaths(path -> path.contains("spring-core-4.3.4.RELEASE.jar"))
         ).by(
             ClassCriteria.create().byClasses((uploadedClasses, currentScannedClass) ->
