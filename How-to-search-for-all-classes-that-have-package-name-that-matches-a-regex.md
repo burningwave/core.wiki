@@ -24,7 +24,7 @@ public class Finder {
             //both folders, zip, jar, ear and war will be recursively scanned.
             //For example you can add: "C:\\Users\\user\\.m2", or a path of
             //an ear file that contains nested war with nested jar files
-            //With the row below the search will be executed on runtime Classpaths
+            //With the line of code below the search will be executed on runtime Classpaths
             //(see https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide)
             pathHelper.getMainClassPaths(),
             //If you want to scan only one jar you can replace the two line of code above with:
