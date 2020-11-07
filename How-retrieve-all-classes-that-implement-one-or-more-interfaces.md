@@ -23,7 +23,7 @@ public class Finder {
         //runtime class paths plus, on java 9 and later, the jmods folder of the Java home.
         //The default configured paths are indicated in the 'paths.hunters.default-search-config.paths'
         //property of burningwave.properties file
-        //(see https://github.com/burningwave/core/wiki/In-depth-look-to-and-configuration-guide)
+        //(see https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide)
         try (SearchResult searchResult = classHunter.loadInCache(
                 SearchConfig.byCriteria(
                     ClassCriteria.create().allThat(currentScannedClass ->
