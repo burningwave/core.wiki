@@ -25,7 +25,7 @@
 	<summary><b>ClassHunter</b></summary>
 	<ul>
 		<li>
-			<a href="https://github.com/burningwave/core/wiki/In-depth-look-to-class-hunter-and-configuration-guide">
+			<a href="https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide">
 			<b>In depth look to and configuration guide</b>
 			</a>
 		</li>
