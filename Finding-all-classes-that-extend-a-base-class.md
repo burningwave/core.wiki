@@ -24,7 +24,7 @@ public class Finder {
             //both folders, zip and jar will be recursively scanned.
             //For example you can add: "C:\\Users\\user\\.m2"
             //With the row below the search will be executed on runtime Classpaths
-            //(see https://github.com/burningwave/core/wiki/In-depth-look-to-and-configuration-guide)
+            //(see https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide)
             pathHelper.getMainClassPaths()
         ).by(
             ClassCriteria.create().byClasses((uploadedClasses, currentScannedClass) ->
