@@ -68,7 +68,7 @@ public class Finder {
             //an ear file that contains nested war with nested jar files
             //With the rows below the search will be executed on runtime class paths and
             //on java 9 and later also on .jmod files contained in jmods folder of the Java home
-            //(see https://github.com/burningwave/core/wiki/In-depth-look-to-and-configuration-guide)
+            //(see https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide)
             pathHelper.getAllMainClassPaths(),
             pathHelper.getPaths(PathHelper.Configuration.Key.MAIN_CLASS_REPOSITORIES)
             //If you want to scan only one jar you can replace the two line of code above with:
