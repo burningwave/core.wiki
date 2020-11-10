@@ -1,4 +1,4 @@
-To find all classes that extend a base class we are going to use the the [**ClassHunter**](https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide) and, in the following example, we look for all classes who extends java.util.AbstractList:
+To find all classes that extend a base class we are going to use the [**ClassHunter**](https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide) and, in the following example, we look for all classes who extends java.util.AbstractList:
 ```java
 import java.util.AbstractList;
 import java.util.Collection;
