@@ -1,5 +1,4 @@
-**Here the solution (in this case we're looking for all classes whose package name contains "springframework" string)**:
-
+To search for all classes that have package name that matches a regex we are going to use the [**ClassHunter**](https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide) and, in the following example, we look for all classes whose package name contains "springframework" string:
 ```java
 import java.util.Collection;
 
