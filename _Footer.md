@@ -9,6 +9,4 @@ To include it in your projects simply add this to your Apache Maven dependencies
 </dependency>
 ```
 
-<img src="http://hits.dwyl.com/burningwave/all.svg" style="display:none">
-
 
