@@ -9,5 +9,6 @@ To include it in your projects simply add this to your Apache Maven dependencies
 </dependency>
 ```
 
-[![HitCount](http://hits.dwyl.com/burningwave/all.svg)](http://hits.dwyl.com/burningwave/all)
+<img src="http://hits.dwyl.com/burningwave/all.svg" style="display:none">
+
 
