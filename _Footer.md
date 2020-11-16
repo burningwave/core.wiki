@@ -1,3 +1,5 @@
+[![HitCount](http://hits.dwyl.com/burningwave/all.svg)](http://hits.dwyl.com/burningwave/all)
+
 Burningwave core is a fully indipendent, advanced, free and open source Java frameworks building library that contains **THE MOST POWERFUL CLASSPATH SCANNER** for criteria based classes search.
 
 To include it in your projects simply add this to your Apache Maven dependencies:
@@ -8,6 +10,5 @@ To include it in your projects simply add this to your Apache Maven dependencies
     <version>8.3.0</version>
 </dependency>
 ```
-[![HitCount](http://hits.dwyl.com/burningwave/all.svg)](http://hits.dwyl.com/burningwave/all)
 
 
