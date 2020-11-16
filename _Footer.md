@@ -8,5 +8,6 @@ To include it in your projects simply add this to your Apache Maven dependencies
     <version>8.3.0</version>
 </dependency>
 ```
+[![HitCount](http://hits.dwyl.com/burningwave/all.svg)](http://hits.dwyl.com/burningwave/all)
 
 
