@@ -25,7 +25,7 @@ public class Finder {
             //an ear file that contains nested war with nested jar files
             //With the line of code below the search will be executed on runtime Classpaths
             //(see https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide)
-            pathHelper.getMainClassPaths(),
+            pathHelper.getMainClassPaths()
             //If you want to scan only one jar you can replace the two line of code above with:
             //pathHelper.getPaths(path -> path.contains("spring-core-4.3.4.RELEASE.jar"))
         ).by(
