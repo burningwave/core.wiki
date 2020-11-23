@@ -50,3 +50,31 @@ public class Finder {
     
 }
 ```
+It is also possible to perform fast and optimized searches by iterating the resources accessible through ClassLoader thus avoiding that ClassLoader load the classes that are outside the scanned path:
+```java
+import java.util.Collection;
+
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.ClassHunter;
+import org.burningwave.core.classes.ClassHunter.SearchResult;
+import org.burningwave.core.classes.SearchConfig;
+    
+public class ClassForPackageFinder {
+    
+    public Collection<Class<?>> find() {
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        ClassHunter classHunter = componentSupplier.getClassHunter();
+        
+        try (SearchResult result = classHunter.findBy(
+            //Highly optimized scanning by filtering resources before loading from ClassLoader
+            SearchConfig.forResources(
+                "org/springframework"
+            )
+        )) {
+            return result.getClasses();
+        }
+    }
+    
+}
+```
