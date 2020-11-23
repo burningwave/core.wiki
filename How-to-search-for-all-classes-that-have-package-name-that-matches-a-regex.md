@@ -50,7 +50,7 @@ public class Finder {
     
 }
 ```
-It is also possible to perform fast and optimized searches by iterating the resources accessible through ClassLoader thus avoiding that ClassLoader load the classes that are outside the scanned path:
+It is also possible to perform fast and optimized searches by iterating the resources accessible through ClassLoader thus avoiding that ClassLoader loads the classes that are outside the scanned paths:
 ```java
 import java.util.Collection;
 
