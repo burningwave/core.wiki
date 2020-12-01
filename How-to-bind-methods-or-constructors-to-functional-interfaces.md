@@ -1,4 +1,4 @@
-To bind methods or constructors to functional interfaces we are going to use the **FunctionalInterfaceFactory**. The complete source of the examples below is avaliable [here](https://github.com/burningwave/core/tree/experimental/src/test/java/org/burningwave/core/examples/functionalinterfacefactory).
+To bind methods or constructors to functional interfaces we are going to use the **FunctionalInterfaceFactory**. The complete source of the examples below is avaliable [**here**](https://github.com/burningwave/core/tree/experimental/src/test/java/org/burningwave/core/examples/functionalinterfacefactory).
 ## Constructors binding
 To bind constructors to functional interfaces we will use the following constructors:
 ```java
