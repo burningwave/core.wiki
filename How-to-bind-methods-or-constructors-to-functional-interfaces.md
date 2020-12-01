@@ -120,3 +120,61 @@ currentTimeMillis = methodInvokerThree.apply(service, "Service Three");
 Function<Service, Long> methodInvokerFour = fIF.getOrCreate(Service.class, "reset");                                                                
 currentTimeMillis = methodInvokerFour.apply(service);                                                                                               
 ```
+## Void methods binding
+To bind void methods to functional interfaces we will use the following methods:
+```java
+private void voidReset(String id, String name, String... items) {                                                                   
+    this.id = id;                                                                                                                   
+    this.name = name;                                                                                                               
+    this.items = items;                                                                                                             
+    logInfo("\nMultiparameter void method:\n\tid: {}\n\tname: {} \n\titems: {}", this.id, this.name, String.join(", ", this.items));
+}                                                                                                                                   
+                                                                                                                                    
+private void voidReset(String name, String... items) {                                                                              
+    this.id = UUID.randomUUID().toString();                                                                                         
+    this.name = name;                                                                                                               
+    this.items = items;                                                                                                             
+    logInfo("\nMultiparameter void method:\n\tname: {} \n\titems: {}", this.name, String.join(", ", this.items));                   
+}                                                                                                                                   
+                                                                                                                                    
+private void voidReset(String... name) {                                                                                            
+    this.id = UUID.randomUUID().toString();                                                                                         
+    this.name = name[0];                                                                                                            
+    this.items = null;                                                                                                              
+    logInfo("\nSingle parameter void varargs method:\n\tname: {}", this.name);                                                      
+}                                                                                                                                   
+                                                                                                                                    
+private void voidReset(String name) {                                                                                               
+    this.id = UUID.randomUUID().toString();                                                                                         
+    this.name = "no name";                                                                                                          
+    this.items = null;                                                                                                              
+    logInfo("\nSingle parameter void method:\n\tname: {}", this.name);                                                              
+}                                                                                                                                   
+                                                                                                                                    
+private void voidReset() {                                                                                                          
+    this.id = UUID.randomUUID().toString();                                                                                         
+    this.name = "no name";                                                                                                          
+    this.items = null;                                                                                                              
+    logInfo("\nNo parameter void method:\n\tname: {}", this.name);                                                                  
+}                                                                                                                                   
+```
+... And now let's see the code needed to bind and call the generated functional interfaces:
+```java
+ComponentContainer componentContainer = ComponentContainer.getInstance();                                                       
+FunctionalInterfaceFactory fIF = componentContainer.getFunctionalInterfaceFactory();                                            
+                                                                                                                                
+MultiParamsConsumer methodInvokerZero = fIF.getOrCreate(Service.class, "voidReset", String.class, String.class, String[].class);
+methodInvokerZero.accept(service, UUID.randomUUID().toString(), "Service Zero New Name", new String[] {"item 3", "item 4"});    
+                                                                                                                                
+MultiParamsConsumer methodInvokerOne = fIF.getOrCreate(Service.class, "voidReset", String.class, String[].class);               
+methodInvokerOne.accept(service, "Service One", new String[] {"item 1", "item 2"});                                             
+                                                                                                                                
+BiConsumer<Service, String[]> methodInvokerTwo = fIF.getOrCreate(Service.class, "voidReset", String[].class);                   
+methodInvokerTwo.accept(service, new String[] {"Service Two"});                                                                 
+                                                                                                                                
+BiConsumer<Service, String> methodInvokerThree = fIF.getOrCreate(Service.class, "voidReset", String.class);                     
+methodInvokerThree.accept(service, "Service Three");                                                                            
+                                                                                                                                
+Consumer<Service> methodInvokerFour = fIF.getOrCreate(Service.class, "voidReset");                                              
+methodInvokerFour.accept(service);                                                                                              
+```
