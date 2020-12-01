@@ -132,6 +132,16 @@
 	</ul>
 </details>
 <details>
+	<summary><b>FunctionalInterfaceFactory</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/How-to-bind-methods-or-constructors-to-functional-interfaces">
+			<b>USE CASE</b>: How to bind methods or constructors to functional interfaces
+			</a>
+		</li>
+	</ul>
+</details>
+<details>
 	<summary><b>IterableObjectHelper</b></summary>
 	<ul>
 		<li>
