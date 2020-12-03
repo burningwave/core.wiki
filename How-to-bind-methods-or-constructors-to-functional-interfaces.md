@@ -1,4 +1,7 @@
 To bind methods or constructors to functional interfaces we are going to use the **FunctionalInterfaceFactory**. FunctionalInterfaceFactory component uses to cache all generated functional interfaces for faster access. The complete source code of the following examples is available [**here**](https://github.com/burningwave/core/tree/master/src/test/java/org/burningwave/core/examples/functionalinterfacefactory).
+
+<br/>
+
 ## Constructors binding
 To bind constructors to functional interfaces we will use the following constructors:
 ```java
@@ -57,6 +60,9 @@ Service serviceThree = serviceInstantiatorThree.apply("Service Three");
 Supplier<Service> serviceInstantiatorFour = fIF.getOrCreate(Service.class);                                                          
 Service serviceFour = serviceInstantiatorFour.get();                                                                                 
 ```
+
+<br/>
+
 ## Methods binding
 To bind methods to functional interfaces we will use the following methods:
 ```java
@@ -120,6 +126,9 @@ currentTimeMillis = methodInvokerThree.apply(service, "Service Three");
 Function<Service, Long> methodInvokerFour = fIF.getOrCreate(Service.class, "reset");                                                                
 currentTimeMillis = methodInvokerFour.apply(service);                                                                                               
 ```
+
+<br/>
+
 ## Void methods binding
 To bind void methods to functional interfaces we will use the following methods:
 ```java
@@ -178,6 +187,8 @@ methodInvokerThree.accept(service, "Service Three");
 Consumer<Service> methodInvokerFour = fIF.getOrCreate(Service.class, "voidReset");                                              
 methodInvokerFour.accept(service);                                                                                              
 ```
+
+<br/>
 
 ## Binding to Methods with boolean return
 To bind methods with boolean return to functional interfaces we will use the following methods:
