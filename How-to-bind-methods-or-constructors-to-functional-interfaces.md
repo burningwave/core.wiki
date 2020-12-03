@@ -190,7 +190,7 @@ methodInvokerFour.accept(service);
 
 <br/>
 
-## Binding to Methods with boolean return
+## Binding to methods with boolean return
 To bind methods with boolean return to functional interfaces we will use the following methods:
 ```java
 private boolean resetWithBooleanReturn(String id, String name, String... items) {                                                                  
