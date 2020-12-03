@@ -178,3 +178,67 @@ methodInvokerThree.accept(service, "Service Three");
 Consumer<Service> methodInvokerFour = fIF.getOrCreate(Service.class, "voidReset");                                              
 methodInvokerFour.accept(service);                                                                                              
 ```
+
+## Methods with boolean return binding
+To bind methods with boolean return to functional interfaces we will use the following methods:
+```java
+private boolean resetWithBooleanReturn(String id, String name, String... items) {                                                                  
+    this.id = id;                                                                                                                                  
+    this.name = name;                                                                                                                              
+    this.items = items;                                                                                                                            
+    logInfo("\nMultiparameter method with boolean return:\n\tid: {}\n\tname: {} \n\titems: {}", this.id, this.name, String.join(", ", this.items));
+    return true;                                                                                                                                   
+}                                                                                                                                                  
+                                                                                                                                                   
+private boolean resetWithBooleanReturn(String name, String... items) {                                                                             
+    this.id = UUID.randomUUID().toString();                                                                                                        
+    this.name = name;                                                                                                                              
+    this.items = items;                                                                                                                            
+    logInfo("\nMultiparameter method with boolean return:\n\tid: {}\n\tname: {} \n\titems: {}", this.id, this.name, String.join(", ", this.items));
+    return true;                                                                                                                                   
+}                                                                                                                                                  
+                                                                                                                                                   
+private boolean resetWithBooleanReturn(String... name) {                                                                                           
+    this.id = UUID.randomUUID().toString();                                                                                                        
+    this.name = name[0];                                                                                                                           
+    this.items = null;                                                                                                                             
+    logInfo("\nSingle parameter varargs method with boolean return:\n\tname: {}", this.name);                                                      
+    return true;                                                                                                                                   
+}                                                                                                                                                  
+                                                                                                                                                   
+private boolean resetWithBooleanReturn(String name) {                                                                                              
+    this.id = UUID.randomUUID().toString();                                                                                                        
+    this.name = name;                                                                                                                              
+    this.items = null;                                                                                                                             
+    logInfo("\nSingle parameter method with boolean return:\n\tname: {}", this.name);                                                              
+    return true;                                                                                                                                   
+}                                                                                                                                                  
+                                                                                                                                                   
+private boolean resetWithBooleanReturn() {                                                                                                         
+    this.id = UUID.randomUUID().toString();                                                                                                        
+    this.name = "no name";                                                                                                                         
+    this.items = null;                                                                                                                             
+    logInfo("\nNo parameter method with boolean return:\n\tname: {}", this.name);                                                                  
+    return true;                                                                                                                                   
+}
+```
+... And now let's see the code needed to bind and call the generated functional interfaces:
+```java
+ComponentContainer componentContainer = ComponentContainer.getInstance();                                                                     
+FunctionalInterfaceFactory fIF = componentContainer.getFunctionalInterfaceFactory();                                                          
+                                                                                                                                              
+MultiParamsPredicate methodInvokerZero = fIF.getOrCreate(Service.class, "resetWithBooleanReturn", String.class, String.class, String[].class);
+boolean executed = methodInvokerZero.test(service, UUID.randomUUID().toString(), "Service Zero New Name", new String[] {"item 3", "item 4"}); 
+                                                                                                                                              
+MultiParamsPredicate methodInvokerOne = fIF.getOrCreate(Service.class, "resetWithBooleanReturn", String.class, String[].class);               
+executed = methodInvokerOne.test(service, "Service One", new String[] {"item 1", "item 2"});                                                  
+                                                                                                                                              
+BiPredicate<Service, String[]> methodInvokerTwo = fIF.getOrCreate(Service.class, "resetWithBooleanReturn", String[].class);                   
+executed = methodInvokerTwo.test(service, new String[] {"Service Two"});                                                                      
+                                                                                                                                              
+BiPredicate<Service, String> methodInvokerThree = fIF.getOrCreate(Service.class, "resetWithBooleanReturn", String.class);                     
+executed = methodInvokerThree.test(service, "Service Three");                                                                                 
+                                                                                                                                              
+Predicate<Service> methodInvokerFour = fIF.getOrCreate(Service.class, "resetWithBooleanReturn");                                              
+executed = methodInvokerFour.test(service);                                                                                                   
+```                                                                                                                          
