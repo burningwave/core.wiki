@@ -179,7 +179,7 @@ Consumer<Service> methodInvokerFour = fIF.getOrCreate(Service.class, "voidReset"
 methodInvokerFour.accept(service);                                                                                              
 ```
 
-## Methods with boolean return binding
+## Binding to Methods with boolean return
 To bind methods with boolean return to functional interfaces we will use the following methods:
 ```java
 private boolean resetWithBooleanReturn(String id, String name, String... items) {                                                                  
