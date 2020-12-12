@@ -129,9 +129,7 @@ public class ClassForPackageAndAnnotationFinder {
         ) {
             return result.getClasses();
         }
-    }
-    
-    
+    } 
 }
 ```
 
