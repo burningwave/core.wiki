@@ -79,6 +79,8 @@ public class ClassForPackageFinder {
 }
 ```
 
+<br/>
+
 ## Finding all annotated classes of a package without considering the classes hierarchy
 
 ```java
@@ -136,6 +138,9 @@ public class ClassForPackageAndAnnotationFinder {
     
 }
 ```
+
+<br/>
+
 ## Finding all annotated classes of a package by considering the classes hierarchy
 
 ```java
