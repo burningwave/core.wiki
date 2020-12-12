@@ -1,7 +1,7 @@
 ### [**Get started**](https://github.com/burningwave/core/wiki)
 ### [Architectural overview and configuration](https://github.com/burningwave/core/blob/master/README.md#Architectural-overview-and-configuration)
 ### Examples of use of some components:
-<details>
+<details open>
 	<summary><b>BackgroundExecutor</b></summary>
 	<ul>
 		<li>
@@ -11,7 +11,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>ClassFactory</b></summary>
 	<ul>
 		<li>
@@ -21,7 +21,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>ClassHunter</b></summary>
 	<ul>
 		<li>
@@ -81,7 +81,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>ClassPathHunter</b></summary>
 	<ul>
 		<li>
@@ -91,7 +91,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>CodeExecutor</b></summary>
 	<ul>
 		<li>
@@ -101,7 +101,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>Constructors</b></summary>
 	<ul>
 		<li>
@@ -111,7 +111,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>Fields</b></summary>
 	<ul>
 		<li>
@@ -121,7 +121,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>FileSystemItem</b></summary>
 	<ul>
 		<li>
@@ -131,7 +131,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>FunctionalInterfaceFactory</b></summary>
 	<ul>
 		<li>
@@ -141,7 +141,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>IterableObjectHelper</b></summary>
 	<ul>
 		<li>
@@ -151,7 +151,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>Methods</b></summary>
 	<ul>
 		<li>
@@ -161,7 +161,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>PathHelper</b></summary>
 	<ul>
 		<li>
@@ -171,7 +171,7 @@
 		</li>
 	</ul>
 </details>
-<details>
+<details open>
 	<summary><b>PropertyAccessor</b></summary>
 	<ul>
 		<li>
