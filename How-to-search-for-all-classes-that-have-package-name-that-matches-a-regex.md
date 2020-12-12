@@ -158,18 +158,18 @@ public class ClassForPackageAndAnnotationFinder {
         ClassHunter classHunter = componentSupplier.getClassHunter();
         
         try (
-        		SearchResult result = classHunter.findBy(
+                SearchResult result = classHunter.findBy(
                 //Highly optimized scanning by filtering resources before loading from ClassLoader
                 SearchConfig.forResources(
                     "org/springframework"
                 ).by(
                     ClassCriteria.create().allThat((cls) -> {
-                    	while (cls != null) {
-                    		if (cls.getAnnotations() != null && cls.getAnnotations().length > 0) {
-                    			return true;
-                    		}
-                    		cls = cls.getSuperclass();
-                    	}
+                        while (cls != null) {
+                            if (cls.getAnnotations() != null && cls.getAnnotations().length > 0) {
+                                return true;
+                            }
+                            cls = cls.getSuperclass();
+                        }
                         return false;
                     }).or().byMembers(
                         MethodCriteria.create().allThat((method) -> {
