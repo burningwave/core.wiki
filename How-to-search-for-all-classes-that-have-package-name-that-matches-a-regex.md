@@ -79,7 +79,7 @@ public class ClassForPackageFinder {
 }
 ```
 
-## Finding all annotated classes of a package without considering the class hierarchy
+## Finding all annotated classes of a package without considering the classes hierarchy
 
 ```java
 import java.util.Collection;
@@ -136,7 +136,7 @@ public class ClassForPackageAndAnnotationFinder {
     
 }
 ```
-## Finding all annotated classes of a package by considering the class hierarchy
+## Finding all annotated classes of a package by considering the classes hierarchy
 
 ```java
 import java.util.Collection;
