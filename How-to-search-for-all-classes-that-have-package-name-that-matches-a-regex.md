@@ -112,15 +112,15 @@ public class ClassForPackageAndAnnotationFinder {
 	                    ClassCriteria.create().allThat((cls) -> {
 	                        return cls.getAnnotations() != null && cls.getAnnotations().length > 0;
 	                    }).or().byMembers(
-	                        MethodCriteria.withoutScanningParentClasses().allThat((method) -> {
+	                        MethodCriteria.withoutConsideringParentClasses().allThat((method) -> {
 	                            return method.getAnnotations() != null && method.getAnnotations().length > 0;
 	                        })
 	                    ).or().byMembers(
-	                        FieldCriteria.withoutScanningParentClasses().allThat((field) -> {
+	                        FieldCriteria.withoutConsideringParentClasses().allThat((field) -> {
 	                            return field.getAnnotations() != null && field.getAnnotations().length > 0;
 	                        })
 	                    ).or().byMembers(
-	                        ConstructorCriteria.withoutScanningParentClasses().allThat((ctor) -> {
+	                        ConstructorCriteria.withoutConsideringParentClasses().allThat((ctor) -> {
 	                            return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
 	                        })
 	                    )
@@ -225,7 +225,7 @@ public class FieldAnnotatedClassOfPackageFinder {
                     "org/springframework"
                 ).by(
                     ClassCriteria.create().byMembers(
-                        FieldCriteria.withoutScanningParentClasses().allThat((field) -> {
+                        FieldCriteria.withoutConsideringParentClasses().allThat((field) -> {
                             return field.getAnnotation(NotNull.class) != null;
                         })
                     )
