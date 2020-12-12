@@ -104,28 +104,28 @@ public class ClassForPackageAndAnnotationFinder {
         ClassHunter classHunter = componentSupplier.getClassHunter();
         
         try (
-        	SearchResult result = classHunter.findBy(
-	            //Highly optimized scanning by filtering resources before loading from ClassLoader
-	            SearchConfig.forResources(
-	                "org/springframework"
-	            ).by(
-	                    ClassCriteria.create().allThat((cls) -> {
-	                        return cls.getAnnotations() != null && cls.getAnnotations().length > 0;
-	                    }).or().byMembers(
-	                        MethodCriteria.withoutConsideringParentClasses().allThat((method) -> {
-	                            return method.getAnnotations() != null && method.getAnnotations().length > 0;
-	                        })
-	                    ).or().byMembers(
-	                        FieldCriteria.withoutConsideringParentClasses().allThat((field) -> {
-	                            return field.getAnnotations() != null && field.getAnnotations().length > 0;
-	                        })
-	                    ).or().byMembers(
-	                        ConstructorCriteria.withoutConsideringParentClasses().allThat((ctor) -> {
-	                            return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
-	                        })
-	                    )
-	            )
-        	)
+            SearchResult result = classHunter.findBy(
+                //Highly optimized scanning by filtering resources before loading from ClassLoader
+                SearchConfig.forResources(
+                    "org/springframework"
+                ).by(
+                    ClassCriteria.create().allThat((cls) -> {
+                        return cls.getAnnotations() != null && cls.getAnnotations().length > 0;
+                    }).or().byMembers(
+                        MethodCriteria.withoutConsideringParentClasses().allThat((method) -> {
+                            return method.getAnnotations() != null && method.getAnnotations().length > 0;
+                        })
+                    ).or().byMembers(
+                        FieldCriteria.withoutConsideringParentClasses().allThat((field) -> {
+                            return field.getAnnotations() != null && field.getAnnotations().length > 0;
+                        })
+                    ).or().byMembers(
+                        ConstructorCriteria.withoutConsideringParentClasses().allThat((ctor) -> {
+                            return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
+                        })
+                    )
+                )
+            )
         ) {
             return result.getClasses();
         }
