@@ -98,43 +98,39 @@ import org.burningwave.core.classes.SearchConfig;
     
 public class ClassForPackageAndAnnotationFinder {
     
+    
     public Collection<Class<?>> find() {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         ClassHunter classHunter = componentSupplier.getClassHunter();
         
         try (
-            SearchResult result = classHunter.findBy(
-                //Highly optimized scanning by filtering resources before loading from ClassLoader
-                SearchConfig.forResources(
-                    "org/springframework"
-                ).by(
-                    ClassCriteria.create().allThat((cls) -> {
-                        return cls.getAnnotations() != null && cls.getAnnotations().length > 0;
-                    }).or().byMembers(
-                        MethodCriteria.byScanUpTo((lastClassInHierarchy, currentScannedClass) -> {
-                            return lastClassInHierarchy.equals(currentScannedClass);
-                        }).allThat((method) -> {
-                            return method.getAnnotations() != null && method.getAnnotations().length > 0;
-                        })
-                    ).or().byMembers(
-                        FieldCriteria.byScanUpTo((lastClassInHierarchy, currentScannedClass) -> {
-                            return lastClassInHierarchy.equals(currentScannedClass);
-                        }).allThat((field) -> {
-                            return field.getAnnotations() != null && field.getAnnotations().length > 0;
-                        })
-                    ).or().byMembers(
-                        ConstructorCriteria.byScanUpTo((lastClassInHierarchy, currentScannedClass) -> {
-                            return lastClassInHierarchy.equals(currentScannedClass);
-                        }).allThat((ctor) -> {
-                            return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
-                        })
-                    )
-                )
-            )
+        	SearchResult result = classHunter.findBy(
+	            //Highly optimized scanning by filtering resources before loading from ClassLoader
+	            SearchConfig.forResources(
+	                "org/springframework"
+	            ).by(
+	                    ClassCriteria.create().allThat((cls) -> {
+	                        return cls.getAnnotations() != null && cls.getAnnotations().length > 0;
+	                    }).or().byMembers(
+	                        MethodCriteria.withoutScanningParentClasses().allThat((method) -> {
+	                            return method.getAnnotations() != null && method.getAnnotations().length > 0;
+	                        })
+	                    ).or().byMembers(
+	                        FieldCriteria.withoutScanningParentClasses().allThat((field) -> {
+	                            return field.getAnnotations() != null && field.getAnnotations().length > 0;
+	                        })
+	                    ).or().byMembers(
+	                        ConstructorCriteria.withoutScanningParentClasses().allThat((ctor) -> {
+	                            return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
+	                        })
+	                    )
+	            )
+        	)
         ) {
             return result.getClasses();
         }
     }
+    
     
 }
 ```
@@ -177,15 +173,15 @@ public class ClassForPackageAndAnnotationFinder {
                         }
                         return false;
                     }).or().byMembers(
-                        MethodCriteria.create().allThat((method) -> {
+                        MethodCriteria.forEntireClassHierarchy().allThat((method) -> {
                             return method.getAnnotations() != null && method.getAnnotations().length > 0;
                         })
                     ).or().byMembers(
-                        FieldCriteria.create().allThat((field) -> {
+                        FieldCriteria.forEntireClassHierarchy().allThat((field) -> {
                             return field.getAnnotations() != null && field.getAnnotations().length > 0;
                         })
                     ).or().byMembers(
-                        ConstructorCriteria.create().allThat((ctor) -> {
+                        ConstructorCriteria.forEntireClassHierarchy().allThat((ctor) -> {
                             return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
                         })
                     )
@@ -229,9 +225,7 @@ public class FieldAnnotatedClassOfPackageFinder {
                     "org/springframework"
                 ).by(
                     ClassCriteria.create().byMembers(
-                        FieldCriteria.byScanUpTo((lastClassInHierarchy, currentScannedClass) -> {
-                            return lastClassInHierarchy.equals(currentScannedClass);
-                        }).allThat((field) -> {
+                        FieldCriteria.withoutScanningParentClasses().allThat((field) -> {
                             return field.getAnnotation(NotNull.class) != null;
                         })
                     )
@@ -274,7 +268,7 @@ public class FieldAnnotatedClassOfPackageFinder {
                 SearchConfig.forResources(
                     "org/springframework"
                 ).by(
-                    ClassCriteria.create().byMembers(
+                    ClassCriteria.forEntireClassHierarchy().byMembers(
                         FieldCriteria.create().allThat((field) -> {
                             return field.getAnnotation(NotNull.class) != null;
                         })
