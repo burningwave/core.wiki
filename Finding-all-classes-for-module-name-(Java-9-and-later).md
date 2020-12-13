@@ -24,7 +24,7 @@ public class Finder {
                 SearchConfig.forPaths(
                         pathHelper.getMainClassPaths()
                 ).by(
-                    ClassCriteria.create().allThat((currentScannedClass) ->
+                    ClassCriteria.create().allThoseThat((currentScannedClass) ->
                         currentScannedClass.getModule().getName() != null && 
                         currentScannedClass.getModule().getName().equals("jdk.xml.dom")
                     )

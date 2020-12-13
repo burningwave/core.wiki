@@ -30,18 +30,18 @@ public class AllAnnotatedClassFinder {
             //With the row below the search will be executed on runtime Classpaths
             pathHelper.getMainClassPaths()
         ).by(
-            ClassCriteria.create().allThat((cls) -> {
+            ClassCriteria.create().allThoseThat((cls) -> {
                 return cls.getAnnotations() != null && cls.getAnnotations().length > 0;
             }).or().byMembers(
-                MethodCriteria.withoutConsideringParentClasses().allThat((method) -> {
+                MethodCriteria.withoutConsideringParentClasses().allThoseThat((method) -> {
                     return method.getAnnotations() != null && method.getAnnotations().length > 0;
                 })
             ).or().byMembers(
-                FieldCriteria.withoutConsideringParentClasses().allThat((field) -> {
+                FieldCriteria.withoutConsideringParentClasses().allThoseThat((field) -> {
                     return field.getAnnotations() != null && field.getAnnotations().length > 0;
                 })
             ).or().byMembers(
-                ConstructorCriteria.withoutConsideringParentClasses().allThat((ctor) -> {
+                ConstructorCriteria.withoutConsideringParentClasses().allThoseThat((ctor) -> {
                     return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
                 })
             )

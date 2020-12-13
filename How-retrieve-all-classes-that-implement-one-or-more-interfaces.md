@@ -26,7 +26,7 @@ public class Finder {
         //(see https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide)
         try (SearchResult searchResult = classHunter.loadInCache(
                 SearchConfig.byCriteria(
-                    ClassCriteria.create().allThat(currentScannedClass ->
+                    ClassCriteria.create().allThoseThat(currentScannedClass ->
                         Closeable.class.isAssignableFrom(currentScannedClass) ||
                         Serializable.class.isAssignableFrom(currentScannedClass)
                     )
