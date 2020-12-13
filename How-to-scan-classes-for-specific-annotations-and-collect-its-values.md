@@ -30,7 +30,7 @@ public class Finder {
             //With the row below the search will be executed on runtime Classpaths
             pathHelper.getMainClassPaths()
         ).by(
-            ClassCriteria.create().allThoseThat((cls) -> {
+            ClassCriteria.create().allThoseThatMatch((cls) -> {
                 return
                     //Unconment one of this if you need to filter for package name
                     //cls.getPackage().getName().matches("regular expression") &&

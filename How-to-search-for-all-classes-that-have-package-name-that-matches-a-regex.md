@@ -29,7 +29,7 @@ public class Finder {
             //If you want to scan only one jar you can replace the two line of code above with:
             //pathHelper.getPaths(path -> path.contains("spring-core-4.3.4.RELEASE.jar"))
         ).by(
-            ClassCriteria.create().allThoseThat((cls) -> {
+            ClassCriteria.create().allThoseThatMatch((cls) -> {
                 return cls.getPackage().getName().matches(".*springframework.*");
             })
         );
@@ -109,18 +109,18 @@ public class ClassForPackageAndAnnotationFinder {
                 SearchConfig.forResources(
                     "org/springframework"
                 ).by(
-                    ClassCriteria.create().allThoseThat((cls) -> {
+                    ClassCriteria.create().allThoseThatMatch((cls) -> {
                         return cls.getAnnotations() != null && cls.getAnnotations().length > 0;
                     }).or().byMembers(
-                        MethodCriteria.withoutConsideringParentClasses().allThoseThat((method) -> {
+                        MethodCriteria.withoutConsideringParentClasses().allThoseThatMatch((method) -> {
                             return method.getAnnotations() != null && method.getAnnotations().length > 0;
                         })
                     ).or().byMembers(
-                        FieldCriteria.withoutConsideringParentClasses().allThoseThat((field) -> {
+                        FieldCriteria.withoutConsideringParentClasses().allThoseThatMatch((field) -> {
                             return field.getAnnotations() != null && field.getAnnotations().length > 0;
                         })
                     ).or().byMembers(
-                        ConstructorCriteria.withoutConsideringParentClasses().allThoseThat((ctor) -> {
+                        ConstructorCriteria.withoutConsideringParentClasses().allThoseThatMatch((ctor) -> {
                             return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
                         })
                     )
@@ -165,15 +165,15 @@ public class ClassForPackageAndAnnotationFinder {
                     ClassCriteria.create().allThoseThatHaveAMatchInHierarchy((cls) -> {
                         return cls.getAnnotations() != null && cls.getAnnotations().length > 0;
                     }).or().byMembers(
-                        MethodCriteria.forEntireClassHierarchy().allThoseThat((method) -> {
+                        MethodCriteria.forEntireClassHierarchy().allThoseThatMatch((method) -> {
                             return method.getAnnotations() != null && method.getAnnotations().length > 0;
                         })
                     ).or().byMembers(
-                        FieldCriteria.forEntireClassHierarchy().allThoseThat((field) -> {
+                        FieldCriteria.forEntireClassHierarchy().allThoseThatMatch((field) -> {
                             return field.getAnnotations() != null && field.getAnnotations().length > 0;
                         })
                     ).or().byMembers(
-                        ConstructorCriteria.forEntireClassHierarchy().allThoseThat((ctor) -> {
+                        ConstructorCriteria.forEntireClassHierarchy().allThoseThatMatch((ctor) -> {
                             return ctor.getAnnotations() != null && ctor.getAnnotations().length > 0;
                         })
                     )
@@ -217,7 +217,7 @@ public class FieldAnnotatedClassOfPackageFinder {
                     "org/springframework"
                 ).by(
                     ClassCriteria.create().byMembers(
-                        FieldCriteria.withoutConsideringParentClasses().allThoseThat((field) -> {
+                        FieldCriteria.withoutConsideringParentClasses().allThoseThatMatch((field) -> {
                             return field.getAnnotation(NotNull.class) != null;
                         })
                     )
@@ -261,7 +261,7 @@ public class FieldAnnotatedClassOfPackageFinder {
                     "org/springframework"
                 ).by(
                     ClassCriteria.create().byMembers(
-                        FieldCriteria.forEntireClassHierarchy().allThoseThat((field) -> {
+                        FieldCriteria.forEntireClassHierarchy().allThoseThatMatch((field) -> {
                             return field.getAnnotation(NotNull.class) != null;
                         })
                     )

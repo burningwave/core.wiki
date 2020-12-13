@@ -26,7 +26,7 @@ public class Finder {
         //(see https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide)
         try (SearchResult searchResult = classHunter.loadInCache(
                 SearchConfig.byCriteria(
-                    ClassCriteria.create().allThoseThat(currentScannedClass ->
+                    ClassCriteria.create().allThoseThatMatch(currentScannedClass ->
                         Closeable.class.isAssignableFrom(currentScannedClass) ||
                         Serializable.class.isAssignableFrom(currentScannedClass)
                     )
@@ -74,7 +74,7 @@ public class Finder {
             //If you want to scan only one jar you can replace the two line of code above with:
             //pathHelper.getPaths(path -> path.contains("spring-core-4.3.4.RELEASE.jar"))
         ).by(
-            ClassCriteria.create().byClasses((uploadedClasses, currentScannedClass) ->
+            ClassCriteria.create().byClassesThatMatch((uploadedClasses, currentScannedClass) ->
                 //[1]here you recall the uploaded class by "useClasses" method.
                 //In this case we're looking for all classes that implement java.io.Closeable or java.io.Serializable
                 uploadedClasses.get(Closeable.class).isAssignableFrom(currentScannedClass) ||

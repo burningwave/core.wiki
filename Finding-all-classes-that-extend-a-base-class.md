@@ -27,7 +27,7 @@ public class Finder {
             //(see https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide)
             pathHelper.getMainClassPaths()
         ).by(
-            ClassCriteria.create().byClasses((uploadedClasses, currentScannedClass) ->
+            ClassCriteria.create().byClassesThatMatch((uploadedClasses, currentScannedClass) ->
                 //[1]here you recall the uploaded class by "useClasses" method. In this case we find all class who extends java.util.AbstractList
                 uploadedClasses.get(AbstractList.class).isAssignableFrom(currentScannedClass)
             ).useClasses(
