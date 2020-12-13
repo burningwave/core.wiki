@@ -266,8 +266,8 @@ public class FieldAnnotatedClassOfPackageFinder {
                 SearchConfig.forResources(
                     "org/springframework"
                 ).by(
-                    ClassCriteria.forEntireClassHierarchy().byMembers(
-                        FieldCriteria.create().allThat((field) -> {
+                    ClassCriteria.create().byMembers(
+                        FieldCriteria.forEntireClassHierarchy().allThat((field) -> {
                             return field.getAnnotation(NotNull.class) != null;
                         })
                     )
