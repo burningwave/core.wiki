@@ -1,4 +1,35 @@
-To search for all classes that have package name that matches a regex we are going to use the [**ClassHunter**](https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide) and, in the following example, we look for all classes whose package name contains "springframework" string:
+To find all classes of a package we are going to use the [**ClassHunter**](https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide). The fastest and most optimizied way to find all the classes of a package is by iterating the resources accessible through ClassLoader thus avoiding that ClassLoader loads the classes that are outside the scanned paths:
+```java
+import java.util.Collection;
+
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.ClassHunter;
+import org.burningwave.core.classes.ClassHunter.SearchResult;
+import org.burningwave.core.classes.SearchConfig;
+    
+public class ClassForPackageFinder {
+    
+    public Collection<Class<?>> find() {
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        ClassHunter classHunter = componentSupplier.getClassHunter();
+        
+        try (SearchResult result = classHunter.findBy(
+            //Highly optimized scanning by filtering resources before loading from ClassLoader
+            SearchConfig.forResources(
+                "org/springframework"
+            )
+        )) {
+            return result.getClasses();
+        }
+    }
+    
+}
+```
+
+<br/>
+
+In the following example we are going to find all classes that have package name that matches a regex and in particular we look for all classes whose package name contains "springframework" string:
 ```java
 import java.util.Collection;
 
@@ -45,34 +76,6 @@ public class Finder {
         //SearchConfig.withoutUsingCache() method
         try (SearchResult searchResult = classHunter.loadInCache(searchConfig).find()) {
             return searchResult.getClasses();
-        }
-    }
-    
-}
-```
-It is also possible to perform fast and optimized searches by iterating the resources accessible through ClassLoader thus avoiding that ClassLoader loads the classes that are outside the scanned paths:
-```java
-import java.util.Collection;
-
-import org.burningwave.core.assembler.ComponentContainer;
-import org.burningwave.core.assembler.ComponentSupplier;
-import org.burningwave.core.classes.ClassHunter;
-import org.burningwave.core.classes.ClassHunter.SearchResult;
-import org.burningwave.core.classes.SearchConfig;
-    
-public class ClassForPackageFinder {
-    
-    public Collection<Class<?>> find() {
-        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
-        ClassHunter classHunter = componentSupplier.getClassHunter();
-        
-        try (SearchResult result = classHunter.findBy(
-            //Highly optimized scanning by filtering resources before loading from ClassLoader
-            SearchConfig.forResources(
-                "org/springframework"
-            )
-        )) {
-            return result.getClasses();
         }
     }
     
