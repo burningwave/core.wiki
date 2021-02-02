@@ -181,6 +181,16 @@
 		</li>
 	</ul>
 </details>
+<details open>
+	<summary><b>UnitSourceGenerator</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/How-to-generate-sources-at-runtime">
+			<b>USE CASE</b>: getting and setting properties of a Java bean through path
+			</a>
+		</li>
+	</ul>
+</details>
 
 ### [**Official site**](https://www.burningwave.org/)
 ### [**Help guide**](https://www.burningwave.org/forum/topic/help-guide/)
