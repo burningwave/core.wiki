@@ -23,7 +23,7 @@ public class GeneratedClass {
     }
 }
 ```
-... The relative code to generate it will be:
+... The relative code to generate and store it will be:
 ```java
 package source.generation.test;
 
@@ -87,3 +87,4 @@ public class SourceGenerationTester {
     }
 }
 ```
+Once the sources have been generated you can also compile them at runtime: to do this follow [this guide](https://github.com/burningwave/core/wiki/How-to-compile-sources-at-runtime)
