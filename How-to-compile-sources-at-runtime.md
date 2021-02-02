@@ -1,4 +1,4 @@
-Before compiling sources at runtime you must create them: to do this follow [**this guide**](https://github.com/burningwave/core/wiki/How-to-generate-sources-at-runtime). If you need to compile the sources and load the generated classes at runtime it is suggested to use the [**ClassFactory**](https://github.com/burningwave/core/wiki/Generating-classes-at-runtime-and-invoking-their-methods-with-and-without-the-use-of-reflection), otherwise if you only need to compile the sources you can use the **JavaMemoryCompiler** as follow:
+Before compiling sources at runtime you must create them: to do this follow [**this guide**](https://github.com/burningwave/core/wiki/How-to-generate-sources-at-runtime). If you need to compile the sources and load the generated classes at runtime it is suggested to use the [**ClassFactory**](https://github.com/burningwave/core/wiki/Generating-classes-at-runtime-and-invoking-their-methods-with-and-without-the-use-of-reflection), otherwise if you just need to compile the sources you can use the **JavaMemoryCompiler** as follow:
 
 ```java
 package source.compilation.test;
