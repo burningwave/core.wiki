@@ -152,6 +152,16 @@
 	</ul>
 </details>
 <details open>
+	<summary><b>JavaMemoryCompiler</b></summary>
+	<ul>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/How-to-compile-sources-at-runtime">
+			<b>USE CASE</b>: compiling sources at runtime
+			</a>
+		</li>
+	</ul>
+</details>
+<details open>
 	<summary><b>Methods</b></summary>
 	<ul>
 		<li>
