@@ -31,12 +31,12 @@
 		</li>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/How-to-retrieve-all-classes-of-the-classpath">
-			<b>USE CASE</b>: how to retrieve all classes of the classpath
+			<b>USE CASE</b>: retrieving  all classes of the classpath
 			</a>
 		</li>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/How-retrieve-all-classes-that-implement-one-or-more-interfaces">
-			<b>USE CASE</b>: how to retrieve all classes that implement one or more interfaces
+			<b>USE CASE</b>: retrieving all classes that implement one or more interfaces
 			</a>
 		</li>
 		<li>
@@ -46,7 +46,7 @@
 		</li>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-that-have-package-name-that-matches-a-regex">
-			<b>USE CASE</b>: how to search for all classes that have package name that matches a regex
+			<b>USE CASE</b>: searching for all classes that have package name that matches a regex
 			</a>
 		</li>
 		<li>
@@ -66,12 +66,12 @@
 		</li>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-with-a-constructor-that-takes-a-specific-type-as-first-parameter-and-with-at-least-2-methods-that-begin-for-a-given-string">
-			<b>USE CASE</b>: how to search for all classes with a constructor that takes a specific type as first parameter and with at least 2 methods that begin for a given string
+			<b>USE CASE</b>: searching for all classes with a constructor that takes a specific type as first parameter and with at least 2 methods that begin for a given string
 			</a>
 		</li>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/How-to-search-for-all-classes-with-methods-whose-name-begins-for-a-given-string-and-that-takes-a-specific-type-as-its-first-parameter">
-			<b>USE CASE</b>: how to search for all classes with methods whose name begins for a given string and that takes a specific type as its first parameter
+			<b>USE CASE</b>: searching for all classes with methods whose name begins for a given string and that takes a specific type as its first parameter
 			</a>
 		</li>
 		<li>
@@ -186,7 +186,7 @@
 	<ul>
 		<li>
 			<a href="https://github.com/burningwave/core/wiki/How-to-generate-sources-at-runtime">
-			<b>USE CASE</b>: getting and setting properties of a Java bean through path
+			<b>USE CASE</b>: generating sources at runtime
 			</a>
 		</li>
 	</ul>
