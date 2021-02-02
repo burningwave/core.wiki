@@ -5,12 +5,12 @@ package source.generation.test;
 import java.util.Arrays;
 import java.util.List;
 
-public class MyClass {
+public class GeneratedClass {
     
     
     private List<String> words;
     
-    public MyClass(String... words) {
+    public GeneratedClass(String... words) {
         this.words = Arrays.asList(words);
     }
     
@@ -19,7 +19,7 @@ public class MyClass {
     }
     
     public static void main(String[] args) {
-        new MyClass(args).print();
+        new GeneratedClass(args).print();
     }
 }
 ```
@@ -44,7 +44,7 @@ public class SourceGenerationTester {
     public static UnitSourceGenerator generate() {
         return UnitSourceGenerator.create(SourceGenerationTester.class.getPackage().getName())
         .addClass(
-            ClassSourceGenerator.create(TypeDeclarationSourceGenerator.create("MyClass"))
+            ClassSourceGenerator.create(TypeDeclarationSourceGenerator.create("GeneratedClass"))
             .addField(
                 VariableSourceGenerator.create(
                     TypeDeclarationSourceGenerator.create(List.class)
@@ -73,7 +73,7 @@ public class SourceGenerationTester {
                 .addModifier(Modifier.PUBLIC | Modifier.STATIC)
                 .setReturnType(void.class)
                 .addParameter(VariableSourceGenerator.create(String[].class, "args"))
-                .addBodyCodeLine("new MyClass(args).print();")
+                .addBodyCodeLine("new GeneratedClass(args).print();")
             )
         );
     }
