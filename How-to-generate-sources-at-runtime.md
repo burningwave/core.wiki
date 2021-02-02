@@ -87,4 +87,4 @@ public class SourceGenerationTester {
     }
 }
 ```
-Once the sources have been generated you can also compile them at runtime: to do this follow [this guide](https://github.com/burningwave/core/wiki/How-to-compile-sources-at-runtime)
+Once the sources have been generated you can also compile them at runtime: to do this follow [**this guide**](https://github.com/burningwave/core/wiki/How-to-compile-sources-at-runtime)
