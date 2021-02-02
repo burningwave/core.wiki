@@ -39,7 +39,7 @@ public class SourceCompilationTester {
     
 }
 ```
-You can also load the generated class files:
+**You can also load the generated class files**:
 
 ```java
 package source.compilation.test;
