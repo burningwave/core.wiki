@@ -1,4 +1,4 @@
-To find all classes that implement one or more interfaces we are going to use the [**ClassHunter**](https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide) and, in the following example, we look for all classes that implement java.io.Closeable or java.io.Serializable interface:
+To find all classes that implement one or more interfaces we are going to use the [**ClassHunter**](https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide) and, if you need help you can [**ask the Burningwave community for assistance**](https://www.burningwave.org/forum/forum/classhunter/). In the following example we are going to look for all classes that implement java.io.Closeable or java.io.Serializable interface:
 
 ```java
 import java.io.Closeable;
