@@ -205,4 +205,4 @@
 ### [**Official site**](https://www.burningwave.org/)
 ### [**Help guide**](https://www.burningwave.org/forum/topic/help-guide/)
 ### [**Ask the Burningwave community for assistance**](https://www.burningwave.org/forum/forum/how-to/)
-[![HitCount](http://hits.dwyl.com/burningwave/all.svg)](http://hits.dwyl.com/burningwave/all)
+[![HitCount](https://mhlstatus.herokuapp.com/burningwave/all.svg)](https://mhlstatus.herokuapp.com/burningwave/all)
