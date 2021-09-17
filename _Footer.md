@@ -8,5 +8,3 @@ To include it in your projects simply add this to your Apache Maven dependencies
     <version>9.3.1</version>
 </dependency>
 ```
-
-
