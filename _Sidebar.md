@@ -206,7 +206,6 @@
 ### [**Help guide**](https://www.burningwave.org/forum/topic/help-guide/)
 
 
-### Ask for assistance
 **For assistance you can**:
 * [subscribe](https://www.burningwave.org/registration/) to the [forum](https://www.burningwave.org/forum/) and then ask in the topic ["How to do?"](https://www.burningwave.org/forum/forum/how-to/)
 * [open a discussion](https://github.com/burningwave/core/discussions) here on GitHub
