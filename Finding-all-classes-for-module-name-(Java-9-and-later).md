@@ -1,8 +1,6 @@
 
 **Here the solution**:
 ```java
-package org.burningwave.core.examples.usecase001;
-
 import java.util.Collection;
 
 import org.burningwave.core.assembler.ComponentContainer;
