@@ -27,6 +27,7 @@ paths.main-class-paths=\
 paths.main-class-paths.extension=\
 	//${system.properties:java.home}/lib//children:.*?\.jar;\
 	//${system.properties:java.home}/lib/ext//children:.*?\.jar;
+	//${system.properties:java.home}/../lib//children:.*?\.jar;
 paths.main-class-repositories=\
 	//${system.properties:java.home}/jmods//children:.*?\.jmod;
 ```
