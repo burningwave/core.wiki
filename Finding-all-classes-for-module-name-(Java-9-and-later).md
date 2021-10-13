@@ -1,6 +1,8 @@
 
 **Here the solution**:
 ```java
+package org.burningwave.core.examples.usecase001;
+
 import java.util.Collection;
 
 import org.burningwave.core.assembler.ComponentContainer;
@@ -20,7 +22,7 @@ public class Finder {
 
         try (ClassHunter.SearchResult searchResult = classHunter.findBy(
                 SearchConfig.forPaths(
-                        pathHelper.getAllMainClassPaths()
+                	pathHelper.getAllMainClassPaths()
                 ).by(
                     ClassCriteria.create().allThoseThatMatch((currentScannedClass) ->
                         currentScannedClass.getModule().getName() != null && 
