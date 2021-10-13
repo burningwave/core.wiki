@@ -26,9 +26,46 @@ public class ClassForPackageFinder {
 }
 ```
 
+Another fast way to get all the classes in a package is to add a filter that will be applied when scanning the files and before loading the classes:
+
+```java
+import java.util.Collection;
+
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.ClassHunter;
+import org.burningwave.core.classes.SearchConfig;
+import org.burningwave.core.io.FileSystemItem;
+import org.burningwave.core.io.PathHelper;
+    
+public class Finder {
+    
+    public Collection<Class<?>> find() {
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        ClassHunter classHunter = componentSupplier.getClassHunter();
+        PathHelper pathHelper = componentSupplier.getPathHelper();
+        
+        try (ClassHunter.SearchResult result = classHunter.findBy(
+            //Highly optimized scanning by filtering resources before loading from ClassLoader
+            SearchConfig.forPaths(
+                pathHelper.getAllMainClassPaths()
+            ).addFileFilter(
+                FileSystemItem.Criteria.forAllFileThat(fileSystemItem -> {
+                    String packageName = fileSystemItem.toJavaClass().getPackageName();
+                    return packageName != null && packageName.startsWith("org.springframework");
+                })
+            )
+        )) {
+            return result.getClasses();
+        }
+    }
+    
+}
+```
+
 <br/>
 
-In the following example we are going to find all classes that have package name that matches a regex and in particular we look for all classes whose package name contains "springframework" string:
+In the following example we are going to find all classes that have package name that matches a regex and in particular we look for all classes whose package name contains "springframework" string by using the ClassCriteria:
 ```java
 import java.util.Collection;
 
