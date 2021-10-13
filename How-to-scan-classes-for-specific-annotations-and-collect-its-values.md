@@ -6,10 +6,8 @@ import java.util.stream.Collectors;
 
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
-import org.burningwave.core.classes.CacheableSearchConfig;
 import org.burningwave.core.classes.ClassCriteria;
 import org.burningwave.core.classes.ClassHunter;
-import org.burningwave.core.classes.ClassHunter.SearchResult;
 import org.burningwave.core.classes.SearchConfig;
 import org.burningwave.core.io.PathHelper;
 import org.springframework.stereotype.Controller;
@@ -23,11 +21,11 @@ public class Finder {
         PathHelper pathHelper = componentSupplier.getPathHelper();
         ClassHunter classHunter = componentSupplier.getClassHunter();
 
-        CacheableSearchConfig searchConfig = SearchConfig.forPaths(
+        SearchConfig searchConfig = SearchConfig.forPaths(
             //Here you can add all absolute path you want:
             //both folders, zip and jar will be recursively scanned.
             //For example you can add: "C:\\Users\\user\\.m2"
-            //With the row below the search will be executed on runtime Classpaths
+            //With the line below the search will be executed on runtime Classpaths
             pathHelper.getMainClassPaths()
         ).by(
             ClassCriteria.create().allThoseThatMatch((cls) -> {
@@ -40,7 +38,7 @@ public class Finder {
                     cls.getAnnotation(RequestMapping.class) != null;
             })
         );
-        try (SearchResult searchResult = classHunter.loadInCache(searchConfig).find()) {
+        try (ClassHunter.SearchResult searchResult = classHunter.findBy(searchConfig)) {
             
             List<String> pathsList = searchResult.getClasses().stream().map(cls -> 
                 Arrays.asList(cls.getAnnotation(RequestMapping.class).value())
