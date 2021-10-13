@@ -268,7 +268,7 @@ public class Finder {
         ClassHunter classHunter = componentSupplier.getClassHunter();
         
         try (
-        		ClassHunter.SearchResult result = classHunter.findBy(
+        	ClassHunter.SearchResult result = classHunter.findBy(
                 //Highly optimized scanning by filtering resources before loading from ClassLoader
                 SearchConfig.forResources(
                     "org/springframework"
