@@ -26,7 +26,7 @@ public class ClassForPackageFinder {
 }
 ```
 
-Another fast way to get all the classes in a package is to add a filter that will be applied when scanning the files and before loading the classes:
+**Another fast way to get all the classes in a package is to add a filter that will be applied when scanning the files and before loading the classes**:
 
 ```java
 import java.util.Collection;
