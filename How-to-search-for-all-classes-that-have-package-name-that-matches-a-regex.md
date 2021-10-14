@@ -34,29 +34,30 @@ import java.util.Collection;
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
 import org.burningwave.core.classes.ClassHunter;
+import org.burningwave.core.classes.JavaClass;
 import org.burningwave.core.classes.SearchConfig;
 import org.burningwave.core.io.FileSystemItem;
-import org.burningwave.core.io.PathHelper;
     
 public class Finder {
     
-    public Collection<Class<?>> find() {
+   public Collection<Class<?>> find() {
         ComponentSupplier componentSupplier = ComponentContainer.getInstance();
         ClassHunter classHunter = componentSupplier.getClassHunter();
-        PathHelper pathHelper = componentSupplier.getPathHelper();
         
-        try (ClassHunter.SearchResult result = classHunter.findBy(
-            //Highly optimized scanning by filtering resources before loading from ClassLoader
-            SearchConfig.forPaths(
-                pathHelper.getAllMainClassPaths()
-            ).addFileFilter(
-                FileSystemItem.Criteria.forAllFileThat(fileSystemItem -> {
-                    String packageName = fileSystemItem.toJavaClass().getPackageName();
-                    return packageName != null && packageName.startsWith("org.springframework");
-                })
-            )
-        )) {
-            return result.getClasses();
+        SearchConfig searchConfig = SearchConfig.create().setFileFilter(
+            //Highly optimized scanning by filtering resources before loading from ClassLoader            
+            FileSystemItem.Criteria.forAllFileThat( fileSystemItem -> {
+                JavaClass javaClass = fileSystemItem.toJavaClass();
+                if (javaClass == null) {
+                    return false;
+                }
+                String packageName = javaClass.getPackageName();                       
+                return packageName != null && packageName.contains("springframework");
+            })
+        );
+
+        try(ClassHunter.SearchResult searchResult = classHunter.findBy(searchConfig)) {
+            return searchResult.getClasses();
         }
     }
     
