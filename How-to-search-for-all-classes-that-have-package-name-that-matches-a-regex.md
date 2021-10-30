@@ -46,7 +46,7 @@ public class Finder {
         
         SearchConfig searchConfig = SearchConfig.create().setFileFilter(
             //Highly optimized scanning by filtering resources before loading from ClassLoader            
-            FileSystemItem.Criteria.forAllFileThat( fileSystemItem -> {
+            FileSystemItem.Criteria.forAllFileThat(fileSystemItem -> {
                 JavaClass javaClass = fileSystemItem.toJavaClass();
                 if (javaClass == null) {
                     return false;
