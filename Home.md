@@ -10,48 +10,25 @@ Below you will find how to include the library in your projects and a simple cod
 
 ## Get started
 
-**To include Burningwave Core library in your projects simply use with**:
+**To include Burningwave Core library in your projects simply use with Apache Maven**:
 
-* **Apache Maven**:
 ```xml
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>core</artifactId>
-    <version>12.13.0</version>
+    <version>12.13.1</version>
 </dependency>
 ```
+#### Requiring the Burningwave Core module
 
-<details>
-	<summary><b>... And with (click to expand)</b>:</summary>
-	<br/>
-	<ul><li><b>Gradle Groovy</b>:</li></ul>
-	<pre>implementation 'org.burningwave:core:12.13.0'</pre>
-	<br/>
-	<ul><li><b>Gradle Kotlin</b>:</li></ul>
-	<pre>implementation("org.burningwave:core:12.13.0")</pre>
-	<br/>
-	<ul><li><b>Scala</b>:</li></ul>
-	<pre>libraryDependencies += "org.burningwave" % "core" % "12.13.0"</pre>
-	<br/>
-	<ul><li><b>Apache Ivy</b>:</li></ul>
-	<pre>&lt;dependency org="org.burningwave" name="core" rev="12.13.0" /&gt;</pre>
-	<br/>
-	<ul><li><b>Groovy Grape</b>:</li></ul>
-	<pre>
-@Grapes(
-  	@Grab(group='org.burningwave', module='core', version='12.13.0')
-)
-	</pre>
-	<br/>
-	<ul><li><b>Leiningen</b>:</li></ul>
-	<pre>[org.burningwave/core "12.13.0"]</pre>
-	<br/>
-	<ul><li><b>Apache Buildr</b>:</li></ul>
-	<pre>'org.burningwave:core:jar:12.13.0'</pre>
-	<br/>
-	<ul><li><b>PURL</b>:</li></ul>
-	<pre>pkg:maven/org.burningwave/core@12.13.0</pre>
-</details>
+To use Burningwave Core as a Java module, if you are using the [default jvm driver library](https://toolfactory.github.io/jvm-driver/) add the following to your `module-info.java`: 
+
+```
+//Mandatory if you will not use the io.github.toolfactory.jvm.DefaultDriver
+requires io.github.toolfactory.narcissus;
+requires org.burningwave.core;
+```
+
 <br/>
 
 ## ... And now the code: let's retrieve all classes of the runtime classpath!
