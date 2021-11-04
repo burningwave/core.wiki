@@ -23,7 +23,7 @@ Below you will find how to include the library in your projects and a simple cod
 
 To use Burningwave Core as a Java module add the following to your `module-info.java`:
 
-```
+```java
 //Mandatory if you will not use the io.github.toolfactory.jvm.DefaultDriver
 requires io.github.toolfactory.narcissus;
 requires org.burningwave.core;
