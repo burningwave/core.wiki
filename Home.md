@@ -19,9 +19,9 @@ Below you will find how to include the library in your projects and a simple cod
     <version>12.13.1</version>
 </dependency>
 ```
-#### Requiring the Burningwave Core module
+### Requiring the Burningwave Core module
 
-To use Burningwave Core as a Java module, if you are using the [default jvm driver library](https://toolfactory.github.io/jvm-driver/) add the following to your `module-info.java`: 
+To use Burningwave Core as a Java module add the following to your `module-info.java`:
 
 ```
 //Mandatory if you will not use the io.github.toolfactory.jvm.DefaultDriver

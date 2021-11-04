@@ -11,9 +11,9 @@ To include Burningwave Core library in your projects simply use with **Apache Ma
 ```
 #### Requiring the Burningwave Core module
 
-To use Burningwave Core as a Java module, if you are using the [default jvm driver library](https://toolfactory.github.io/jvm-driver/) add the following to your `module-info.java`: 
+To use Burningwave Core as a Java module add the following to your `module-info.java`: 
 
-```
+```java
 //Mandatory if you will not use the io.github.toolfactory.jvm.DefaultDriver
 requires io.github.toolfactory.narcissus;
 requires org.burningwave.core;
