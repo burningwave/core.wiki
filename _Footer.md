@@ -6,7 +6,7 @@ To include Burningwave Core library in your projects simply use with **Apache Ma
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>core</artifactId>
-    <version>12.13.4</version>
+    <version>12.14.0</version>
 </dependency>
 ```
 #### Requiring the Burningwave Core module
