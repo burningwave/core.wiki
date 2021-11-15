@@ -149,6 +149,11 @@
 			<b>USE CASE</b>: retrieving placeholdered items from map and properties file
 			</a>
 		</li>
+		<li>
+			<a href="https://github.com/burningwave/core/wiki/Iterating-collections-and-arrays-in-parallel">
+			<b>USE CASE</b>: iterating collections and arrays in parallel
+			</a>
+		</li>
 	</ul>
 </details>
 <details open>
