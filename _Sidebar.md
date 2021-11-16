@@ -145,7 +145,7 @@
 	<summary><b>IterableObjectHelper</b></summary>
 	<ul>
 		<li>
-			<a href="https://github.com/burningwave/core/wiki/Iterating-collections-and-arrays-in-parallel">
+			<a href="https://github.com/burningwave/core/wiki/Iterating-collections-and-arrays-in-parallel-by-setting-thread-priority">
 			<b>USE CASE</b>: iterating collections and arrays in parallel
 			</a>
 		</li>
