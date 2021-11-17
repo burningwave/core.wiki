@@ -16,11 +16,17 @@ public class CollectionAndArrayIterator {
             IterationConfig.of(buildCollection())
             //Enabling parallel iteration when the input collection size is greater than 2
             .parallelIf(inputColl -> inputColl.size() > 2)
-            //Setting up the threads priority
+            //Setting threads priority
             .withPriority(Thread.MAX_PRIORITY)
             //Setting up the output collection
             .withOutput(new ArrayList<String>())
             .withAction((number, outputCollectionSupplier) -> {
+                if (number > 500000) {
+                    //Terminating the current thread iteration early.
+                    IterableObjectHelper.terminateCurrentThreadIteration();
+                    //If you need to terminate all threads iteration (useful for a find first iteration) use
+                    //IterableObjectHelper.terminateIteration();
+                }
                 if ((number % 2) == 0) {                        
                     outputCollectionSupplier.accept(outputCollection ->
                         //Converting and adding item to output collection
@@ -47,7 +53,7 @@ public class CollectionAndArrayIterator {
 
     private static Collection<Integer> buildCollection() {
         Collection<Integer> inputCollection = new ArrayList<>();
-        for (int i = 0; i < 1000000; i++) {
+        for (int i = 1; i <= 1000000; i++) {
             inputCollection.add(i);
         }
         return inputCollection;
