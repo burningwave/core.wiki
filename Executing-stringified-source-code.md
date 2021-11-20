@@ -59,7 +59,7 @@ code-block-1=\
 	${code-block-2}\
 	return (T)Date.from(zonedDateTime.toInstant());
 code-block-1.imports=\
-	${code-block-2.imports}\
+	${code-block-2.imports};\
 	java.util.Date;
 code-block-2=\
 	LocalDateTime localDateTime = (LocalDateTime)parameter[0];\
@@ -110,7 +110,7 @@ code-block-1=\
 	${code-block-2}\
 	return (T)Date.from(zonedDateTime.toInstant());
 code-block-1.imports=\
-	${code-block-2.imports}\
+	${code-block-2.imports};\
 	java.util.Date;
 code-block-2=\
 	LocalDateTime localDateTime = (LocalDateTime)parameter[0];\
