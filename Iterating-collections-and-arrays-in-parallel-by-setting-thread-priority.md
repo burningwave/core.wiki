@@ -1,7 +1,7 @@
 Through the underlying configurable [**BackgroundExecutor**](https://github.com/burningwave/core/wiki/Performing-tasks-in-parallel-with-different-priorities) the **IterableObjectHelper** component is able to iterate a collection or an array in parallel and execute an action on each iterated item giving also the ability to set the threads priority:
 ```java
 import static org.burningwave.core.assembler.StaticComponentContainer.IterableObjectHelper;
-import static org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggersRepository;
+import static org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggerRepository;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -41,11 +41,11 @@ public class CollectionAndArrayIterator {
             //Disabling parallel iteration
             .parallelIf(inputColl -> false)
             .withAction((number) -> {
-                ManagedLoggersRepository.logInfo(CollectionAndArrayIterator.class::getName, "Iterated number: {}", number);
+                ManagedLoggerRepository.logInfo(CollectionAndArrayIterator.class::getName, "Iterated number: {}", number);
             })    
         );
         
-        ManagedLoggersRepository.logInfo(
+        ManagedLoggerRepository.logInfo(
             CollectionAndArrayIterator.class::getName,
             "Output collection size {}", output.size()
         );
