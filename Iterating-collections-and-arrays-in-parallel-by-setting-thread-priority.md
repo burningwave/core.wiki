@@ -1,4 +1,4 @@
-Through the underlying configurable [**ThreadSupplier**](https://github.com/burningwave/core/wiki/Performing-tasks-in-parallel-with-different-priorities#ThreadSupplier) the **IterableObjectHelper** component is able to iterate a collection or an array in parallel and execute an action on each iterated item giving also the ability to set the threads priority:
+Through the underlying configurable [**BackgroundExecutor**](/burningwave/core/wiki/Performing-tasks-in-parallel-with-different-priorities) the **IterableObjectHelper** component is able to iterate a collection or an array in parallel and execute an action on each iterated item giving also the ability to set the threads priority:
 ```java
 import static org.burningwave.core.assembler.StaticComponentContainer.IterableObjectHelper;
 import static org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggerRepository;
