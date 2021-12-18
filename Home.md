@@ -16,7 +16,7 @@ Below you will find how to include the library in your projects and a simple cod
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>core</artifactId>
-    <version>12.39.8</version>
+    <version>12.40.1</version>
 </dependency>
 ```
 ### Requiring the Burningwave Core module
