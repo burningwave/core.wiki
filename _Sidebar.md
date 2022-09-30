@@ -212,4 +212,6 @@
 
 ### [**Ask for assistance**](https://github.com/burningwave/core#ask-for-assistance)
 
+<img alt="HitCount" src="https://hits.dwyl.com/burningwave/all.svg?style=flat">
+
 [![HitCount](https://hits.dwyl.com/burningwave/all.svg?style=flat)](http://hits.dwyl.com)
