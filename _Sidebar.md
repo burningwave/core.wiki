@@ -211,3 +211,5 @@
 ### [**Help guide**](https://www.burningwave.org/forum/topic/help-guide/)
 
 ### [**Ask for assistance**](https://github.com/burningwave/core#ask-for-assistance)
+
+[![HitCount](https://hits.dwyl.com/burningwave/all.svg?style=flat)](http://hits.dwyl.com)
