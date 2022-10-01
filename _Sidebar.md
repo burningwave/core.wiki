@@ -212,4 +212,4 @@
 
 ### [**Ask for assistance**](https://github.com/burningwave/core#ask-for-assistance)
 
-[![HitCount](https://hits.dwyl.com/burningwave/all.svg?style=flat)](http://hits.dwyl.com)
+[![HitCount](https://www.burningwave.org/generators/generate-visited-pages-badge.php)](https://www.burningwave.org#bw-counters)
