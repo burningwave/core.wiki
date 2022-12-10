@@ -61,6 +61,7 @@ class-factory.default-class-loader=Thread.currentThread().getContextClassLoader(
 paths.java-memory-compiler.additional-class-repositories=C:/Users/user_name/.m2;
 paths.class-factory.default-class-loader.additional-class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
 ```
+<br/>
 
 ### What is the 'paths.class-factory.default-class-loader.class-repositories' property for?
 This property is used by the `ClassFactory` to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the classloader must searches them. Here, for example, we are telling this property will assume the same values of '[paths.java-memory-compiler.class-repositories](#what-is-the-pathsclass-factoryjava-memory-compilerclass-repositories-property-for)':
@@ -71,6 +72,7 @@ class-factory.default-class-loader=Thread.currentThread().getContextClassLoader(
 paths.java-memory-compiler.class-repositories=${main-class-paths};C:/Users/user_name/.m2;
 paths.class-factory.default-class-loader.additional-class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
 ```
+<br/>
 
 ### How can I integrate the configuration properties into Spring?
 To use a single configuration file when using Burningwave Core with Spring, you can proceed by entering the [configuration properties of Burningwave Core](https://github.com/burningwave/core#Architectural-overview-and-configuration) in the main configuration file of Spring and adding a prefix differentiated by container type to the aforementioned properties:
