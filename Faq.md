@@ -5,7 +5,7 @@
 * [How to configure the ComponentContainer?](#how-to-configure-the-componentcontainer)
 * [Which is the value of 'main-class-paths' variable used in burningwave.properties file?](#which-is-the-value-of-main-class-paths-variable-used-in-burningwaveproperties-file)
 * [What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?](#what-is-the-pathsclass-factoryjava-memory-compilerclass-repositories-property-for)
-* [What is the 'paths.class-factory.default-class-loader.class-repositories' property for?]()
+* [What is the 'paths.class-factory.default-class-loader.class-repositories' property for?](What is the 'paths.class-factory.default-class-loader.class-repositories' property for?)
 * [How can I integrate the configuration properties into Spring?]()
 
 ## ClassFactory
@@ -59,5 +59,15 @@ path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
 class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
 paths.java-memory-compiler.additional-class-repositories=C:/Users/user_name/.m2;
+paths.class-factory.default-class-loader.additional-class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
+```
+
+### What is the 'paths.class-factory.default-class-loader.class-repositories' property for?
+This property is used by `ClassFactory` to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the classloader must searches them. Here, for example, we are telling this property will assume the same values of '[paths.java-memory-compiler.class-repositories](#what-is-the-pathsclass-factoryjava-memory-compilerclass-repositories-property-for)':
+```properties
+path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
+paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
+class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
+paths.java-memory-compiler.class-repositories=${main-class-paths};C:/Users/user_name/.m2;
 paths.class-factory.default-class-loader.additional-class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
 ```
