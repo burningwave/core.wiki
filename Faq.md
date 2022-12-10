@@ -5,7 +5,7 @@
 * [How to configure the ComponentContainer?](#how-to-configure-the-componentcontainer)
 * [Which is the value of 'main-class-paths' variable used in burningwave.properties file?](#which-is-the-value-of-main-class-paths-variable-used-in-burningwaveproperties-file)
 * [What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?](#what-is-the-pathsclass-factoryjava-memory-compilerclass-repositories-property-for)
-* [What is the 'paths.class-factory.default-class-loader.class-repositories' property for?](What is the 'paths.class-factory.default-class-loader.class-repositories' property for?)
+* [What is the 'paths.class-factory.default-class-loader.class-repositories' property for?](#what-is-the-pathsclass-factorydefault-class-loaderclass-repositories-property-for)
 * [How can I integrate the configuration properties into Spring?]()
 
 ## ClassFactory
@@ -53,7 +53,7 @@ If you create a component container instance through method `ComponentContainer.
 The value of this property is a list of the runtime classpaths.
 
 ### What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?
-This property is used by `JavaMemoryCompiler` and indirectly by the `ClassFactory` to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the JavaMemoryCompiler must searches them. Here, for example, we are adding the path 'C:/Users/user_name/.m2':
+This property is used by the `JavaMemoryCompiler` and indirectly by the `ClassFactory` to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the JavaMemoryCompiler must searches them. Here, for example, we are adding the path 'C:/Users/user_name/.m2':
 ```properties
 path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
@@ -63,7 +63,7 @@ paths.class-factory.default-class-loader.additional-class-repositories=${paths.c
 ```
 
 ### What is the 'paths.class-factory.default-class-loader.class-repositories' property for?
-This property is used by `ClassFactory` to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the classloader must searches them. Here, for example, we are telling this property will assume the same values of '[paths.java-memory-compiler.class-repositories](#what-is-the-pathsclass-factoryjava-memory-compilerclass-repositories-property-for)':
+This property is used by the `ClassFactory` to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the classloader must searches them. Here, for example, we are telling this property will assume the same values of '[paths.java-memory-compiler.class-repositories](#what-is-the-pathsclass-factoryjava-memory-compilerclass-repositories-property-for)':
 ```properties
 path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
