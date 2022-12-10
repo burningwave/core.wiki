@@ -208,7 +208,7 @@
 </details>
 
 ### [**Official site**](https://www.burningwave.org/)
-### [**FAQ**](https://github.com/burningwave/core/wiki/Faq)
+### [**FAQ**](https://github.com/burningwave/core/wiki/FAQ)
 
 ### [**Ask for assistance**](https://github.com/burningwave/core#ask-for-assistance)
 
