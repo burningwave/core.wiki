@@ -3,8 +3,8 @@
 * [How to hide banner during startup?](#how-to-hide-banner-during-startup)
 * [How to configure the StaticComponentContainer?](#how-to-configure-the-staticcomponentcontainer)
 * [How to configure the ComponentContainer?](#how-to-configure-the-componentcontainer)
-* [Which is the value of 'main-class-paths' variable used in burningwave.properties file?]()
-* [What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?]()
+* [Which is the value of 'main-class-paths' variable used in burningwave.properties file?](#which-is-the-value-of-main-class-paths-variable-used-in-burningwaveproperties-file)
+* [What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?](#what-is-the-pathsclass-factoryjava-memory-compilerclass-repositories-property-for)
 * [What is the 'paths.class-factory.default-class-loader.class-repositories' property for?]()
 * [How can I integrate the configuration properties into Spring?]()
 
@@ -48,3 +48,16 @@ The configuration of this type of container is done via burningwave.static.prope
 The configuration of this type of container can be done via Properties file or programmatically via a Properties object. If you use the singleton instance obtained via `ComponentContainer.getInstance()` method, you must create a burningwave.properties file and put it on base path of your classpath project. The default configuration automatically loaded if no configuration file is found is available at [this link](https://github.com/burningwave/core#configuration-1).
 If in your custom burningwave.properties file one of this four default properties is not found, the relative default value is assumed.
 If you create a component container instance through method `ComponentContainer.create(String relativeConfigFileName)`, you can specify the file name of your properties file and you can locate it everywhere in your classpath project but remember to use a relative path in this case, i.e.: if you name your file `custom-config-file.properties` and put it in package `org.burningwave` you must create the component container as follow: ComponentContainer.create("org/burningwave/custom-config-file.properties") and [here an example of a custom burningwave.properties](https://github.com/burningwave/core/blob/master/src/test/resources/burningwave.properties#L1).
+
+### Which is the value of 'main-class-paths' variable used in burningwave.properties file?
+The value of this property is a list of the runtime classpaths.
+
+### What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?
+This property is used by JavaMemoryCompiler and indirectly by the ClassFactory to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the JavaMemoryCompiler must searches them. Here, for example, we are adding the path 'C:/Users/user_name/.m2':
+```properties
+path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
+paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
+class-factory.default-class-loader=Thread.currentThread().getContextClassLoader()
+paths.java-memory-compiler.additional-class-repositories=C:/Users/user_name/.m2;
+paths.class-factory.default-class-loader.additional-class-repositories=${paths.class-factory.java-memory-compiler.class-repositories};
+```
