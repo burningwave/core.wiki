@@ -11,13 +11,13 @@
 ## ClassFactory
 * [How can I use classes located outside the runtime class path in my sources to be generated?](#how-can-i-use-classes-located-outside-the-runtime-class-path-in-my-sources-to-be-generated)
 * [How to add a method to an interface?](#how-to-add-a-method-to-an-interface)
-* [Is it possible to generate a lambda?]()
+* [Is it possible to generate a lambda?](#is-it-possible-to-generate-a-lambda)
 
 ## ClassHunter
-* [How to perform a scan based on files signature check instead a scan based on files extension check?]()
-* [Is there a CPU optimized way to exclude jar files from class search?]()
-* [How to prevent searching irrelevant jar files?]()
-* [Is it possible to load resources?]()
+* [How to perform a scan based on files signature check instead a scan based on files extension check?](#how-to-perform-a-scan-based-on-files-signature-check-instead-a-scan-based-on-files-extension-check)
+* [Is there a CPU optimized way to exclude jar files from class search?](#is-there-a-cpu-optimized-way-to-exclude-jar-files-from-class-search)
+* [How to prevent searching irrelevant jar files?](#how-to-prevent-searching-irrelevant-jar-files)
+* [Is it possible to load resources?](#is-it-possible-to-load-resources)
 
 ## CodeExecutor
 * [How does it work?]()
@@ -147,7 +147,7 @@ If you need to set class paths from scratch, instead of using the previous metho
 <br/>
 
 ### How to add a method to an interface?
-You need to Add the abstract modifier to the method:
+You need to add the abstract modifier to the method:
 ```java
 ClassSourceGenerator.createInterface(
     TypeDeclarationSourceGenerator.create("MyInterface")
@@ -155,3 +155,202 @@ ClassSourceGenerator.createInterface(
     FunctionSourceGenerator.create("doSomething").setReturnType(void.class)
 ).addModifier(Modifier.PUBLIC | Modifier.ABSTRACT)
 ```
+
+### Is it possible to generate a lambda?
+
+Yes, you can do it in several ways:
+* you can use a lambda in your source class:
+```java
+package org.burningwave.core.examples.classfactory;
+
+import static org.burningwave.core.assembler.StaticComponentContainer.Constructors;
+
+import java.lang.reflect.Modifier;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.function.Function;
+
+import org.burningwave.core.Virtual;
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.AnnotationSourceGenerator;
+import org.burningwave.core.classes.ClassFactory;
+import org.burningwave.core.classes.ClassSourceGenerator;
+import org.burningwave.core.classes.FunctionSourceGenerator;
+import org.burningwave.core.classes.GenericSourceGenerator;
+import org.burningwave.core.classes.TypeDeclarationSourceGenerator;
+import org.burningwave.core.classes.UnitSourceGenerator;
+import org.burningwave.core.classes.VariableSourceGenerator;
+
+public class UseFunctionalInterface {
+
+    @SuppressWarnings("resource")
+    public static void execute() throws Throwable {
+        UnitSourceGenerator unitSG = UnitSourceGenerator.create("packagename").addClass(
+            ClassSourceGenerator.create(
+                TypeDeclarationSourceGenerator.create("MyExtendedClass")
+            ).addModifier(
+                Modifier.PUBLIC
+            //generating new method that override MyInterface.convert(LocalDateTime)
+            ).addMethod(
+                FunctionSourceGenerator.create("convert")
+                .setReturnType(TypeDeclarationSourceGenerator.create(Comparable.class).addGeneric(GenericSourceGenerator.create(Date.class)))
+                .addParameter(VariableSourceGenerator.create(LocalDateTime.class, "localDateTime"))
+                .addModifier(Modifier.PUBLIC)
+                .addAnnotation(AnnotationSourceGenerator.create(Override.class))
+                .addBodyCodeLine("Function<LocalDateTime, Comparable<Date>> fI = (lDT) -> Date.from(lDT.atZone(ZoneId.systemDefault()).toInstant());")
+                .addBodyCodeLine("return fI.apply(localDateTime);")
+                .useType(ZoneId.class)
+                .useType(Function.class)
+            ).addConcretizedType(
+                MyInterface.class
+            ).expands(ToBeExtended.class)
+        );
+        System.out.println("\nGenerated code:\n" + unitSG.make());
+        //With this we store the generated source to a path
+        unitSG.storeToClassPath(System.getProperty("user.home") + "/Desktop/bw-tests");
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        ClassFactory classFactory = componentSupplier.getClassFactory();
+        //this method compile all compilation units and upload the generated classes to default
+        //class loader declared with property "class-factory.default-class-loader" in 
+        //burningwave.properties file (see "Overview and configuration").
+        //If you need to upload the class to another class loader use
+        //loadOrBuildAndDefine(LoadOrBuildAndDefineConfig) method
+        Class<?> generatedClass = classFactory.loadOrBuildAndDefine(
+            unitSG
+        ).get(
+            "packagename.MyExtendedClass"
+        );
+        ToBeExtended generatedClassObject =
+            Constructors.newInstanceOf(generatedClass);
+        generatedClassObject.printSomeThing();
+        System.out.println(
+            ((MyInterface)generatedClassObject).convert(LocalDateTime.now()).toString()
+        );
+        //You can also invoke methods by casting to Virtual (an interface offered by the
+        //library for faciliate use of runtime generated classes)
+        Virtual virtualObject = (Virtual)generatedClassObject;
+        //Invoke by using reflection
+        virtualObject.invoke("printSomeThing");
+        //Invoke by using MethodHandle
+        virtualObject.invokeDirect("printSomeThing");
+        System.out.println(
+            ((Date)virtualObject.invokeDirect("convert", LocalDateTime.now())).toString()
+        );
+    }   
+
+    public static class ToBeExtended {
+
+        public void printSomeThing() {
+            System.out.println("Called method printSomeThing");
+        }
+
+    }
+
+    public static interface MyInterface {
+
+        public Comparable<Date> convert(LocalDateTime localDateTime);
+
+    }
+
+    public static void main(String[] args) throws Throwable {
+        execute();
+    }
+}
+```
+* if you need to create a functional interface and bind it to an object you can use the FunctionalInterfaceFactory as shown in [this JUnit test:](https://github.com/burningwave/core/blob/master/src/test/java/org/burningwave/core/FunctionalInterfaceFactoryTest.java):
+```java
+@Test
+public void getOrBuildFunctionClassTestOne() throws Throwable {
+    ComponentSupplier componentSupplier = getComponentSupplier();
+    testDoesNotThrow(() -> {
+        Method mth = Members.findOne(
+            MethodCriteria.forEntireClassHierarchy()
+            .name((name) -> name.matches("apply"))
+            .and().parameterType((params, idx) -> idx == 0 && params[idx].equals(Object.class))
+            .and().parameterType((params, idx) -> idx == 1 && params[idx].equals(String.class))
+            .and().parameterType((params, idx) -> idx == 2 && params[idx].equals(String.class)),
+            Service.class                
+        );
+        MultiParamsFunction<String> virtualObj = componentSupplier.getFunctionalInterfaceFactory().create(mth);
+        virtualObj.apply(new Service(), "Hello", "World!", "How are you?");
+    });
+}
+```
+* you can create a MultiParameterFunction with the ClassFactory:
+```java
+ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+ClassFactory classFactory = componentSupplier.getClassFactory();
+//In this case we are creating a functional interface with 5 input parameters
+Class<MultiParamsFunction<?>> cls = classFactory.loadOrBuildAndDefineFunctionSubType(5);
+```
+* you can generate a functional interface class:
+```java
+package org.burningwave.core.examples.classfactory;
+
+import java.lang.reflect.Modifier;
+import java.util.function.Function;
+
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.AnnotationSourceGenerator;
+import org.burningwave.core.classes.ClassFactory;
+import org.burningwave.core.classes.ClassSourceGenerator;
+import org.burningwave.core.classes.FunctionSourceGenerator;
+import org.burningwave.core.classes.TypeDeclarationSourceGenerator;
+import org.burningwave.core.classes.UnitSourceGenerator;
+import org.burningwave.core.classes.VariableSourceGenerator;
+
+public class FunctionalInterfaceBuilder {
+
+    @SuppressWarnings("resource")
+    public static void execute() throws Throwable {
+        UnitSourceGenerator unitSG = UnitSourceGenerator.create("packagename").addClass(
+            ClassSourceGenerator.createInterface(
+                TypeDeclarationSourceGenerator.create("MyFunctionalInterface")
+            ).addModifier(
+                Modifier.PUBLIC
+            //generating new method that override MyInterface.convert(LocalDateTime)
+            ).addMethod(
+                FunctionSourceGenerator.create("convert")
+                .setReturnType(TypeDeclarationSourceGenerator.create(Integer.class))
+                .addParameter(VariableSourceGenerator.create(String.class, "number"))
+                .addModifier(Modifier.ABSTRACT)
+            ).addAnnotation(AnnotationSourceGenerator.create(FunctionalInterface.class))
+        );
+        System.out.println("\nGenerated code:\n" + unitSG.make());
+        //With this we store the generated source to a path
+        unitSG.storeToClassPath(System.getProperty("user.home") + "/Desktop/bw-tests");
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        ClassFactory classFactory = componentSupplier.getClassFactory();
+        @SuppressWarnings("unused")
+        Class<?> generatedClass = classFactory.loadOrBuildAndDefine(
+            unitSG
+        ).get(
+            "packagename.MyFunctionalInterface"
+        );
+    }   
+
+    public static void main(String[] args) throws Throwable {
+        execute();
+    }
+}
+```
+<br/>
+
+### How to perform a scan based on files signature check instead a scan based on files extension check?
+
+<br/>
+
+### Is there a CPU optimized way to exclude jar files from class search?
+
+<br/>
+
+### How to prevent searching irrelevant jar files?
+
+<br/>
+
+### Is it possible to load resources?
+
+<br/>
