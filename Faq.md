@@ -45,16 +45,19 @@ banner.hide=true
 
 ### How to configure the StaticComponentContainer?
 The configuration of this type of container is done via burningwave.static.properties file or via burningwave.static.default.properties file: the library searches for the first file and if it does not find it, then it searches for the second file and if neither this one is found then the library sets the default configuration programmatically. The default configuration loaded programmatically if no configuration file is found is available at [this link](https://github.com/burningwave/core#configuration) and [here an example of a custom burningwave.static.properties](https://github.com/burningwave/core/blob/master/src/test/resources/burningwave.static.properties#L1).
+
 <br/>
 
 ### How to configure the ComponentContainer?
 The configuration of this type of container can be done via Properties file or programmatically via a Properties object. If you use the singleton instance obtained via `ComponentContainer.getInstance()` method, you must create a burningwave.properties file and put it on base path of your classpath project. The default configuration automatically loaded if no configuration file is found is available at [this link](https://github.com/burningwave/core#configuration-1).
 If in your custom burningwave.properties file one of this four default properties is not found, the relative default value is assumed.
 If you create a component container instance through method `ComponentContainer.create(String relativeConfigFileName)`, you can specify the file name of your properties file and you can locate it everywhere in your classpath project but remember to use a relative path in this case, i.e.: if you name your file `custom-config-file.properties` and put it in package `org.burningwave` you must create the component container as follow: ComponentContainer.create("org/burningwave/custom-config-file.properties") and [here an example of a custom burningwave.properties](https://github.com/burningwave/core/blob/master/src/test/resources/burningwave.properties#L1).
+
 <br/>
 
 ### Which is the value of 'main-class-paths' variable used in burningwave.properties file?
 The value of this property is a list of the runtime classpaths.
+
 <br/>
 
 ### What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?
