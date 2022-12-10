@@ -22,4 +22,11 @@
 ## CodeExecutor
 * [How does it work?]()
 
+<br/>
+
 ### How to enable logging of Burningwave Core classes?
+You can solve adding to base path of your project classpath a file named [burningwave.static.properties]() and setting the property managed-logger.repository.enabled to true if you want to enable logging otherwise false. E.g.:
+```properties
+managed-logger.repository=autodetect
+managed-logger.repository.enabled=true
+```
