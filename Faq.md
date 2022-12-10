@@ -1,5 +1,5 @@
 ## Configuration
-* [How to enable logging of Burningwave Core classes?]()
+* [How to enable logging of Burningwave Core classes?](how-to-enable-logging-of-burningwave-core-classes)
 * [How to hide banner during startup?]()
 * [How to configure the StaticComponentContainer?]()
 * [How to configure the ComponentContainer?]()
@@ -21,3 +21,5 @@
 
 ## CodeExecutor
 * [How does it work?]()
+
+### How to enable logging of Burningwave Core classes?
