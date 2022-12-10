@@ -53,7 +53,7 @@ If you create a component container instance through method `ComponentContainer.
 The value of this property is a list of the runtime classpaths.
 
 ### What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?
-This property is used by JavaMemoryCompiler and indirectly by the ClassFactory to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the JavaMemoryCompiler must searches them. Here, for example, we are adding the path 'C:/Users/user_name/.m2':
+This property is used by `JavaMemoryCompiler` and indirectly by the `ClassFactory` to indicate, in case the sources to be compiled refer to classes that are not present in the runtime class paths, in which paths the JavaMemoryCompiler must searches them. Here, for example, we are adding the path 'C:/Users/user_name/.m2':
 ```properties
 path-scanner-class-loader.parent=Thread.currentThread().getContextClassLoader()
 paths.main-class-paths.extension=//${system.properties:java.home}/lib//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/lib/ext//children:.*\.jar|.*\.jmod;//${system.properties:java.home}/jmods//children:.*\.jar|.*\.jmod;
