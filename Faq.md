@@ -20,7 +20,7 @@
 * [Is it possible to load resources?](#is-it-possible-to-load-resources)
 
 ## CodeExecutor
-* [How does it work?]()
+* [How does it work?](#how-does-the-codeexecutor-work)
 
 <br/>
 
@@ -341,9 +341,79 @@ public class FunctionalInterfaceBuilder {
 
 ### How to perform a scan based on files signature check instead a scan based on files extension check?
 
+Simply call the method `SearchConfigAbst.withScanFileCriteria(FileSystemItem.Criteria)` as follow:
+```java
+import java.util.Collection;
+import org.burningwave.core.assembler.ComponentContainer;
+import org.burningwave.core.assembler.ComponentSupplier;
+import org.burningwave.core.classes.ClassHunter;
+import org.burningwave.core.classes.ClassHunter.SearchResult;
+import org.burningwave.core.classes.SearchConfig;
+import org.burningwave.core.io.FileSystemItem;
+import org.burningwave.core.io.PathHelper;
+
+public class Finder {
+    public Collection<Class<?>> find() {
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        PathHelper pathHelper = componentSupplier.getPathHelper();
+        ClassHunter classHunter = componentSupplier.getClassHunter();
+        SearchConfig searchConfig = SearchConfig.forPaths(
+            pathHelper.getMainClassPaths()
+        ).setFileFilter(
+            FileSystemItem.Criteria.forClassTypeFiles(    
+                FileSystemItem.CheckingOption.FOR_SIGNATURE
+            )
+        );
+        try (ClassHunter.SearchResult searchResult = classHunter.findBy(searchConfig)) {
+            return searchResult.getClasses();
+        }
+    }
+}
+```
+
 <br/>
 
 ### Is there a CPU optimized way to exclude jar files from class search?
+If you need performance and the search criterion is limited to the name of the class or of the package, you should consider the possibility of using the `FileSystemItem` combined with `JavaClass` and `ClassLoaders`. For not compressed folders is better to use the `FileSystemItem.findRecursiveInChildren` instead for archives (zip, jar, ear, war and jmod) due to their flat nature and for folders within them it's better to use `FileSystemItem.findInAllChildren`. If you use the `ClassHunter` with default configuration it loads the classes on the shared `PathScannerClassLoader` of the `ComponentContainer` so if you do not call the method `useNewIsolatedClassLoader()` on the `SearchConfig` object the classes you have searched are loaded in the parents of `PathScannerClassLoader` or within itself. But if you want to proceed with manual upload you can do as following:
+```
+PathScannerClassLoader pathScannerClassLoader = componentSupplier.getPathScannerClassLoader();
+pathScannerClassLoader.scanPathsAndAddAllByteCodesFound(Arrays.asList("absolutePath.of.your.jar"));
+pathScannerClassLoader.loadClass("className");
+```
+Take also a look [here](https://github.com/burningwave/core/wiki/In-depth-look-to-ClassHunter-and-configuration-guide) if you want have more informations about the `ClassHunter`.
+You can also set the parent of the shared `PathScannerClassLoader` through the [Javacoded property](https://github.com/burningwave/core/wiki/Executing-stringified-source-code#Executing-code-of-a-property-located-in-a-custom-properties-file) path-scanner-class-loader.parent in the [burningwave.properties](https://github.com/burningwave/core#configuration-1) file.
+Here an example of an optimized search: 
+```java
+SearchConfig.forPaths(
+    pathHelper.getAbsolutePathOfResource("../../src/test/external-resources")
+).addPaths(
+    pathHelper.getPaths(path -> path.endsWith("jar"))
+).addFileSystemItems(
+    //folder inside a compressed archive
+    pathHelper.getResource("../guava-30.1.1-jre.jar/com/google")
+).setFindFunction(
+    currentScannedPath -> {
+        // Check if the path is a folder outside of a zip archive
+        return currentScannedPath.isFolder() && !currentScannedPath.isCompressed() ?
+            FileSystemItem.Find.RECURSIVE_IN_CHILDREN:
+            FileSystemItem.Find.IN_ALL_CHILDREN;
+    }
+).setFileFilter(
+    currentScannedPath -> {
+        if (currentScannedPath.isFolder() && !currentScannedPath.isCompressed()) {
+            return FileSystemItem.Criteria.forAllFileThat(
+                fileSystemItem ->
+                    fileSystemItem.isFolder() ||
+                    (fileSystemItem.getExtension() != null &&
+                    !fileSystemItem.getExtension().equals("zip") && 
+                    !fileSystemItem.getExtension().equals("jar") && 
+                    fileSystemItem.toJavaClass() != null)
+            );
+        }
+        return FileSystemItem.Criteria.forClassTypeFiles(FileSystemItem.CheckingOption.FOR_NAME);
+    }
+)
+```
 
 <br/>
 
@@ -354,3 +424,5 @@ public class FunctionalInterfaceBuilder {
 ### Is it possible to load resources?
 
 <br/>
+
+### How does the CodeExecutor work?
