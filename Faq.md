@@ -9,7 +9,7 @@
 * [How can I integrate the configuration properties into Spring?](#how-can-i-integrate-the-configuration-properties-into-spring)
 
 ## ClassFactory
-* [How can I use classes located outside the runtime class path in my sources to be generated?]()
+* [How can I use classes located outside the runtime class path in my sources to be generated?](#how-can-i-use-classes-located-outside-the-runtime-class-path-in-my-sources-to-be-generated)
 * [How to add a method to an interface?]()
 * [Is it possible to generate a lambda?]()
 
@@ -84,7 +84,7 @@ paths.class-factory.default-class-loader.additional-class-repositories=${paths.c
 
 ### How can I integrate the configuration properties into Spring?
 To use a single configuration file when using Burningwave Core with Spring, you can proceed by entering the [configuration properties of Burningwave Core](https://github.com/burningwave/core#Architectural-overview-and-configuration) in the main configuration file of Spring and adding a prefix differentiated by container type to the aforementioned properties:
-* application.yml (version 1):
+* application.yml:
 ```yml
 burningwave.core.component-container:
    class-hunter.default-path-scanner-class-loader: '(Supplier<PathScannerClassLoader>)() -> ((ComponentSupplier)parameter[0]).getPathScannerClassLoader()'
@@ -92,3 +92,43 @@ burningwave.core.static-component-container:
    managed-logger.repository: 'org.burningwave.core.SLF4JManagedLoggerRepository'
    modules.export-all-to-all: false
 ```
+* application.properties:
+```properties
+burningwave.core.component-container.class-hunter.default-path-scanner-class-loader=(Supplier<PathScannerClassLoader>)() -> ((ComponentSupplier)parameter[0]).getPathScannerClassLoader()
+burningwave.core.static-component-container.managed-logger.repository=org.burningwave.core.SLF4JManagedLoggerRepository
+burningwave.core.static-component-container.modules.export-all-to-all=false
+```
+... And then adding the following beans to the Spring setup class:
+```java
+@Bean("burningwave.core.staticComponentContainer.config")
+@ConfigurationProperties("burningwave.core.static-component-container")
+public Map<String, String> staticComponentContainerConfig(){
+    return new LinkedHashMap<>();
+}
+
+@Bean
+public Class<org.burningwave.core.assembler.StaticComponentContainer> staticComponentContainer(
+    @Qualifier("burningwave.core.staticComponentContainer.config") Map<String, String> configMap
+) {
+    org.burningwave.core.assembler.StaticComponentContainer.Configuration.Default.add(configMap);
+    return org.burningwave.core.assembler.StaticComponentContainer.class;
+}
+
+@Bean("burningwave.core.componentContainer.config")
+@ConfigurationProperties("burningwave.core.component-container")
+public Map<String, String> componentContainerConfig(){
+    return new LinkedHashMap<>();
+}
+
+@Bean(name="burningwave.core.componentContainer", destroyMethod="")
+public org.burningwave.core.assembler.ComponentContainer componentContainer(
+    @Qualifier("burningwave.core.componentContainer.config") Map<String, String> configMap
+) {
+    org.burningwave.core.assembler.ComponentContainer.Configuration.Default.add(configMap);
+    return org.burningwave.core.assembler.ComponentContainer.getInstance();
+}
+```
+
+<br/>
+
+### How can I use classes located outside the runtime class path in my sources to be generated?
