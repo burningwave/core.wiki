@@ -3,7 +3,7 @@
 * [How to hide banner during startup?]()
 * [How to configure the StaticComponentContainer?]()
 * [How to configure the ComponentContainer?]()
-* [Which is the value of ${main-class-paths} variable used in burningwave.properties file?]()
+* [Which is the value of 'main-class-paths' variable used in burningwave.properties file?]()
 * [What is the 'paths.class-factory.java-memory-compiler.class-repositories' property for?]()
 * [What is the 'paths.class-factory.default-class-loader.class-repositories' property for?]()
 * [How can I integrate the configuration properties into Spring?]()
