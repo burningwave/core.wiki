@@ -16,8 +16,6 @@
 ## ClassHunter
 * [How to perform a scan based on files signature check instead a scan based on files extension check?](#how-to-perform-a-scan-based-on-files-signature-check-instead-a-scan-based-on-files-extension-check)
 * [Is there a CPU optimized way to exclude jar files from class search?](#is-there-a-cpu-optimized-way-to-exclude-jar-files-from-class-search)
-* [How to prevent searching irrelevant jar files?](#how-to-prevent-searching-irrelevant-jar-files)
-* [Is it possible to load resources?](#is-it-possible-to-load-resources)
 
 ## CodeExecutor
 * [How does it work?](#how-does-the-codeexecutor-work)
@@ -375,7 +373,7 @@ public class Finder {
 
 ### Is there a CPU optimized way to exclude jar files from class search?
 If you need performance and the search criterion is limited to the name of the class or of the package, you should consider the possibility of using the `FileSystemItem` combined with `JavaClass` and `ClassLoaders`. For not compressed folders is better to use the `FileSystemItem.findRecursiveInChildren` instead for archives (zip, jar, ear, war and jmod) due to their flat nature and for folders within them it's better to use `FileSystemItem.findInAllChildren`. If you use the `ClassHunter` with default configuration it loads the classes on the shared `PathScannerClassLoader` of the `ComponentContainer` so if you do not call the method `useNewIsolatedClassLoader()` on the `SearchConfig` object the classes you have searched are loaded in the parents of `PathScannerClassLoader` or within itself. But if you want to proceed with manual upload you can do as following:
-```
+```properties
 PathScannerClassLoader pathScannerClassLoader = componentSupplier.getPathScannerClassLoader();
 pathScannerClassLoader.scanPathsAndAddAllByteCodesFound(Arrays.asList("absolutePath.of.your.jar"));
 pathScannerClassLoader.loadClass("className");
@@ -417,12 +415,7 @@ SearchConfig.forPaths(
 
 <br/>
 
-### How to prevent searching irrelevant jar files?
-
-<br/>
-
-### Is it possible to load resources?
-
-<br/>
-
 ### How does the CodeExecutor work?
+
+In first way the CodeExecutor uses the org.burningwave.core.classes.SourceCodeHandler that, by using the source generators components of the same package (`AnnotationSourceGenerator`, `BodySourceGenerator`, `ClassSourceGenerator`, `FunctionSourceGenerator`, `GenericSourceGenerator`, `TypeDeclarationSourceGenerator`, `UnitSourceGenerator`, `VariableSourceGenerator`) it generates the source from the code supplied.
+Then the generated sources are passed to `org.burningwave.core.classes.ClassFactory` that uses the `org.burningwave.core.classes.JavaMemoryCompiler` to compile them: the compiled sources are finally passed to the `ClassLoader` setted through useClassLoader  method of `org.burningwave.core.classes.ExecuteConfig` received by the `CodeExecutor` or, if it has not be supplied, by a one shot `org.burningwave.core.classes.MemoryClassLoader` with the parent class loader set by the property `class-factory.default-class-loader` of burningwave configuration file ([see Architectural overview and configuration](https://github.com/burningwave/core#Architectural-overview-and-configuration)). In the default configuration the parent class loader is the class loader obtained through `Thread.currentThread().getContextClassLoader()` method call.Once the class is loaded the `CodeExecutor` create an instance of it and calls the method execute inherited from `org.burningwave.core.Executor` interface.
