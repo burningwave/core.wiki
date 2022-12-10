@@ -30,3 +30,5 @@ You can solve adding to base path of your project classpath a file named [burnin
 managed-logger.repository=autodetect
 managed-logger.repository.enabled=true
 ```
+
+### How to hide banner during startup?
