@@ -154,6 +154,8 @@ ClassSourceGenerator.createInterface(
 ).addModifier(Modifier.PUBLIC | Modifier.ABSTRACT)
 ```
 
+<br/>
+
 ### Is it possible to generate a lambda?
 
 Yes, you can do it in several ways:
